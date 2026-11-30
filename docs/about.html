@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300527">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300527" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=2611300604">
+<link rel="stylesheet" href="assets/tokens-01.css?v=2611300604" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -50,7 +50,7 @@
       </div>
       <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
     </div>
-    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Обзор</a><a href="services.html">Каталог сервисов</a><a href="about.html" class="active" aria-current="page">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a><a href="styleguide.html">Элементы</a></div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html" class="active" aria-current="page">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a><a href="styleguide.html">Элементы</a></div>
 <div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
 <div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
 <div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
@@ -68,6 +68,27 @@
 <h2 id="что-это">Что это</h2>
 <p>Практическая вики о защите аккаунтов, устройств и переписки. Цель — проверяемый ответ на вопрос «что мне сделать», а не рейтинг мессенджеров и не новостная лента.</p>
 <p>Проект не связан с вендорами и не получает оплату за упоминания. Ошибки и разногласия видны в истории git и в Issues.</p>
+<h2 id="зачем-это">Зачем это</h2>
+<p>Большинство историй «взломали WhatsApp» — это не взлом шифрования. Это либо выманенный код подтверждения, либо подсунутый QR-код привязки устройства, либо украденная сессия с заражённого компьютера, либо незашифрованный облачный бэкап. Криптография в этих сценариях не участвует вообще.</p>
+<p>Отсюда устройство этой вики: сначала аккаунт и сессии, потом устройство и ОС, и только в конце — экзотика вроде zero-click. Порядок отражает частоту реальных инцидентов, а не сложность техник.</p>
+<h2 id="с-чего-начать">С чего начать</h2>
+<div class="steps">
+<p><a class="step" href="threat-model.html"><b>Шаг 01</b><span>Понять, от кого защищаемся: модель угроз и профиль риска</span><em>10 минут</em></a> <a class="step" href="services.html"><b>Шаг 02</b><span>Открыть свой сервис в каталоге и закрыть пункты P0</span><em>15 минут</em></a> <a class="step" href="updates.html"><b>Шаг 03</b><span>Свериться с обновлениями и версиями</span><em>5 минут</em></a></p>
+</div>
+<h2 id="что-чаще-всего-пропускают">Что чаще всего пропускают</h2>
+<ol type="1">
+<li><strong>Двухшаговая проверка</strong> в мессенджере — пароль, а не только SMS-код.</li>
+<li><strong>Сквозное шифрование резервной копии</strong> — по умолчанию оно выключено.</li>
+<li><strong>Ревизия «Связанных устройств»</strong> — раз в месяц, вручную.</li>
+</ol>
+<h2 id="как-читать">Как читать</h2>
+<ul>
+<li><strong>P0</strong> — без этого остальное не имеет смысла.</li>
+<li><strong>P1</strong> — важно, но можно отложить на неделю.</li>
+<li><strong>P2</strong> — гигиена.</li>
+</ul>
+<p>В сайдбаре есть переключатель профиля: <strong>обычный</strong>, <strong>повышенный</strong>, <strong>целевой</strong>. Он не скрывает предупреждения — только добавляет меры, которые нужны при адресных атаках.</p>
+<p>Везде, где указан путь в меню, рядом стоит версия ОС. Названия пунктов меняются между релизами: если не совпало — ищите по смыслу, а не по точной формулировке.</p>
 <h2 id="как-устроен-сайт">Как устроен сайт</h2>
 <table tabindex="0" aria-label="Как устроен сайт">
 <thead>
@@ -143,6 +164,79 @@
 https://metapeka.github.io/radar/&lt;slug&gt;.html
 (проверено 23.11.2026)</code></pre>
 <p>Дата «проверено» под заголовком — день последней сверки фактов страницы с источниками. Это не дата публикации источника и не дата правки. Хранится она в <code>site/data/verified.json</code>, а не в тексте страницы.</p>
+<h2 id="все-разделы">Все разделы</h2>
+<div class="map">
+<div>
+<h3>
+Основы
+</h3>
+<ul>
+<li>
+<a href="about.html">О проекте</a><br><small>как собирается вики и откуда факты</small>
+</li>
+<li>
+<a href="threat-model.html">Модель угроз</a><br><small>слои, 12 угроз, профили риска</small>
+</li>
+<li>
+<a href="methodology.html">Методика</a><br><small>уровни уверенности и источники</small>
+</li>
+<li>
+<a href="sources.html">Здоровье источников</a><br><small>когда проверены и что сломалось</small>
+</li>
+</ul>
+</div>
+<div>
+<h3>
+Мессенджеры
+</h3>
+<ul>
+<li>
+<a href="whatsapp.html">WhatsApp</a><br><small>E2EE, бэкапы, шесть векторов угона</small>
+</li>
+<li>
+<a href="telegram.html">Telegram</a><br><small>облако против секретных чатов</small>
+</li>
+<li>
+<a href="signal.html">Signal</a><br><small>минимум поверхности, привязка устройств</small>
+</li>
+<li>
+<a href="max.html">MAX</a><br><small>что собирает и что заявлено о шифровании</small>
+</li>
+</ul>
+</div>
+<div>
+<h3>
+Платформы
+</h3>
+<ul>
+<li>
+<a href="ios.html">iOS</a> · <a href="android.html">Android</a><br><small>мобильные разрешения и защита устройства</small>
+</li>
+<li>
+<a href="macos.html">macOS</a> · <a href="windows.html">Windows</a> · <a href="linux.html">Linux</a><br><small>автозагрузка, диски, обновления</small>
+</li>
+</ul>
+</div>
+<div>
+<h3>
+Практика
+</h3>
+<ul>
+<li>
+<a href="passwords.html">Менеджеры паролей</a> · <a href="breaches.html">Проверка утечек</a><br><small>хранение и проверка без отправки данных</small>
+</li>
+<li>
+<a href="mail.html">Почта</a> · <a href="browsers.html">Браузеры</a> · <a href="routers.html">Роутер</a><br><small>мастер-ключи и точки входа</small>
+</li>
+<li>
+<a href="network.html">Сеть и периметр</a> · <a href="monitoring.html">Мониторинг</a><br><small>что видно провайдеру и как заметить чужое</small>
+</li>
+<li>
+<a href="app-analysis.html">Анализ приложений</a> · <a href="lab-bench.html">Стенд</a><br><small>что клиент отправляет на самом деле</small>
+</li>
+</ul>
+</div>
+</div>
 <h2 id="см.-также">См. также</h2>
 <ul>
 <li><a href="methodology.html">Методика</a> — уровни уверенности и приоритет источников.</li>
@@ -163,6 +257,10 @@ https://metapeka.github.io/radar/&lt;slug&gt;.html
   <nav class="toc" aria-label="Содержание страницы">
     <div class="toc-title">На странице</div>
     <a class="d2" href="#что-это">Что это</a>
+<a class="d2" href="#зачем-это">Зачем это</a>
+<a class="d2" href="#с-чего-начать">С чего начать</a>
+<a class="d2" href="#что-чаще-всего-пропускают">Что чаще всего пропускают</a>
+<a class="d2" href="#как-читать">Как читать</a>
 <a class="d2" href="#как-устроен-сайт">Как устроен сайт</a>
 <a class="d2" href="#откуда-факты">Откуда факты</a>
 <a class="d2" href="#как-появляется-сводка">Как появляется сводка</a>
@@ -170,6 +268,7 @@ https://metapeka.github.io/radar/&lt;slug&gt;.html
 <a class="d2" href="#как-участвовать">Как участвовать</a>
 <a class="d2" href="#чего-здесь-нет">Чего здесь нет</a>
 <a class="d2" href="#как-ссылаться">Как ссылаться</a>
+<a class="d2" href="#все-разделы">Все разделы</a>
 <a class="d2" href="#см.-также">См. также</a>
   </nav>
 </div>
@@ -182,7 +281,7 @@ https://metapeka.github.io/radar/&lt;slug&gt;.html
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300527"></script>
-<script src="assets/app.js?v=2611300527"></script>
+<script src="assets/search-index.js?v=2611300604"></script>
+<script src="assets/app.js?v=2611300604"></script>
 </body>
 </html>

@@ -392,3 +392,26 @@ html[data-profile="elevated"] .profile.targeted{display:none}
   background:none; border:0; cursor:pointer; padding:0}
 @media (max-width:520px){ .toast{left:10px; right:10px; bottom:64px; max-width:none} }
 @media print{ .toast{display:none} }
+
+/* radar: главная */
+.radar-stamp{margin:0 0 8px; font:500 10.5px/1.4 var(--font-mono);
+  letter-spacing:var(--track); text-transform:uppercase; color:var(--muted)}
+.radar{list-style:none; margin:0 0 26px; padding:0;
+  border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden}
+.radar li{display:grid; grid-template-columns:minmax(120px,1fr) minmax(140px,1.1fr) 2fr auto;
+  gap:10px; align-items:baseline; padding:12px 14px; border-top:1px solid var(--line); background:var(--bg)}
+.radar li:first-child{border-top:0}
+.radar b{font-weight:650}
+.radar-ver{font:600 11.5px/1.4 var(--font-mono); color:var(--accent)}
+.radar-why{font-size:13.5px; line-height:1.45; color:var(--ink-muted)}
+.radar a{font:600 11.5px/1.4 var(--font-mono); white-space:nowrap}
+.week{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:10px}
+.week li{display:grid; grid-template-columns:92px 1fr; gap:12px; padding:12px 14px;
+  border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--bg)}
+.week time, .changelog time{font:600 11px/1.5 var(--font-mono); color:var(--muted); white-space:nowrap}
+.week b{display:block; margin-bottom:3px}
+.week span{font-size:13.5px; line-height:1.45; color:var(--ink-muted)}
+.changelog{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px}
+.changelog li{display:grid; grid-template-columns:92px 1fr; gap:12px; font-size:14px; line-height:1.45}
+.more{margin:0 0 26px; font:600 11.5px/1.4 var(--font-mono)}
+@media (max-width:640px){ .radar li{grid-template-columns:1fr; gap:4px} }

@@ -14,7 +14,7 @@ SITE = ROOT / "site"
 OUT = ROOT / "docs"
 
 NAV = [
-    ("Начало", [("index", "Обзор"), ("services", "Каталог сервисов"), ("about", "О проекте"),
+    ("Начало", [("index", "Радар"), ("services", "Каталог сервисов"), ("about", "О проекте"),
                 ("threat-model", "Модель угроз"),
                 ("methodology", "Методика"), ("sources", "Здоровье источников"),
                 ("charts", "Данные"), ("digest", "Сводка"), ("updates", "Обновления"),
@@ -366,6 +366,74 @@ def _first_page(cell: str, default: str) -> str:
     return m.group(1) if m and m.group(1).endswith(".html") else default
 
 
+def _digest_md() -> str:
+    return (SITE / "content" / "digest.md").read_text()
+
+
+def digest_cut() -> str:
+    m = re.search(r"^#\s+Сводка:\s*(.+)$", _digest_md(), flags=re.M)
+    if not m:
+        raise SystemExit("digest.md: нет заголовка «# Сводка: …»")
+    return m.group(1).strip()
+
+
+def now_block() -> str:
+    rows = _md_table(_digest_md(), "## Обновить сейчас")
+    if len(rows) < 3:
+        raise SystemExit("digest.md: в «Обновить сейчас» меньше трёх строк")
+    items = []
+    for row in rows:
+        if len(row) != 4:
+            raise SystemExit(f"digest.md: строка «Обновить сейчас» — нужно 4 колонки: {row}")
+        platform, version, why, page = row
+        if not platform or not version or not why:
+            raise SystemExit(f"digest.md: пустая ячейка в «Обновить сейчас»: {row}")
+        items.append(
+            f'<li><b>{html.escape(platform)}</b>'
+            f'<span class="radar-ver">{html.escape(version)}</span>'
+            f'<span class="radar-why">{html.escape(why)}</span>'
+            f'<a href="{html.escape(_first_page(page, "digest.html"), quote=True)}">Чек-лист</a></li>')
+    return (
+        f'<p class="radar-stamp">Данные на {html.escape(digest_cut())}</p>\n'
+        '<h2 id="обновить-сейчас">Обновить сейчас</h2>\n'
+        '<ul class="radar">\n' + "\n".join(items) + "\n</ul>\n")
+
+
+def week_block() -> str:
+    rows = _md_table(_digest_md(), "## Главное за неделю")
+    items = []
+    for row in rows[:3]:
+        if len(row) != 4:
+            raise SystemExit(f"digest.md: строка «Главное за неделю» — нужно 4 колонки: {row}")
+        date, what, who, action = row
+        items.append(
+            f'<li><time>{html.escape(date)}</time>'
+            f'<div><b>{html.escape(plain(what))}</b>'
+            f'<span>{html.escape(plain(who))} — {html.escape(plain(action))}</span></div></li>')
+    if not items:
+        raise SystemExit("digest.md: «Главное за неделю» пусто")
+    return (
+        '<h2 id="свежее-за-неделю">Свежее за неделю</h2>\n'
+        '<ul class="week">\n' + "\n".join(items) + "\n</ul>\n"
+        '<p class="more"><a href="digest.html">Вся сводка и источники</a></p>\n')
+
+
+def changelog_block() -> str:
+    rows = _md_table((SITE / "content" / "updates.md").read_text())
+    items = []
+    for date, what, pages in rows[:3]:
+        items.append(
+            f'<li><time>{html.escape(date)}</time>'
+            f'<a href="{html.escape(_first_page(pages, "updates.html"), quote=True)}">'
+            f'{html.escape(plain(what))}</a></li>')
+    if not items:
+        raise SystemExit("updates.md: журнал пуст")
+    return (
+        '<h2 id="изменения-сайта">Изменения сайта</h2>\n'
+        '<ul class="changelog">\n' + "\n".join(items) + "\n</ul>\n"
+        '<p class="more"><a href="updates.html">Все обновления</a></p>\n')
+
+
 def _entry(kind: str, iso: str, title: str, link: str, summary: str) -> dict:
     digest = hashlib.sha1(title.encode("utf-8")).hexdigest()[:12]
     return {"id": f"tag:metapeka.github.io,{iso}:{kind}/{digest}", "title": title,
@@ -563,6 +631,11 @@ def main() -> None:
                 raise SystemExit(f"{src}: нужен заголовок '# ...' первой строкой")
             title = strip_tags(m.group(1))
             body_md = md[m.end():]
+
+            if slug == "index":
+                body_md = (body_md.replace("<!--now-->", now_block())
+                           .replace("<!--week-->", week_block())
+                           .replace("<!--changelog-->", changelog_block()))
 
             desc = "Защита личных данных и мессенджеров: практические чек-листы."
             sm = re.search(r"^>\s*(.+)$", body_md, flags=re.M)

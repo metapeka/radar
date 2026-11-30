@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Защита личных данных и мессенджеров — Личная безопасность и мессенджеры</title>
-<meta name="description" content="Практическая вики: как устроена защита аккаунтов, устройств и переписки в WhatsApp, Telegram и Signal — и что конкретно проверять на macOS, Windows, Linux, iOS и Android.">
+<title>Радар: что обновить сейчас — Личная безопасность и мессенджеры</title>
+<meta name="description" content="Свежие уязвимости и версии, которые нужно поставить: iPhone, WhatsApp, Telegram, Signal, MAX. Дата среза, статус и ссылка на чек-лист. Описание проекта и методика — в разделе «О пр">
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300527">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300527" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=2611300604">
+<link rel="stylesheet" href="assets/tokens-01.css?v=2611300604" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -50,7 +50,7 @@
       </div>
       <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
     </div>
-    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html" class="active" aria-current="page">Обзор</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a><a href="styleguide.html">Элементы</a></div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html" class="active" aria-current="page">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a><a href="styleguide.html">Элементы</a></div>
 <div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
 <div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
 <div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
@@ -61,126 +61,83 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"></div>
-      <h1>Защита личных данных и мессенджеров</h1><p class="verified"><time datetime="2026-11-23">проверено 23.11.2026</time></p>
+      <h1>Радар: что обновить сейчас</h1><p class="verified"><time datetime="2026-11-30">проверено 30.11.2026</time></p>
       <blockquote>
-<p>Практическая вики: как устроена защита аккаунтов, устройств и переписки в WhatsApp, Telegram и Signal — и что конкретно проверять на macOS, Windows, Linux, iOS и Android.</p>
+<p>Свежие уязвимости и версии, которые нужно поставить: iPhone, WhatsApp, Telegram, Signal, MAX. Дата среза, статус и ссылка на чек-лист. Описание проекта и методика — в разделе <a href="about.html">«О проекте»</a>.</p>
 </blockquote>
-<div class="hero-stats">
+<p class="radar-stamp">
+Данные на 24–30 ноября 2026
+</p>
+<h2 id="обновить-сейчас">
+Обновить сейчас
+</h2>
+<ul class="radar">
+<li>
+<b>iPhone и iPad</b><span class="radar-ver">27.2.1 · 26.7.3 · 18.7.12</span><span class="radar-why">iOS 27.2.1: 9 CVE — App Intents, iMessage, Bluetooth и AirPlay</span><a href="ios.html">Чек-лист</a>
+</li>
+<li>
+<b>Telegram</b><span class="radar-ver">последняя версия</span><span class="radar-why">рассылка про уязвимую iOS; виджеты незнакомых ботов не запускать</span><a href="telegram.html">Чек-лист</a>
+</li>
+<li>
+<b>WhatsApp</b><span class="radar-ver">Android 2.26.35.74+ · iOS 2.26.24.72+</span><span class="radar-why">три CVE от 20.11: утечка IP, SQL-инъекция, проверка сертификата</span><a href="whatsapp.html">Чек-лист</a>
+</li>
+<li>
+<b>Signal</b><span class="radar-ver">RingRTC 2.72.0+</span><span class="radar-why">CVE-2026-113380 закрыт, новых advisory нет</span><a href="signal.html">Чек-лист</a>
+</li>
+<li>
+<b>Администраторам</b><span class="radar-ver">патч по KEV</span><span class="radar-why">Drupal Core, Mitel MiCollab, Juniper Session Smart, GeoServer, Xen Orchestra</span><a href="digest.html">Чек-лист</a>
+</li>
+<li>
+<b>MAX</b><span class="radar-ver">—</span><span class="radar-why">публичных CVE нет; 213 находок bug bounty не раскрыты — чувствительное не хранить</span><a href="max.html">Чек-лист</a>
+</li>
+</ul>
+<h2 id="свежее-за-неделю">
+Свежее за неделю
+</h2>
+<ul class="week">
+<li>
+<time>28.11.2026</time>
 <div>
-<b>15</b><span>сервисов в каталоге</span>
+<b>Telegram разослал владельцам iPhone с устаревшей iOS предупреждение обновиться. Дуров: «взламывают в массовом масштабе», для взлома может хватить открытия сайта. CVE, затронутых версий и описания атаки нет — статус не подтверждено</b><span>iPhone и iPad — обновиться до последней доступной версии; ссылки из таких сообщений не открывать</span>
 </div>
+</li>
+<li>
+<time>09.11.2026</time>
 <div>
-<b>156</b><span>проверяемых пунктов</span>
+<b>iOS 27.2.1: 9 CVE — App Intents (CVE-2026-113963, доступ к данным), iMessage (CVE-2026-113961, -113960), Bluetooth и AirPlay (CVE-2026-113964…-113970), brotli (CVE-2026-111497). Эксплуатацию Apple не заявляла</b><span>iPhone 11 и новее, iPad — 27.2.1; ветка 26 — 26.7.3; iPhone XS, XR и старые iPad — 18.7.12</span>
 </div>
+</li>
+<li>
+<time>24–27.11.2026</time>
 <div>
-<b>35</b><span>страниц с датой проверки</span>
+<b>CISA KEV: Drupal Core — захват сайта через installer (CVE-2026-132165, -136716); Mitel MiCollab — 5 CVE; Juniper Session Smart — внедрение команд (CVE-2026-103406); GeoServer — 2 CVE; Xen Orchestra — обход аутентификации (CVE-2026-133469). Эксплуатация подтверждена</b><span>администраторам — закрыть немедленно: дедлайны 26.11–09.12, большинство уже прошли</span>
 </div>
-</div>
-<h2 id="с-чего-начать">С чего начать</h2>
-<div class="steps">
-<p><a class="step" href="threat-model.html"><b>Шаг 01</b><span>Понять, от кого защищаемся: модель угроз и профиль риска</span><em>10 минут</em></a> <a class="step" href="services.html"><b>Шаг 02</b><span>Открыть свой сервис в каталоге и закрыть пункты P0</span><em>15 минут</em></a> <a class="step" href="updates.html"><b>Шаг 03</b><span>Свериться с обновлениями и версиями</span><em>5 минут</em></a></p>
-</div>
-<h2 id="зачем-это">Зачем это</h2>
-<p>Большинство историй «взломали WhatsApp» — это не взлом шифрования. Это либо выманенный код подтверждения, либо подсунутый QR-код привязки устройства, либо украденная сессия с заражённого компьютера, либо незашифрованный облачный бэкап. Криптография в этих сценариях не участвует вообще.</p>
-<p>Отсюда устройство этой вики: сначала аккаунт и сессии, потом устройство и ОС, и только в конце — экзотика вроде zero-click. Порядок отражает частоту реальных инцидентов, а не сложность техник.</p>
-<h2 id="что-чаще-всего-пропускают">Что чаще всего пропускают</h2>
-<ol type="1">
-<li><strong>Двухшаговая проверка</strong> в мессенджере — пароль, а не только SMS-код.</li>
-<li><strong>Сквозное шифрование резервной копии</strong> — по умолчанию оно выключено.</li>
-<li><strong>Ревизия «Связанных устройств»</strong> — раз в месяц, вручную.</li>
-</ol>
+</li>
+</ul>
+<p class="more">
+<a href="digest.html">Вся сводка и источники</a>
+</p>
 <h2 id="разделы">Разделы</h2>
 <div class="cards">
 <p><a class="card" href="services.html"><b>Каталог сервисов</b><span>Мессенджеры, платформы, пароли, почта, браузер, роутер</span></a> <a class="card" href="digest.html"><b>Сводка</b><span>Что изменилось за неделю и что делать</span></a> <a class="card" href="comparison.html"><b>Сравнение</b><span>Кто читает, что отдаёт, свежие CVE</span></a> <a class="card" href="incident-response.html"><b>Реагирование</b><span>Что делать в первые 30 минут</span></a></p>
 </div>
-<div class="map">
-<div>
-<h3>
-Основы
-</h3>
-<ul>
+<h2 id="изменения-сайта">
+Изменения сайта
+</h2>
+<ul class="changelog">
 <li>
-<a href="about.html">О проекте</a><br><small>как собирается вики и откуда факты</small>
+<time>30.11.2026</time><a href="index.html">Главная стала радаром: «Обновить сейчас» и «Свежее за неделю» собираются из сводки, изменения сайта — из журнала; описание проекта перенесено в «О проекте»</a>
 </li>
 <li>
-<a href="threat-model.html">Модель угроз</a><br><small>слои, 12 угроз, профили риска</small>
+<time>30.11.2026</time><a href="digest.html">Сводка 24–30.11: рассылка Telegram про устаревшую iOS, 9 CVE в iOS 27.2.1, новые записи CISA KEV; P0 по iOS приведён к актуальным версиям</a>
 </li>
 <li>
-<a href="methodology.html">Методика</a><br><small>уровни уверенности и источники</small>
-</li>
-<li>
-<a href="sources.html">Здоровье источников</a><br><small>когда проверены и что сломалось</small>
+<time>30.11.2026</time><a href="about.html">Регламент сбора и публикации вынесен в EDITORIAL.md; на «О проекте» — ссылка на него</a>
 </li>
 </ul>
-</div>
-<div>
-<h3>
-Мессенджеры
-</h3>
-<ul>
-<li>
-<a href="whatsapp.html">WhatsApp</a><br><small>E2EE, бэкапы, шесть векторов угона</small>
-</li>
-<li>
-<a href="telegram.html">Telegram</a><br><small>облако против секретных чатов</small>
-</li>
-<li>
-<a href="signal.html">Signal</a><br><small>минимум поверхности, привязка устройств</small>
-</li>
-<li>
-<a href="max.html">MAX</a><br><small>что собирает и что заявлено о шифровании</small>
-</li>
-</ul>
-</div>
-<div>
-<h3>
-Платформы
-</h3>
-<ul>
-<li>
-<a href="ios.html">iOS</a> · <a href="android.html">Android</a><br><small>мобильные разрешения и защита устройства</small>
-</li>
-<li>
-<a href="macos.html">macOS</a> · <a href="windows.html">Windows</a> · <a href="linux.html">Linux</a><br><small>автозагрузка, диски, обновления</small>
-</li>
-</ul>
-</div>
-<div>
-<h3>
-Практика
-</h3>
-<ul>
-<li>
-<a href="passwords.html">Менеджеры паролей</a> · <a href="breaches.html">Проверка утечек</a><br><small>хранение и проверка без отправки данных</small>
-</li>
-<li>
-<a href="mail.html">Почта</a> · <a href="browsers.html">Браузеры</a> · <a href="routers.html">Роутер</a><br><small>мастер-ключи и точки входа</small>
-</li>
-<li>
-<a href="network.html">Сеть и периметр</a> · <a href="monitoring.html">Мониторинг</a><br><small>что видно провайдеру и как заметить чужое</small>
-</li>
-<li>
-<a href="app-analysis.html">Анализ приложений</a> · <a href="lab-bench.html">Стенд</a><br><small>что клиент отправляет на самом деле</small>
-</li>
-</ul>
-</div>
-</div>
-<p>Все разделы в статусе «готово»: проверяемые действия с приоритетом. Глубина L2 — пошаговые процедуры со скриншотами — добавляется по мере проверки на живых машинах.</p>
-<h2 id="последние-обновления">Последние обновления</h2>
-<ul>
-<li><strong>23 ноября 2026</strong> — <a href="services.html">каталог сервисов</a>, <a href="breaches.html">проверка утечек</a>, <a href="digest.html">свежие CVE и сводка</a>.</li>
-<li><strong>22 ноября 2026</strong> — <a href="comparison.html">сравнение мессенджеров</a> переработано: матрица и хронология раскрытий.</li>
-<li><strong>21 ноября 2026</strong> — <a href="max-research.html">разбор MAX</a> и провенанс источников.</li>
-</ul>
-<p><a href="updates.html">Все обновления</a></p>
-<h2 id="как-читать">Как читать</h2>
-<ul>
-<li><strong>P0</strong> — без этого остальное не имеет смысла.</li>
-<li><strong>P1</strong> — важно, но можно отложить на неделю.</li>
-<li><strong>P2</strong> — гигиена.</li>
-</ul>
-<p>В сайдбаре есть переключатель профиля: <strong>обычный</strong>, <strong>повышенный</strong>, <strong>целевой</strong>. Он не скрывает предупреждения — только добавляет меры, которые нужны при адресных атаках.</p>
-<p>Везде, где указан путь в меню, рядом стоит версия ОС. Названия пунктов меняются между релизами: если не совпало — ищите по смыслу, а не по точной формулировке.</p>
+<p class="more">
+<a href="updates.html">Все обновления</a>
+</p>
 <blockquote>
 <p>Материал носит защитный характер. Здесь нет инструкций по проведению атак — только описание классов угроз и мер противодействия.</p>
 </blockquote>
@@ -197,12 +154,10 @@
 
   <nav class="toc" aria-label="Содержание страницы">
     <div class="toc-title">На странице</div>
-    <a class="d2" href="#с-чего-начать">С чего начать</a>
-<a class="d2" href="#зачем-это">Зачем это</a>
-<a class="d2" href="#что-чаще-всего-пропускают">Что чаще всего пропускают</a>
+    <a class="d2" href="#обновить-сейчас">Обновить сейчас</a>
+<a class="d2" href="#свежее-за-неделю">Свежее за неделю</a>
 <a class="d2" href="#разделы">Разделы</a>
-<a class="d2" href="#последние-обновления">Последние обновления</a>
-<a class="d2" href="#как-читать">Как читать</a>
+<a class="d2" href="#изменения-сайта">Изменения сайта</a>
   </nav>
 </div>
 
@@ -214,7 +169,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300527"></script>
-<script src="assets/app.js?v=2611300527"></script>
+<script src="assets/search-index.js?v=2611300604"></script>
+<script src="assets/app.js?v=2611300604"></script>
 </body>
 </html>
