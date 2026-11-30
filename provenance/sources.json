@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-21",
+  "updated": "2026-11-30",
   "note": "Публичный манифест источников. Полные снапшоты лежат в provenance/.private/ и не коммитятся. Хеш фиксирует, что именно мы видели; он не доказывает авторство источника.",
   "sources": [
     {
@@ -207,6 +207,121 @@
           "bytes": 7952408,
           "sha256": "c37dd34fe2a229627e8f67a741a549425385553dbb19f36b1179358170cca3a6",
           "path": "provenance/.private/interseclab-max-pdf-2026-10-22-20261121T162847Z.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cisa-kev-feed-2026-11-30",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "title": "CISA Known Exploited Vulnerabilities Catalog (JSON)",
+      "author": "CISA",
+      "publisher": "CISA",
+      "published": "2026-11-30",
+      "kind": "dataset",
+      "lang": "en",
+      "note": "Лента на 30.11.2026: Drupal Core CVE-2026-132165 и CVE-2026-136716, Mitel MiCollab (5 CVE), Juniper Session Smart CVE-2026-103406, GeoServer CVE-2026-120705 и CVE-2026-129243, Xen Orchestra CVE-2026-133469, N-able MailAssure CVE-2026-134624. Дата публикации — дата снятия: лента обновляется ежедневно.",
+      "snapshots": [
+        {
+          "retrieved": "2026-11-30T02:24:39Z",
+          "status": 200,
+          "content_type": "application/json",
+          "etag": "\"1d0d56-66145df9db3e0\"",
+          "last_modified": "Fri, 27 Nov 2026 18:03:12 GMT",
+          "bytes": 1903958,
+          "sha256": "05be4bfcfd70004c57756f02231e308e4273cd0c0ae513695c91bf45de483b3d",
+          "path": "provenance/.private/cisa-kev-feed-2026-11-30-20261130T022439Z.json"
+        }
+      ]
+    },
+    {
+      "id": "apple-ios-27-2-1-2026-11-09",
+      "url": "https://support.apple.com/en-us/149715",
+      "title": "About the security content of iOS 27.2.1 and iPadOS 27.2.1",
+      "author": "Apple",
+      "publisher": "Apple",
+      "published": "2026-11-09",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "9 CVE: App Intents CVE-2026-113963, Messages CVE-2026-113961 и CVE-2026-113960, Bluetooth/AirPlay CVE-2026-113964..-113970, brotli CVE-2026-111497. Пометки об эксплуатации нет.",
+      "snapshots": [
+        {
+          "retrieved": "2026-11-30T02:24:39Z",
+          "status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "etag": "\"0f48a19ba29e472f590c45997774017d--gzip\"",
+          "last_modified": "Tue, 17 Nov 2026 02:30:00 GMT",
+          "bytes": 124955,
+          "sha256": "b72e66eba2149e11e292d9896764b3d7123f1fe2cdf942592c95ad4bdde6feae",
+          "path": "provenance/.private/apple-ios-27-2-1-2026-11-09-20261130T022439Z.html"
+        }
+      ]
+    },
+    {
+      "id": "securitylab-telegram-ios-warning-2026-11-27",
+      "url": "https://www.securitylab.ru/news/584823.php",
+      "title": "Telegram забил тревогу. Владельцев iPhone призывают срочно обновить iOS",
+      "author": null,
+      "publisher": "SecurityLab",
+      "published": "2026-11-27",
+      "kind": "news",
+      "lang": "ru",
+      "note": "Рассылка Telegram владельцам iPhone; оговорка: версии и CVE не раскрыты, связи с CVE Apple и независимого подтверждения нет.",
+      "snapshots": [
+        {
+          "retrieved": "2026-11-30T02:24:39Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 75516,
+          "sha256": "748e33e466af948dfc4b5685bdb17bcd3905fa7cc83c355ca73d3ec00845cb7e",
+          "path": "provenance/.private/securitylab-telegram-ios-warning-2026-11-27-20261130T022439Z.html"
+        }
+      ]
+    },
+    {
+      "id": "rbc-telegram-ios-warning-2026-11-28",
+      "url": "https://www.rbc.ru/technology_and_media/28/11/2026/6b0a19cf9cc234c71f8a31b8",
+      "title": "Telegram предупредил владельцев iPhone об угрозе массового взлома",
+      "author": "Егор Алимов",
+      "publisher": "РБК",
+      "published": "2026-11-28",
+      "kind": "news",
+      "lang": "ru",
+      "note": "Цитата Дурова из X: массовые взломы iPhone, для взлома может хватить открытия сайта.",
+      "snapshots": [
+        {
+          "retrieved": "2026-11-30T02:24:39Z",
+          "status": 200,
+          "content_type": "application/octet-stream",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "provenance/.private/rbc-telegram-ios-warning-2026-11-28-20261130T022439Z.bin"
+        }
+      ]
+    },
+    {
+      "id": "signal-security-2026-11-30",
+      "url": "https://signal.org/security",
+      "title": "Signal Security Acknowledgments",
+      "author": null,
+      "publisher": "Signal",
+      "published": "2026-11-30",
+      "kind": "page",
+      "lang": "en",
+      "note": "Благодарности за ноябрь 2026; публичных advisory с версиями и CVE за неделю нет. Дата публикации — дата снятия.",
+      "snapshots": [
+        {
+          "retrieved": "2026-11-30T02:24:39Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 15290,
+          "sha256": "ff656c49ad9798493799f9fcffd86159cd25f1187d6590932bb17a42e994684f",
+          "path": "provenance/.private/signal-security-2026-11-30-20261130T022439Z.html"
         }
       ]
     }
