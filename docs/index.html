@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300742">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300742" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=2611300845">
+<link rel="stylesheet" href="assets/tokens-01.css?v=2611300845" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -88,13 +88,33 @@
 <b>MAX</b><span class="radar-ver">—</span><span class="radar-why">публичных CVE нет; 213 находок bug bounty не раскрыты — чувствительное не хранить</span><a href="max.html">Чек-лист</a>
 </li>
 </ul>
-<h3 id="системы-и-администраторы">
-Системы и администраторы
+<h3 id="платформы">
+Платформы
 </h3>
 <ul class="radar">
 <li>
 <b>iPhone и iPad</b><span class="radar-ver">27.2.1 · 26.7.3 · 18.7.12</span><span class="radar-why">iOS 27.2.1: 9 CVE — App Intents, iMessage, Bluetooth и AirPlay</span><a href="ios.html">Чек-лист</a>
 </li>
+<li>
+<b>Windows 11</b><span class="radar-ver">26H2 · KB5132057</span><span class="radar-why">обновление безопасности от 19.11.2026; ветка 24H2 для домашних версий больше не обновляется</span><a href="windows.html">Чек-лист</a>
+</li>
+<li>
+<b>Windows 10</b><span class="radar-ver">только ESU</span><span class="radar-why">поддержка закончилась 14.10.2025; патчи — по подписке Extended Security Updates</span><a href="windows.html">Чек-лист</a>
+</li>
+<li>
+<b>macOS</b><span class="radar-ver">27.2.1</span><span class="radar-why">обновление от 09.11.2026: 9 CVE, App Intents и iMessage</span><a href="macos.html">Чек-лист</a>
+</li>
+<li>
+<b>Ubuntu и Debian</b><span class="radar-ver">26.04.1 LTS · 13.8</span><span class="radar-why">проверить apt list –upgradable и unattended-upgrades</span><a href="linux.html">Чек-лист</a>
+</li>
+<li>
+<b>Android</b><span class="radar-ver">патч 2026-11-05</span><span class="radar-why">ноябрьский бюллетень: критические RCE в Framework и System</span><a href="android.html">Чек-лист</a>
+</li>
+</ul>
+<h3 id="системы-и-администраторы">
+Системы и администраторы
+</h3>
+<ul class="radar">
 <li>
 <b>Администраторам</b><span class="radar-ver">патч по KEV</span><span class="radar-why">Drupal Core, Mitel MiCollab, Juniper Session Smart, GeoServer, Xen Orchestra</span><a href="digest.html">Чек-лист</a>
 </li>
@@ -134,13 +154,13 @@
 </h2>
 <ul class="changelog">
 <li>
+<time>30.11.2026</time><a href="index.html">Радар: добавлены платформы — Windows 11, Windows 10 (ESU), macOS, Ubuntu/Debian, Android, iPhone, с версиями и ссылками</a>
+</li>
+<li>
 <time>30.11.2026</time><a href="linux.html">Linux: блок «Ubuntu и Debian» — автообновления, ufw, AppArmor, Snap, источники; Windows: карта «где что искать»; радар разделён на «Мессенджеры» и «Системы»</a>
 </li>
 <li>
 <time>30.11.2026</time><a href="index.html">Главная стала радаром: «Обновить сейчас» и «Свежее за неделю» собираются из сводки, изменения сайта — из журнала; описание проекта перенесено в «О проекте»</a>
-</li>
-<li>
-<time>30.11.2026</time><a href="digest.html">Сводка 24–30.11: рассылка Telegram про устаревшую iOS, 9 CVE в iOS 27.2.1, новые записи CISA KEV; P0 по iOS приведён к актуальным версиям</a>
 </li>
 </ul>
 <p class="more">
@@ -164,6 +184,7 @@
     <div class="toc-title">На странице</div>
     <a class="d2" href="#обновить-сейчас">Обновить сейчас</a>
 <a class="d3" href="#сводка-по-мессенджерам">Мессенджеры</a>
+<a class="d3" href="#платформы">Платформы</a>
 <a class="d3" href="#системы-и-администраторы">Системы и администраторы</a>
 <a class="d2" href="#свежее-за-неделю">Свежее за неделю</a>
 <a class="d2" href="#разделы">Разделы</a>
@@ -179,7 +200,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300742"></script>
-<script src="assets/app.js?v=2611300742"></script>
+<script src="assets/search-index.js?v=2611300845"></script>
+<script src="assets/app.js?v=2611300845"></script>
 </body>
 </html>

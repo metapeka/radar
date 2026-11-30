@@ -10,12 +10,17 @@
 
 | Платформа | Версия | Зачем | Страница |
 |---|---|---|---|
-| iPhone и iPad | 27.2.1 · 26.7.3 · 18.7.12 | iOS 27.2.1: 9 CVE — App Intents, iMessage, Bluetooth и AirPlay | [iOS](ios.html) |
 | Telegram | последняя версия | рассылка про уязвимую iOS; виджеты незнакомых ботов не запускать | [Telegram](telegram.html) |
 | WhatsApp | Android 2.26.35.74+ · iOS 2.26.24.72+ | три CVE от 20.11: утечка IP, SQL-инъекция, проверка сертификата | [WhatsApp](whatsapp.html) |
 | Signal | RingRTC 2.72.0+ | CVE-2026-113380 закрыт, новых advisory нет | [Signal](signal.html) |
-| Администраторам | патч по KEV | Drupal Core, Mitel MiCollab, Juniper Session Smart, GeoServer, Xen Orchestra | [Сводка](digest.html) |
 | MAX | — | публичных CVE нет; 213 находок bug bounty не раскрыты — чувствительное не хранить | [MAX](max.html) |
+| iPhone и iPad | 27.2.1 · 26.7.3 · 18.7.12 | iOS 27.2.1: 9 CVE — App Intents, iMessage, Bluetooth и AirPlay | [iOS](ios.html) |
+| Windows 11 | 26H2 · KB5132057 | обновление безопасности от 19.11.2026; ветка 24H2 для домашних версий больше не обновляется | [Windows](windows.html) |
+| Windows 10 | только ESU | поддержка закончилась 14.10.2025; патчи — по подписке Extended Security Updates | [Windows](windows.html) |
+| macOS | 27.2.1 | обновление от 09.11.2026: 9 CVE, App Intents и iMessage | [macOS](macos.html) |
+| Ubuntu и Debian | 26.04.1 LTS · 13.8 | проверить apt list --upgradable и unattended-upgrades | [Linux](linux.html) |
+| Android | патч 2026-11-05 | ноябрьский бюллетень: критические RCE в Framework и System | [Android](android.html) |
+| Администраторам | патч по KEV | Drupal Core, Mitel MiCollab, Juniper Session Smart, GeoServer, Xen Orchestra | [Сводка](digest.html) |
 
 ## Главное за неделю
 
@@ -67,10 +72,15 @@
 
 | Дата | Работа | Что даёт | Ссылка |
 |---|---|---|---|
+| 14.10.2025 | Microsoft | Windows 10: поддержка завершена, патчи только по ESU | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro) |
 | 10.04.2026 | iXBT | 213 уязвимостей MAX по bug bounty | [ixbt.com](https://www.ixbt.com/news/2026/04/10/belye-hakery-nashli-213-ujazvimostej-v-messendzhere-max-no-v-centre-bezopasnosti-platformy-zajavili-chto-dannye.html) |
+| 27.08.2026 | Canonical | Ubuntu 26.04.1 LTS | [releases.ubuntu.com](https://releases.ubuntu.com/26.04/) |
 | 20.10.2026 | MITRE | RingRTC в Signal, CVE-2026-113380 | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-113380) |
+| 02.11.2026 | Google | Android: бюллетень ноября, патч 2026-11-05 | [source.android.com](https://source.android.com/docs/security/bulletin/2026/2026-11-01) |
 | 09.11.2026 | Apple | iOS 27.2.1: 9 CVE, включая App Intents и iMessage | [support.apple.com](https://support.apple.com/en-us/149715) |
+| 19.11.2026 | Microsoft | Windows 11 26H2: KB5132057 | [learn.microsoft.com](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information) |
 | 20.11.2026 | The Hacker News | Три CVE WhatsApp | [thehackernews.com](https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html) |
+| 21.11.2026 | Debian | Debian 13.8 (trixie) | [debian.org](https://www.debian.org/releases/) |
 | 27.11.2026 | CISA | Новые KEV: Drupal, GeoServer, Mitel, Juniper, Xen Orchestra | [cisa.gov](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) |
 | 27.11.2026 | SecurityLab | Рассылка Telegram и оговорка о неподтверждённости | [securitylab.ru](https://www.securitylab.ru/news/584823.php) |
 | 28.11.2026 | РБК | Заявление Дурова о массовых взломах iPhone | [rbc.ru](https://www.rbc.ru/technology_and_media/28/11/2026/6b0a19cf9cc234c71f8a31b8) |

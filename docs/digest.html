@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300742">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300742" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=2611300845">
+<link rel="stylesheet" href="assets/tokens-01.css?v=2611300845" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -86,40 +86,70 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td>iPhone и iPad</td>
-<td>27.2.1 · 26.7.3 · 18.7.12</td>
-<td>iOS 27.2.1: 9 CVE — App Intents, iMessage, Bluetooth и AirPlay</td>
-<td><a href="ios.html">iOS</a></td>
-</tr>
-<tr class="even">
 <td>Telegram</td>
 <td>последняя версия</td>
 <td>рассылка про уязвимую iOS; виджеты незнакомых ботов не запускать</td>
 <td><a href="telegram.html">Telegram</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>WhatsApp</td>
 <td>Android 2.26.35.74+ · iOS 2.26.24.72+</td>
 <td>три CVE от 20.11: утечка IP, SQL-инъекция, проверка сертификата</td>
 <td><a href="whatsapp.html">WhatsApp</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Signal</td>
 <td>RingRTC 2.72.0+</td>
 <td>CVE-2026-113380 закрыт, новых advisory нет</td>
 <td><a href="signal.html">Signal</a></td>
-</tr>
-<tr class="odd">
-<td>Администраторам</td>
-<td>патч по KEV</td>
-<td>Drupal Core, Mitel MiCollab, Juniper Session Smart, GeoServer, Xen Orchestra</td>
-<td><a href="digest.html">Сводка</a></td>
 </tr>
 <tr class="even">
 <td>MAX</td>
 <td>—</td>
 <td>публичных CVE нет; 213 находок bug bounty не раскрыты — чувствительное не хранить</td>
 <td><a href="max.html">MAX</a></td>
+</tr>
+<tr class="odd">
+<td>iPhone и iPad</td>
+<td>27.2.1 · 26.7.3 · 18.7.12</td>
+<td>iOS 27.2.1: 9 CVE — App Intents, iMessage, Bluetooth и AirPlay</td>
+<td><a href="ios.html">iOS</a></td>
+</tr>
+<tr class="even">
+<td>Windows 11</td>
+<td>26H2 · KB5132057</td>
+<td>обновление безопасности от 19.11.2026; ветка 24H2 для домашних версий больше не обновляется</td>
+<td><a href="windows.html">Windows</a></td>
+</tr>
+<tr class="odd">
+<td>Windows 10</td>
+<td>только ESU</td>
+<td>поддержка закончилась 14.10.2025; патчи — по подписке Extended Security Updates</td>
+<td><a href="windows.html">Windows</a></td>
+</tr>
+<tr class="even">
+<td>macOS</td>
+<td>27.2.1</td>
+<td>обновление от 09.11.2026: 9 CVE, App Intents и iMessage</td>
+<td><a href="macos.html">macOS</a></td>
+</tr>
+<tr class="odd">
+<td>Ubuntu и Debian</td>
+<td>26.04.1 LTS · 13.8</td>
+<td>проверить apt list –upgradable и unattended-upgrades</td>
+<td><a href="linux.html">Linux</a></td>
+</tr>
+<tr class="even">
+<td>Android</td>
+<td>патч 2026-11-05</td>
+<td>ноябрьский бюллетень: критические RCE в Framework и System</td>
+<td><a href="android.html">Android</a></td>
+</tr>
+<tr class="odd">
+<td>Администраторам</td>
+<td>патч по KEV</td>
+<td>Drupal Core, Mitel MiCollab, Juniper Session Smart, GeoServer, Xen Orchestra</td>
+<td><a href="digest.html">Сводка</a></td>
 </tr>
 </tbody>
 </table>
@@ -218,10 +248,22 @@
 </thead>
 <tbody>
 <tr class="odd">
+<td>14.10.2025</td>
+<td>Microsoft</td>
+<td>Windows 10: поддержка завершена, патчи только по ESU</td>
+<td><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro">learn.microsoft.com</a></td>
+</tr>
+<tr class="even">
 <td>10.04.2026</td>
 <td>iXBT</td>
 <td>213 уязвимостей MAX по bug bounty</td>
 <td><a href="https://www.ixbt.com/news/2026/04/10/belye-hakery-nashli-213-ujazvimostej-v-messendzhere-max-no-v-centre-bezopasnosti-platformy-zajavili-chto-dannye.html">ixbt.com</a></td>
+</tr>
+<tr class="odd">
+<td>27.08.2026</td>
+<td>Canonical</td>
+<td>Ubuntu 26.04.1 LTS</td>
+<td><a href="https://releases.ubuntu.com/26.04/">releases.ubuntu.com</a></td>
 </tr>
 <tr class="even">
 <td>20.10.2026</td>
@@ -230,10 +272,22 @@
 <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-113380">cve.org</a></td>
 </tr>
 <tr class="odd">
+<td>02.11.2026</td>
+<td>Google</td>
+<td>Android: бюллетень ноября, патч 2026-11-05</td>
+<td><a href="https://source.android.com/docs/security/bulletin/2026/2026-11-01">source.android.com</a></td>
+</tr>
+<tr class="even">
 <td>09.11.2026</td>
 <td>Apple</td>
 <td>iOS 27.2.1: 9 CVE, включая App Intents и iMessage</td>
 <td><a href="https://support.apple.com/en-us/149715">support.apple.com</a></td>
+</tr>
+<tr class="odd">
+<td>19.11.2026</td>
+<td>Microsoft</td>
+<td>Windows 11 26H2: KB5132057</td>
+<td><a href="https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information">learn.microsoft.com</a></td>
 </tr>
 <tr class="even">
 <td>20.11.2026</td>
@@ -242,24 +296,30 @@
 <td><a href="https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html">thehackernews.com</a></td>
 </tr>
 <tr class="odd">
+<td>21.11.2026</td>
+<td>Debian</td>
+<td>Debian 13.8 (trixie)</td>
+<td><a href="https://www.debian.org/releases/">debian.org</a></td>
+</tr>
+<tr class="even">
 <td>27.11.2026</td>
 <td>CISA</td>
 <td>Новые KEV: Drupal, GeoServer, Mitel, Juniper, Xen Orchestra</td>
 <td><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>27.11.2026</td>
 <td>SecurityLab</td>
 <td>Рассылка Telegram и оговорка о неподтверждённости</td>
 <td><a href="https://www.securitylab.ru/news/584823.php">securitylab.ru</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>28.11.2026</td>
 <td>РБК</td>
 <td>Заявление Дурова о массовых взломах iPhone</td>
 <td><a href="https://www.rbc.ru/technology_and_media/28/11/2026/6b0a19cf9cc234c71f8a31b8">rbc.ru</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>30.11.2026</td>
 <td>Signal</td>
 <td>Благодарности за ноябрь, новых advisory нет</td>
@@ -306,7 +366,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300742"></script>
-<script src="assets/app.js?v=2611300742"></script>
+<script src="assets/search-index.js?v=2611300845"></script>
+<script src="assets/app.js?v=2611300845"></script>
 </body>
 </html>

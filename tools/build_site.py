@@ -38,6 +38,7 @@ FLAT = [(slug, label, group) for group, pages in NAV for slug, label in pages]
 
 CALL_NOTES = {"note": "Контекст", "warning": "Важно", "ok": "Проверено", "myth": "Миф"}
 MESSENGERS = {"WhatsApp", "Telegram", "Signal", "MAX"}
+PLATFORMS = {"iPhone и iPad", "Windows 11", "Windows 10", "macOS", "Ubuntu и Debian", "Android"}
 
 
 def pandoc(md: str) -> str:
@@ -399,14 +400,17 @@ def now_block() -> str:
     if len(rows) < 3:
         raise SystemExit("digest.md: в «Обновить сейчас» меньше трёх строк")
     messengers = [r for r in rows if r and r[0].strip() in MESSENGERS]
-    systems = [r for r in rows if not (r and r[0].strip() in MESSENGERS)]
+    platforms = [r for r in rows if r and r[0].strip() in PLATFORMS]
+    admins = [r for r in rows
+              if not (r and (r[0].strip() in MESSENGERS or r[0].strip() in PLATFORMS))]
     out = [f'<p class="radar-stamp">Данные на {html.escape(digest_cut())}</p>',
            '<h2 id="обновить-сейчас">Обновить сейчас</h2>']
-    if messengers:
-        out += ['<h3 id="сводка-по-мессенджерам">Мессенджеры</h3>', _radar_items(messengers)]
-    if systems:
-        out += ['<h3 id="системы-и-администраторы">Системы и администраторы</h3>',
-                _radar_items(systems)]
+    groups = (("сводка-по-мессенджерам", "Мессенджеры", messengers),
+              ("платформы", "Платформы", platforms),
+              ("системы-и-администраторы", "Системы и администраторы", admins))
+    for anchor, title, group in groups:
+        if group:
+            out += [f'<h3 id="{anchor}">{title}</h3>', _radar_items(group)]
     return "\n".join(out) + "\n"
 
 
