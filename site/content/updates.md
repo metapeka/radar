@@ -27,7 +27,7 @@
 | 23.11.2026 | Автосбор недельной сводки: GitHub Actions и Issue-шаблон | [Сводка](digest.html) |
 | 23.11.2026 | Свежие CVE: WhatsApp, Telegram, iPhone, Signal, MAX; добавлена недельная сводка | [Сводка](digest.html), [Сравнение](comparison.html), [WhatsApp](whatsapp.html), [Telegram](telegram.html), [Signal](signal.html), [iOS](ios.html), [MAX](max.html) |
 | 22.11.2026 | Сравнение переработано: матрица «кто что отдаёт», хронология раскрытий, вывод | [Сравнение](comparison.html) |
-| 21.11.2026 | MAX: таймлайн исследований и разбор промахов; провенанс источников; правила Pages и Issues | [MAX: разбор](max-research.html), [Провенанс](https://github.com/metapeka/whatsapp-security-research/blob/master/provenance/README.md), [DESIGN](https://github.com/metapeka/whatsapp-security-research/blob/master/DESIGN.md) |
+| 21.11.2026 | MAX: таймлайн исследований и разбор промахов; провенанс источников; правила Pages и Issues | [MAX: разбор](max-research.html), [Провенанс](https://github.com/metapeka/radar/blob/master/provenance/README.md), [DESIGN](https://github.com/metapeka/radar/blob/master/DESIGN.md) |
 | 21.11.2026 | Профили риска, фильтр таблиц по платформам, счётчики чек-листов | [Модель угроз](threat-model.html), [iOS](ios.html), [Android](android.html) |
 | 21.11.2026 | Базовые разделы: MAX, анализ приложений, стенд, методика | [MAX](max.html), [Анализ приложений](app-analysis.html), [Стенд](lab-bench.html), [Методика](methodology.html) |
 

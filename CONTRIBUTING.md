@@ -7,7 +7,7 @@
 Нужны Python 3 и pandoc.
 
 ```bash
-git clone https://github.com/metapeka/whatsapp-security-research.git
+git clone https://github.com/metapeka/radar.git
 cd whatsapp-security-research
 python3 tools/build_site.py        # собрать docs/
 python3 tools/verify_provenance.py # проверить хеши источников

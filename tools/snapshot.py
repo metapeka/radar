@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "provenance" / "sources.json"
 PRIVATE = ROOT / "provenance" / ".private"
-UA = "MultiTool-security-wiki/1.0 (+https://github.com/metapeka/whatsapp-security-research)"
+UA = "MultiTool-security-wiki/1.0 (+https://github.com/metapeka/radar)"
 
 EXT = {
     "text/html": "html",

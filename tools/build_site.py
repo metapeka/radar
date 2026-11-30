@@ -330,13 +330,13 @@ def sources_page():
 {attention_html}
 
 <h2 id="как-это-устроено">Как это устроено</h2>
-<p>Правила фиксации — в <a href="https://github.com/metapeka/whatsapp-security-research/blob/master/provenance/README.md">provenance/README.md</a>, манифест — в <a href="https://github.com/metapeka/whatsapp-security-research/blob/master/provenance/sources.json">sources.json</a>. Хеш фиксирует, что именно мы видели; он не доказывает авторство источника.</p>
+<p>Правила фиксации — в <a href="https://github.com/metapeka/radar/blob/master/provenance/README.md">provenance/README.md</a>, манифест — в <a href="https://github.com/metapeka/radar/blob/master/provenance/sources.json">sources.json</a>. Хеш фиксирует, что именно мы видели; он не доказывает авторство источника.</p>
 """
     desc = "Статус источников: когда проверены, что отвечает, что сломалось."
     return "Здоровье источников", desc, transform(body)
 
 
-SITE_URL = "https://metapeka.github.io/whatsapp-security-research/"
+SITE_URL = "https://metapeka.github.io/radar/"
 
 
 def _md_table(md: str, heading: str = ""):
@@ -502,7 +502,7 @@ def services_page(services: dict):
 </table>
 
 <h2 id="как-добавить-сервис">Как добавить сервис</h2>
-<p>Добавьте запись в <a href="https://github.com/metapeka/whatsapp-security-research/tree/master/site/data">services.json</a>: slug, название, тип, страница, платформы, дата проверки и пункты с приоритетом. В тексте страницы поставьте строку <code>[Чек-лист на сайте](URL) &lt;!--services:slug--&gt;</code> — сборка подставит блок чек-листа. Проверка сборки падает, если у пункта нет приоритета или группы.</p>
+<p>Добавьте запись в <a href="https://github.com/metapeka/radar/tree/master/site/data">services.json</a>: slug, название, тип, страница, платформы, дата проверки и пункты с приоритетом. В тексте страницы поставьте строку <code>[Чек-лист на сайте](URL) &lt;!--services:slug--&gt;</code> — сборка подставит блок чек-листа. Проверка сборки падает, если у пункта нет приоритета или группы.</p>
 """
     return "Каталог сервисов", "Сервисы вики: платформы, чек-листы и дата проверки.", transform(body)
 

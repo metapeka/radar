@@ -36,7 +36,7 @@
 4. **Правка.** 3–6 строк попадают в [сводку](digest.html), при необходимости — на страницу мессенджера; изменение фиксируется в [обновлениях](updates.html) и в provenance.
 5. **Публикация.** Merge в `master` → Pages. Автопубликации нет.
 
-Полный регламент — [EDITORIAL.md](https://github.com/metapeka/whatsapp-security-research/blob/master/EDITORIAL.md): что собираем, откуда, как проверяем и как выкладываем.
+Полный регламент — [EDITORIAL.md](https://github.com/metapeka/radar/blob/master/EDITORIAL.md): что собираем, откуда, как проверяем и как выкладываем.
 
 ## Как проверить
 
@@ -49,7 +49,7 @@
 
 - **Issue** — ошибка в факте, новый источник, предложение страницы.
 - **Pull request** — одна логическая правка, ссылка на источник, обновление `updates.md`, сборка.
-- Подробные правила — в [CONTRIBUTING.md](https://github.com/metapeka/whatsapp-security-research/blob/master/CONTRIBUTING.md).
+- Подробные правила — в [CONTRIBUTING.md](https://github.com/metapeka/radar/blob/master/CONTRIBUTING.md).
 
 ## Чего здесь нет
 
@@ -64,7 +64,7 @@
 
 ```
 Название страницы. Личная безопасность и мессенджеры.
-https://metapeka.github.io/whatsapp-security-research/<slug>.html
+https://metapeka.github.io/radar/<slug>.html
 (проверено 23.11.2026)
 ```
 

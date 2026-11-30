@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300524">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300524" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=2611300527">
+<link rel="stylesheet" href="assets/tokens-01.css?v=2611300527" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -23,7 +23,7 @@
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
   <div class="topbar-right">
     <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
-    <a class="gh" href="https://github.com/metapeka/whatsapp-security-research" rel="noopener">GitHub</a>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
   </div>
 </header>
 
@@ -116,7 +116,7 @@
 <li><strong>Правка.</strong> 3–6 строк попадают в <a href="digest.html">сводку</a>, при необходимости — на страницу мессенджера; изменение фиксируется в <a href="updates.html">обновлениях</a> и в provenance.</li>
 <li><strong>Публикация.</strong> Merge в <code>master</code> → Pages. Автопубликации нет.</li>
 </ol>
-<p>Полный регламент — <a href="https://github.com/metapeka/whatsapp-security-research/blob/master/EDITORIAL.md">EDITORIAL.md</a>: что собираем, откуда, как проверяем и как выкладываем.</p>
+<p>Полный регламент — <a href="https://github.com/metapeka/radar/blob/master/EDITORIAL.md">EDITORIAL.md</a>: что собираем, откуда, как проверяем и как выкладываем.</p>
 <h2 id="как-проверить">Как проверить</h2>
 <ol type="1">
 <li>Открыть ссылку на источник и сверить дату, версию и статус.</li>
@@ -128,7 +128,7 @@
 <ul>
 <li><strong>Issue</strong> — ошибка в факте, новый источник, предложение страницы.</li>
 <li><strong>Pull request</strong> — одна логическая правка, ссылка на источник, обновление <code>updates.md</code>, сборка.</li>
-<li>Подробные правила — в <a href="https://github.com/metapeka/whatsapp-security-research/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>.</li>
+<li>Подробные правила — в <a href="https://github.com/metapeka/radar/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>.</li>
 </ul>
 <h2 id="чего-здесь-нет">Чего здесь нет</h2>
 <ul>
@@ -140,7 +140,7 @@
 <h2 id="как-ссылаться">Как ссылаться</h2>
 <p>Ссылайтесь на конкретную страницу и дату проверки:</p>
 <pre><code>Название страницы. Личная безопасность и мессенджеры.
-https://metapeka.github.io/whatsapp-security-research/&lt;slug&gt;.html
+https://metapeka.github.io/radar/&lt;slug&gt;.html
 (проверено 23.11.2026)</code></pre>
 <p>Дата «проверено» под заголовком — день последней сверки фактов страницы с источниками. Это не дата публикации источника и не дата правки. Хранится она в <code>site/data/verified.json</code>, а не в тексте страницы.</p>
 <h2 id="см.-также">См. также</h2>
@@ -182,7 +182,7 @@ https://metapeka.github.io/whatsapp-security-research/&lt;slug&gt;.html
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300524"></script>
-<script src="assets/app.js?v=2611300524"></script>
+<script src="assets/search-index.js?v=2611300527"></script>
+<script src="assets/app.js?v=2611300527"></script>
 </body>
 </html>

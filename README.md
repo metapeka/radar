@@ -18,7 +18,7 @@
 
 ## Вики (GitHub Pages)
 
-Многостраничная версия с навигацией и поиском: **https://metapeka.github.io/whatsapp-security-research/**
+Многостраничная версия с навигацией и поиском: **https://metapeka.github.io/radar/**
 
 - `site/content/*.md` — исходники страниц
 - `site/assets/` — стили и поиск
@@ -51,7 +51,7 @@
 
 - `CONTRIBUTING.md` — как предложить правку, собрать сайт и проверить источники.
 - `ROADMAP.md` — этапы развития и критерии готовности.
-- Страница «О проекте»: https://metapeka.github.io/whatsapp-security-research/about.html — как устроен проект и откуда факты.
+- Страница «О проекте»: https://metapeka.github.io/radar/about.html — как устроен проект и откуда факты.
 - Шаблоны: Issue «Ошибка в факте», «Новый источник» и Pull Request.
 
 ## Файлы

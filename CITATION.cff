@@ -5,8 +5,8 @@ abstract: "Практическая вики о защите аккаунтов,
 type: website
 version: "0.4"
 date-released: "2026-11-23"
-url: "https://metapeka.github.io/whatsapp-security-research/"
-repository-code: "https://github.com/metapeka/whatsapp-security-research"
+url: "https://metapeka.github.io/radar/"
+repository-code: "https://github.com/metapeka/radar"
 license: CC-BY-SA-4.0
 keywords:
   - безопасность

@@ -25,7 +25,7 @@ PATTERNS = {
     "Signal": re.compile(r"\bSignal\b"),
 }
 EXCLUDE = re.compile(r"\b(Linux kernel|WordPress|Oracle Java|Magento|Drupal|Joomla|plugin|driver)\b", re.I)
-UA = "MultiTool-security-wiki/1.0 (+https://github.com/metapeka/whatsapp-security-research)"
+UA = "MultiTool-security-wiki/1.0 (+https://github.com/metapeka/radar)"
 
 
 def fetch_json(url: str, timeout: int, retries: int = 2):
