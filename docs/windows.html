@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300604">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300604" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=2611300742">
+<link rel="stylesheet" href="assets/tokens-01.css?v=2611300742" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -61,10 +61,58 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Платформы</span><span class="sep">/</span><span class="here">Windows</span></div>
-      <h1>Windows</h1><p class="verified"><time datetime="2026-11-21">проверено 21.11.2026</time></p>
+      <h1>Windows</h1><p class="verified"><time datetime="2026-11-30">проверено 30.11.2026</time></p>
       <blockquote>
 <p>На Windows чаще всего угоняют не «вирусом», а стилером, который забирает профиль браузера вместе с сессией WhatsApp Web.</p>
 </blockquote>
+<h2 id="где-что-искать">Где что искать</h2>
+<table tabindex="0" aria-label="Где что искать">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Задача</th>
+<th scope="col">Что смотреть</th>
+<th scope="col">Раздел</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Зашифровать диск и защитить вход</td>
+<td>BitLocker, Secure Boot + TPM 2.0, Windows Hello, UAC</td>
+<td><a href="#механизмы">Механизмы</a></td>
+</tr>
+<tr class="even">
+<td>Остановить стилер и шифровальщик</td>
+<td>Defender + ASR, Controlled Folder Access, Smart App Control, Recall выключить</td>
+<td><a href="#механизмы">Механизмы</a></td>
+</tr>
+<tr class="odd">
+<td>Понять, что запускается при старте</td>
+<td>Run, Startup-папки, Планировщик, службы, WMI-подписки, IFEO, Winlogon</td>
+<td><a href="#автозагрузка-и-постоянные-механизмы">Автозагрузка</a></td>
+</tr>
+<tr class="even">
+<td>Проверить подозрительный процесс или файл</td>
+<td>Autoruns, Process Explorer, TCPView, Procmon, проверка подписи</td>
+<td><a href="#инструменты">Инструменты</a></td>
+</tr>
+<tr class="odd">
+<td>Найти данные мессенджеров</td>
+<td>Signal, Telegram Desktop, WhatsApp Desktop</td>
+<td><a href="#мессенджеры-на-windows">Мессенджеры</a></td>
+</tr>
+<tr class="even">
+<td>Пройти по пунктам P0 / P1 / P2</td>
+<td>Чек-лист под эту страницу</td>
+<td><a href="#чек-лист">Чек-лист</a></td>
+</tr>
+</tbody>
+</table>
+<p>Порядок такой: сначала шифрование и вход, потом защита от программ, потом автозапуск и разбор подозрений. Чек-лист внизу — короткая версия того же маршрута.</p>
 <h2 id="механизмы">Механизмы</h2>
 <table tabindex="0" aria-label="Механизмы">
 <colgroup>
@@ -324,7 +372,8 @@
 
   <nav class="toc" aria-label="Содержание страницы">
     <div class="toc-title">На странице</div>
-    <a class="d2" href="#механизмы">Механизмы</a>
+    <a class="d2" href="#где-что-искать">Где что искать</a>
+<a class="d2" href="#механизмы">Механизмы</a>
 <a class="d2" href="#автозагрузка-и-постоянные-механизмы">Автозагрузка и постоянные механизмы</a>
 <a class="d2" href="#инструменты">Инструменты</a>
 <a class="d2" href="#мессенджеры-на-windows">Мессенджеры на Windows</a>
@@ -344,7 +393,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300604"></script>
-<script src="assets/app.js?v=2611300604"></script>
+<script src="assets/search-index.js?v=2611300742"></script>
+<script src="assets/app.js?v=2611300742"></script>
 </body>
 </html>

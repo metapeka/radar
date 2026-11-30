@@ -37,6 +37,7 @@ NAV = [
 FLAT = [(slug, label, group) for group, pages in NAV for slug, label in pages]
 
 CALL_NOTES = {"note": "Контекст", "warning": "Важно", "ok": "Проверено", "myth": "Миф"}
+MESSENGERS = {"WhatsApp", "Telegram", "Signal", "MAX"}
 
 
 def pandoc(md: str) -> str:
@@ -377,10 +378,7 @@ def digest_cut() -> str:
     return m.group(1).strip()
 
 
-def now_block() -> str:
-    rows = _md_table(_digest_md(), "## Обновить сейчас")
-    if len(rows) < 3:
-        raise SystemExit("digest.md: в «Обновить сейчас» меньше трёх строк")
+def _radar_items(rows: list) -> str:
     items = []
     for row in rows:
         if len(row) != 4:
@@ -393,10 +391,23 @@ def now_block() -> str:
             f'<span class="radar-ver">{html.escape(version)}</span>'
             f'<span class="radar-why">{html.escape(why)}</span>'
             f'<a href="{html.escape(_first_page(page, "digest.html"), quote=True)}">Чек-лист</a></li>')
-    return (
-        f'<p class="radar-stamp">Данные на {html.escape(digest_cut())}</p>\n'
-        '<h2 id="обновить-сейчас">Обновить сейчас</h2>\n'
-        '<ul class="radar">\n' + "\n".join(items) + "\n</ul>\n")
+    return '<ul class="radar">\n' + "\n".join(items) + "\n</ul>\n"
+
+
+def now_block() -> str:
+    rows = _md_table(_digest_md(), "## Обновить сейчас")
+    if len(rows) < 3:
+        raise SystemExit("digest.md: в «Обновить сейчас» меньше трёх строк")
+    messengers = [r for r in rows if r and r[0].strip() in MESSENGERS]
+    systems = [r for r in rows if not (r and r[0].strip() in MESSENGERS)]
+    out = [f'<p class="radar-stamp">Данные на {html.escape(digest_cut())}</p>',
+           '<h2 id="обновить-сейчас">Обновить сейчас</h2>']
+    if messengers:
+        out += ['<h3 id="сводка-по-мессенджерам">Мессенджеры</h3>', _radar_items(messengers)]
+    if systems:
+        out += ['<h3 id="системы-и-администраторы">Системы и администраторы</h3>',
+                _radar_items(systems)]
+    return "\n".join(out) + "\n"
 
 
 def week_block() -> str:

@@ -14,6 +14,29 @@
 | AppArmor / SELinux | `aa-status` / `getenforce` | MAC-профили приложений | P1 |
 | USBGuard | `usbguard list-devices` | Защита от BadUSB | P2 |
 
+## Ubuntu и Debian
+
+Два дистрибутива, которые встречаются чаще остальных. Отличия — в том, что включено по умолчанию; команды общие.
+
+| Задача | Ubuntu | Debian |
+|---|---|---|
+| Автообновления безопасности | `unattended-upgrades` установлен с 18.04: проверить `systemctl status unattended-upgrades` | по умолчанию не включён: `sudo apt install unattended-upgrades`, затем `sudo dpkg-reconfigure -plow unattended-upgrades` |
+| Репозиторий безопасности | включён | проверить строку `security` в `/etc/apt/sources.list` и `/etc/apt/sources.list.d/` |
+| Ручная проверка обновлений | `sudo apt update && apt list --upgradable` | то же |
+| Установка обновлений | `sudo apt full-upgrade` | то же |
+| Перезагрузка после ядра | `test -f /var/run/reboot-required && cat /var/run/reboot-required.pkgs` | то же; `sudo needrestart -r l`, если установлен |
+| Брандмауэр | `ufw` установлен, но выключен: `sudo ufw default deny incoming`, `sudo ufw allow ssh`, `sudo ufw enable`, `sudo ufw status verbose` | `sudo apt install ufw`, дальше те же команды |
+| AppArmor | включён: `aa-status` | `sudo apt install apparmor apparmor-utils`, затем `aa-status` |
+| Snap-пакеты | `snap list`, `snap refresh --list`; обновляются автоматически | не используется по умолчанию |
+| Чистка старых ядер | `sudo apt autoremove --purge` | то же |
+
+Что проверить руками:
+
+- **Лог автообновлений.** `/var/log/unattended-upgrades/unattended-upgrades.log` — видно, что реально поставилось, а что осталось в `blacklist`.
+- **Отложенные обновления.** `apt-mark showhold` — пакет в hold не обновится никогда, пока его не снимут.
+- **Требуется перезагрузка.** После обновления ядра и systemd защита работает только после ребута; `needrestart` показывает, какие службы ещё живут со старыми библиотеками.
+- **Сторонние репозитории.** Каждый PPA и сторонний `deb` — доверие его владельцу; `ls /etc/apt/sources.list.d/`.
+
 ## Изоляция приложений
 
 | Механизм | Команда | Что даёт |
@@ -65,6 +88,15 @@
 ## Чек-лист
 
 [Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/linux.html) <!--services:linux-->
+
+## Источники
+
+| Что | Первоисточник |
+|---|---|
+| Автообновления Ubuntu | [documentation.ubuntu.com](https://documentation.ubuntu.com/security/security-updates) |
+| `unattended-upgrades` | [manpages.debian.org](https://manpages.debian.org/bookworm/unattended-upgrades/unattended-upgrades.8.en.html) |
+| `ufw` | [manpages.debian.org](https://manpages.debian.org/bookworm/ufw/ufw.8.en.html) |
+| `aa-status` | [manpages.debian.org](https://manpages.debian.org/bookworm/apparmor/aa-status.8.en.html) |
 
 ## Пределы
 

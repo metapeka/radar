@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300604">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300604" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=2611300742">
+<link rel="stylesheet" href="assets/tokens-01.css?v=2611300742" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -61,7 +61,7 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Платформы</span><span class="sep">/</span><span class="here">Linux</span></div>
-      <h1>Linux</h1><p class="verified"><time datetime="2026-11-21">проверено 21.11.2026</time></p>
+      <h1>Linux</h1><p class="verified"><time datetime="2026-11-30">проверено 30.11.2026</time></p>
       <blockquote>
 <p>На настольном Linux главный вектор — не руткит, а кража сессионных данных из домашнего каталога: <code>tdata</code>, профиль Signal, IndexedDB WhatsApp Web.</p>
 </blockquote>
@@ -126,6 +126,76 @@
 </tr>
 </tbody>
 </table>
+<h2 id="ubuntu-и-debian">Ubuntu и Debian</h2>
+<p>Два дистрибутива, которые встречаются чаще остальных. Отличия — в том, что включено по умолчанию; команды общие.</p>
+<table tabindex="0" aria-label="Ubuntu и Debian">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Задача</th>
+<th scope="col">Ubuntu</th>
+<th scope="col">Debian</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Автообновления безопасности</td>
+<td><code>unattended-upgrades</code> установлен с 18.04: проверить <code>systemctl status unattended-upgrades</code></td>
+<td>по умолчанию не включён: <code>sudo apt install unattended-upgrades</code>, затем <code>sudo dpkg-reconfigure -plow unattended-upgrades</code></td>
+</tr>
+<tr class="even">
+<td>Репозиторий безопасности</td>
+<td>включён</td>
+<td>проверить строку <code>security</code> в <code>/etc/apt/sources.list</code> и <code>/etc/apt/sources.list.d/</code></td>
+</tr>
+<tr class="odd">
+<td>Ручная проверка обновлений</td>
+<td><code>sudo apt update &amp;&amp; apt list --upgradable</code></td>
+<td>то же</td>
+</tr>
+<tr class="even">
+<td>Установка обновлений</td>
+<td><code>sudo apt full-upgrade</code></td>
+<td>то же</td>
+</tr>
+<tr class="odd">
+<td>Перезагрузка после ядра</td>
+<td><code>test -f /var/run/reboot-required &amp;&amp; cat /var/run/reboot-required.pkgs</code></td>
+<td>то же; <code>sudo needrestart -r l</code>, если установлен</td>
+</tr>
+<tr class="even">
+<td>Брандмауэр</td>
+<td><code>ufw</code> установлен, но выключен: <code>sudo ufw default deny incoming</code>, <code>sudo ufw allow ssh</code>, <code>sudo ufw enable</code>, <code>sudo ufw status verbose</code></td>
+<td><code>sudo apt install ufw</code>, дальше те же команды</td>
+</tr>
+<tr class="odd">
+<td>AppArmor</td>
+<td>включён: <code>aa-status</code></td>
+<td><code>sudo apt install apparmor apparmor-utils</code>, затем <code>aa-status</code></td>
+</tr>
+<tr class="even">
+<td>Snap-пакеты</td>
+<td><code>snap list</code>, <code>snap refresh --list</code>; обновляются автоматически</td>
+<td>не используется по умолчанию</td>
+</tr>
+<tr class="odd">
+<td>Чистка старых ядер</td>
+<td><code>sudo apt autoremove --purge</code></td>
+<td>то же</td>
+</tr>
+</tbody>
+</table>
+<p>Что проверить руками:</p>
+<ul>
+<li><strong>Лог автообновлений.</strong> <code>/var/log/unattended-upgrades/unattended-upgrades.log</code> — видно, что реально поставилось, а что осталось в <code>blacklist</code>.</li>
+<li><strong>Отложенные обновления.</strong> <code>apt-mark showhold</code> — пакет в hold не обновится никогда, пока его не снимут.</li>
+<li><strong>Требуется перезагрузка.</strong> После обновления ядра и systemd защита работает только после ребута; <code>needrestart</code> показывает, какие службы ещё живут со старыми библиотеками.</li>
+<li><strong>Сторонние репозитории.</strong> Каждый PPA и сторонний <code>deb</code> — доверие его владельцу; <code>ls /etc/apt/sources.list.d/</code>.</li>
+</ul>
 <h2 id="изоляция-приложений">Изоляция приложений</h2>
 <table tabindex="0" aria-label="Изоляция приложений">
 <colgroup>
@@ -330,6 +400,37 @@
 <li><label><input type="checkbox" />osquery для регулярного инвентаря.</label></li>
 <li><label><input type="checkbox" />Отдельный пользователь для экспериментов.</label></li>
 </ul>
+<h2 id="источники">Источники</h2>
+<table tabindex="0" aria-label="Источники">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Что</th>
+<th scope="col">Первоисточник</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Автообновления Ubuntu</td>
+<td><a href="https://documentation.ubuntu.com/security/security-updates">documentation.ubuntu.com</a></td>
+</tr>
+<tr class="even">
+<td><code>unattended-upgrades</code></td>
+<td><a href="https://manpages.debian.org/bookworm/unattended-upgrades/unattended-upgrades.8.en.html">manpages.debian.org</a></td>
+</tr>
+<tr class="odd">
+<td><code>ufw</code></td>
+<td><a href="https://manpages.debian.org/bookworm/ufw/ufw.8.en.html">manpages.debian.org</a></td>
+</tr>
+<tr class="even">
+<td><code>aa-status</code></td>
+<td><a href="https://manpages.debian.org/bookworm/apparmor/aa-status.8.en.html">manpages.debian.org</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="пределы">Пределы</h2>
 <ul>
 <li><code>rkhunter</code> и <code>chkrootkit</code> знают только старые сигнатуры и проверяют систему штатными утилитами, которые руткит может подменять. «Чисто» от них ничего не доказывает.</li>
@@ -351,6 +452,7 @@
   <nav class="toc" aria-label="Содержание страницы">
     <div class="toc-title">На странице</div>
     <a class="d2" href="#механизмы">Механизмы</a>
+<a class="d2" href="#ubuntu-и-debian">Ubuntu и Debian</a>
 <a class="d2" href="#изоляция-приложений">Изоляция приложений</a>
 <a class="d2" href="#аудит-и-обнаружение">Аудит и обнаружение</a>
 <a class="d2" href="#автозагрузка-и-постоянные-механизмы">Автозагрузка и постоянные механизмы</a>
@@ -359,6 +461,7 @@
 <a class="d3" href="#p0">P0</a>
 <a class="d3" href="#p1">P1</a>
 <a class="d3" href="#p2">P2</a>
+<a class="d2" href="#источники">Источники</a>
 <a class="d2" href="#пределы">Пределы</a>
   </nav>
 </div>
@@ -371,7 +474,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300604"></script>
-<script src="assets/app.js?v=2611300604"></script>
+<script src="assets/search-index.js?v=2611300742"></script>
+<script src="assets/app.js?v=2611300742"></script>
 </body>
 </html>
