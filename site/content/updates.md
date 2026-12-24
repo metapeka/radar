@@ -8,6 +8,9 @@
 
 | Дата | Что изменилось | Страницы |
 |---|---|---|
+| 24.12.2026 | Сводка 30.11–24.12: Apple 27.3.1 и CVE-2026-145459 в KEV, декабрьские бюллетени Android и Windows (Exchange), glibc, Firefox, роутеры, Signal Android 8.14.3+, WhatsApp в KEV, 1Password и DoorDash | [Сводка](digest.html) |
+| 24.12.2026 | Платформы и практика: iOS 27.3.1 и ветки 26.7.5/18.7.13/17.7.12, macOS 27.3.1, Android патч 2026-12-05, KB5135566 и Exchange CVE-2026-145693, glibc CVE-2026-136270, Firefox 162.0.1, advisory ASUS/NETGEAR/TP-Link, инциденты 1Password и DoorDash | [iOS](ios.html), [macOS](macos.html), [Android](android.html), [Windows](windows.html), [Linux](linux.html), [Браузеры](browsers.html), [Роутер](routers.html), [Менеджеры паролей](passwords.html), [Проверка утечек](breaches.html) |
+| 24.12.2026 | Мессенджеры: Signal Android 8.14.3+ (CVE-2026-140110, -140111, -144454), CVE-2026-23871 в CISA KEV; Telegram — голосовые через FFmpeg (один источник); таблица CVE в сравнении обновлена | [Signal](signal.html), [WhatsApp](whatsapp.html), [Telegram](telegram.html), [Сравнение](comparison.html) |
 | 24.12.2026 | How-to: связанные устройства и сеансы, минимальные артефакты до очистки, локальная базовая линия на osquery 5.24.1; отдельный круг из пяти проверенных ресурсов с версиями и ограничениями | [How-to](howto.html), [Ресурсы](resources.html) |
 | 30.11.2026 | Радар: добавлены платформы — Windows 11, Windows 10 (ESU), macOS, Ubuntu/Debian, Android, iPhone, с версиями и ссылками | [Радар](index.html), [Windows](windows.html), [Linux](linux.html) |
 | 30.11.2026 | Linux: блок «Ubuntu и Debian» — автообновления, ufw, AppArmor, Snap, источники; Windows: карта «где что искать»; радар разделён на «Мессенджеры» и «Системы» | [Linux](linux.html), [Windows](windows.html), [Радар](index.html) |

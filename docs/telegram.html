@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
-<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=63ab44c13395">
+<link rel="stylesheet" href="assets/tokens-01.css?v=63ab44c13395" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -62,7 +62,7 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Мессенджеры</span><span class="sep">/</span><span class="here">Telegram</span></div>
-      <h1>Telegram</h1><p class="verified"><time datetime="2026-11-23">проверено 23.11.2026</time></p>
+      <h1>Telegram</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
       <blockquote>
 <p>Облачные чаты Telegram не защищены сквозным шифрованием. Главный риск — не перехват, а угон аккаунта по коду из SMS.</p>
 </blockquote>
@@ -132,8 +132,14 @@
 <td>Виджеты: заявлен обход sandbox и RCE на Android 13.2.2; Kaspersky сообщила о WebRAT через виджеты</td>
 <td>CVE нет, детали не раскрыты; обновляться</td>
 </tr>
+<tr>
+<td>07.12.2026</td>
+<td>Голосовые сообщения: исследователь заявил RCE через ошибку FFmpeg</td>
+<td><strong>один источник / не подтверждено</strong>: CVE нет, Telegram ответил, что корень — в FFmpeg 8.1.2 для iOS/Android, по Desktop подтверждения нет; обновить Telegram до последней версии</td>
+</tr>
 </tbody>
 </table>
+<p>Отдельно: 07.12.2026 Ubuntu выпустила USN-9699-1 с Telegram Desktop 7.2.9 (CVE-2026-107181 от 07.10.2026) — это старая ошибка, вне окна; обновите пакет <code>telegram-desktop</code>.</p>
 <p>Это не отменяет главного: массовый вектор — угон аккаунта по коду, а не RCE.</p>
 <h2 id="чек-лист">Чек-лист</h2>
 <h3 id="p0">P0</h3>
@@ -147,7 +153,7 @@
 <h3 id="p1">P1</h3>
 <ul class="task-list">
 <li><label><input type="checkbox" id="check-telegram-006" data-check-id="telegram-006" /><strong>Passkeys</strong>, если доступны в вашей версии.</label></li>
-<li><label><input type="checkbox" id="check-telegram-007" data-check-id="telegram-007" /><strong>Обновление Telegram.</strong> Виджеты незнакомых ботов не запускать: в ноябре 2026 через них доставляли WebRAT.</label></li>
+<li><label><input type="checkbox" id="check-telegram-007" data-check-id="telegram-007" /><strong>Обновление Telegram.</strong> Виджеты незнакомых ботов не запускать: в ноябре 2026 через них доставляли WebRAT; заявление декабря об RCE через голосовые (FFmpeg) не подтверждено — CVE нет.</label></li>
 <li><label><input type="checkbox" id="check-telegram-008" data-check-id="telegram-008" /><strong>Скрытие превью</strong> в уведомлениях — на уровне ОС.</label></li>
 <li><label><input type="checkbox" id="check-telegram-009" data-check-id="telegram-009" /><strong>Ограничение «Кто может добавлять в группы»</strong> — «Мои контакты».</label></li>
 <li><label><input type="checkbox" id="check-telegram-010" data-check-id="telegram-010" /><strong>Проверка активных сессий раз в месяц</strong> — привычка, а не разовая акция.</label></li>
@@ -283,7 +289,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=ba32ab32af75"></script>
-<script src="assets/app.js?v=ba32ab32af75"></script>
+<script src="assets/search-index.js?v=63ab44c13395"></script>
+<script src="assets/app.js?v=63ab44c13395"></script>
 </body>
 </html>

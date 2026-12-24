@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
-<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=63ab44c13395">
+<link rel="stylesheet" href="assets/tokens-01.css?v=63ab44c13395" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -62,7 +62,7 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Платформы</span><span class="sep">/</span><span class="here">Windows</span></div>
-      <h1>Windows</h1><p class="verified"><time datetime="2026-11-30">проверено 30.11.2026</time></p>
+      <h1>Windows</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
       <blockquote>
 <p>На Windows чаще всего угоняют не «вирусом», а стилером, который забирает профиль браузера вместе с сессией WhatsApp Web.</p>
 </blockquote>
@@ -193,6 +193,44 @@
 </tr>
 </tbody>
 </table>
+<h2 id="обновления-декабря-2026">Обновления декабря 2026</h2>
+<table tabindex="0" aria-label="Обновления декабря 2026">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Дата</th>
+<th scope="col">Обновление</th>
+<th scope="col">Что важно</th>
+<th scope="col">Кому</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08.12.2026</td>
+<td>KB5135566 (сборки 26300.10248, 26200.10248, 26100.10248)</td>
+<td>декабрьский Patch Tuesday для Windows 11 26H2, 25H2 и 24H2</td>
+<td>Windows 11</td>
+</tr>
+<tr>
+<td>10.12.2026</td>
+<td>KB5143579 (внеплановое)</td>
+<td>IIS CVE-2026-105519; отдельно .NET CVE-2026-142748</td>
+<td>администраторам IIS и .NET</td>
+</tr>
+<tr>
+<td>06–08.12.2026</td>
+<td>Exchange Server: CVE-2026-145693, CVSS 9.3</td>
+<td>XSS в Outlook on the web: письмо от неаутентифицированного отправителя выполняет скрипт в сессии и читает или отправляет почту от имени пользователя; Microsoft: эксплуатируется; CISA KEV с 07.12.2026 (срок 10.12.2026)</td>
+<td>администраторам Exchange</td>
+</tr>
+</tbody>
+</table>
+<p>Если Exchange Server стоит на своих серверах: применить декабрьское обновление безопасности. Временная мера до патча — Exchange Emergency Mitigation (EOMT с кодом CVE-2026-42897); она не заменяет обновление, а установка Exchange SE CU1 без декабрьского SU от этой ошибки не защищает. Windows 10 — только по подписке Extended Security Updates (см. <a href="digest.html">Сводку</a>). Статус — <strong>подтверждено</strong> (MSRC, CISA KEV).</p>
 <h2 id="автозагрузка-и-постоянные-механизмы">Автозагрузка и постоянные механизмы</h2>
 <table tabindex="0" aria-label="Автозагрузка и постоянные механизмы">
 <colgroup>
@@ -335,7 +373,7 @@
 <li><label><input type="checkbox" id="check-windows-010" data-check-id="windows-010" />Credential Guard (если редакция позволяет).</label></li>
 <li><label><input type="checkbox" id="check-windows-011" data-check-id="windows-011" />Smart App Control — на домашней машине.</label></li>
 <li><label><input type="checkbox" id="check-windows-012" data-check-id="windows-012" />Recall выключен.</label></li>
-<li><label><input type="checkbox" id="check-windows-013" data-check-id="windows-013" />Обновления ОС и приложений автоматические.</label></li>
+<li><label><input type="checkbox" id="check-windows-013" data-check-id="windows-013" />Обновления ОС и приложений автоматические; Windows 11 — KB5135566 (08.12.2026) и KB5143579 (10.12.2026).</label></li>
 <li><label><input type="checkbox" id="check-windows-014" data-check-id="windows-014" />Расширения браузера проверены во всех профилях.</label></li>
 </ul>
 <h3 id="p2">P2</h3>
@@ -375,6 +413,7 @@
     <div class="toc-title">На странице</div>
     <a class="d2" href="#где-что-искать">Где что искать</a>
 <a class="d2" href="#механизмы">Механизмы</a>
+<a class="d2" href="#обновления-декабря-2026">Обновления декабря 2026</a>
 <a class="d2" href="#автозагрузка-и-постоянные-механизмы">Автозагрузка и постоянные механизмы</a>
 <a class="d2" href="#инструменты">Инструменты</a>
 <a class="d2" href="#мессенджеры-на-windows">Мессенджеры на Windows</a>
@@ -395,7 +434,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=ba32ab32af75"></script>
-<script src="assets/app.js?v=ba32ab32af75"></script>
+<script src="assets/search-index.js?v=63ab44c13395"></script>
+<script src="assets/app.js?v=63ab44c13395"></script>
 </body>
 </html>

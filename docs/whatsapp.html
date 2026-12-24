@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
-<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=63ab44c13395">
+<link rel="stylesheet" href="assets/tokens-01.css?v=63ab44c13395" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -62,7 +62,7 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Мессенджеры</span><span class="sep">/</span><span class="here">WhatsApp</span></div>
-      <h1>WhatsApp</h1><p class="verified"><time datetime="2026-11-23">проверено 23.11.2026</time></p>
+      <h1>WhatsApp</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
       <blockquote>
 <p>Сквозное шифрование защищает текст сообщения. Оно не защищает аккаунт, не защищает бэкап и не скрывает метаданные.</p>
 </blockquote>
@@ -165,8 +165,8 @@
 </tbody>
 </table>
 <p>Вывод: сервер не является целью. Дешевле получить код, привязать устройство или прочитать бэкап.</p>
-<h2 id="свежие-cve-ноябрь-2026">Свежие CVE (ноябрь 2026)</h2>
-<table tabindex="0" aria-label="Свежие CVE (ноябрь 2026)">
+<h2 id="свежие-cve-ноябрьдекабрь-2026">Свежие CVE (ноябрь–декабрь 2026)</h2>
+<table tabindex="0" aria-label="Свежие CVE (ноябрь–декабрь 2026)">
 <colgroup>
 <col style="width: 33%" />
 <col style="width: 33%" />
@@ -182,7 +182,7 @@
 <tbody>
 <tr>
 <td>CVE-2026-23871</td>
-<td>Утечка IP через специально собранный рекламный ответ Click to WhatsApp; подозрение на использование в скаме, CVSS 3.5</td>
+<td>Утечка IP через специально собранный рекламный ответ Click to WhatsApp; CVSS 3.5. CISA добавила в KEV 09.12.2026, срок 23.12.2026</td>
 <td>Android и Business до 2.26.17.4</td>
 </tr>
 <tr>
@@ -198,6 +198,7 @@
 </tbody>
 </table>
 <p>Все три закрыты обновлением. Для CVE-2026-23871 WhatsApp говорит о подозрении на использование в скаме; для двух других следов эксплуатации нет.</p>
+<p><strong>Что изменилось в декабре.</strong> 09.12.2026 CISA добавила CVE-2026-23871 в список эксплуатируемых уязвимостей (KEV) со сроком устранения 23.12.2026 — эксплуатация подтверждена. Для пользователя действие не меняется: исправление вышло ещё в ноябре в 2.26.17.4, а в актуальной ветке 2.26.35.74 и новее оно уже есть. Администраторам корпоративных устройств, где версия ниже, — закрыть немедленно. Новых advisory WhatsApp за декабрь нет: на странице WhatsApp Security Advisories (проверено 24.12.2026) последний блок — ноябрь 2026.</p>
 <h2 id="шесть-векторов-угона">Шесть векторов угона</h2>
 <table tabindex="0" aria-label="Шесть векторов угона">
 <colgroup>
@@ -296,7 +297,7 @@
 <li><label><input type="checkbox" id="check-whatsapp-002" data-check-id="whatsapp-002" /><strong>Резервная почта.</strong> <code>Настройки → Аккаунт → Адрес электронной почты</code>. Без неё сброс только через 7 дней ожидания.</label></li>
 <li><label><input type="checkbox" id="check-whatsapp-003" data-check-id="whatsapp-003" /><strong>E2EE-бэкап.</strong> <code>Настройки → Чаты → Резервная копия → Резервная копия со сквозным шифрованием</code>. Пароль или 64-значный ключ — сохранить <strong>вне телефона</strong>. Ключ невосстановим.</label></li>
 <li><label><input type="checkbox" id="check-whatsapp-004" data-check-id="whatsapp-004" /><strong>Ревизия устройств.</strong> <code>Настройки → Связанные устройства</code>. Всё незнакомое — «Выйти». Лимит: 4 устройства плюс телефон.</label></li>
-<li><label><input type="checkbox" id="check-whatsapp-005" data-check-id="whatsapp-005" /><strong>Обновления.</strong> ОС и приложения. CVE-2025-55177 эксплуатировалась в дикой природе; ноябрьские CVE — Android 2.26.35.74 и новее.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-005" data-check-id="whatsapp-005" /><strong>Обновления.</strong> ОС и приложения. CVE-2025-55177 эксплуатировалась в дикой природе; ноябрьские CVE — Android 2.26.35.74 и новее; CVE-2026-23871 в CISA KEV с 09.12.2026 — версия ниже 2.26.17.4 закрывается немедленно.</label></li>
 </ul>
 <h3 id="p1-гигиена">P1 — гигиена</h3>
 <ul class="task-list">
@@ -384,7 +385,7 @@
     <div class="toc-title">На странице</div>
     <a class="d2" href="#что-защищено-а-что-нет">Что защищено, а что нет</a>
 <a class="d2" href="#взламывали-ли-серверы">Взламывали ли серверы</a>
-<a class="d2" href="#свежие-cve-ноябрь-2026">Свежие CVE (ноябрь 2026)</a>
+<a class="d2" href="#свежие-cve-ноябрьдекабрь-2026">Свежие CVE (ноябрь–декабрь 2026)</a>
 <a class="d2" href="#шесть-векторов-угона">Шесть векторов угона</a>
 <a class="d2" href="#что-получает-атакующий">Что получает атакующий</a>
 <a class="d2" href="#чек-лист">Чек-лист</a>
@@ -405,7 +406,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=ba32ab32af75"></script>
-<script src="assets/app.js?v=ba32ab32af75"></script>
+<script src="assets/search-index.js?v=63ab44c13395"></script>
+<script src="assets/app.js?v=63ab44c13395"></script>
 </body>
 </html>

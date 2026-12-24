@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
-<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=63ab44c13395">
+<link rel="stylesheet" href="assets/tokens-01.css?v=63ab44c13395" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -62,10 +62,42 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Платформы</span><span class="sep">/</span><span class="here">macOS</span></div>
-      <h1>macOS</h1><p class="verified"><time datetime="2026-11-21">проверено 21.11.2026</time></p>
+      <h1>macOS</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
       <blockquote>
 <p>Основной риск на Mac — не «вирус», а выданные когда-то разрешения и автозагрузка, о которой вы забыли.</p>
 </blockquote>
+<h2 id="обновления-декабря-2026">Обновления декабря 2026</h2>
+<table tabindex="0" aria-label="Обновления декабря 2026">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Дата</th>
+<th scope="col">Релиз</th>
+<th scope="col">CVE</th>
+<th scope="col">Что закрыто</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21.12.2026</td>
+<td>macOS Golden Gate 27.3.1</td>
+<td>CVE-2026-114015, CVE-2026-145443</td>
+<td>проверка сертификата (перехват трафика сетевым атакующим) и WebKit: сайт мог узнать IP при включённом Private Relay</td>
+</tr>
+<tr>
+<td>21.12.2026</td>
+<td>macOS Tahoe 26.7.5 · Sequoia 15.8.5 · Sonoma 14.8.10</td>
+<td>CVE-2026-114015</td>
+<td>то же для старших веток</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Важно.</strong> iOS-уязвимость CVE-2026-145459 (SQL-инъекция в MobileBackup, эксплуатировалась в целевой атаке, CISA KEV 22.12.2026) <strong>закрыта только в iOS/iPadOS 27.3.1</strong> и в перечисленные релизы macOS не входит. Если вы делаете резервные копии iPhone на Mac — сначала обновите iPhone до 27.3.1. Статус — <strong>подтверждено</strong> (Apple Security Releases, 21.12.2026).</p>
 <h2 id="механизмы">Механизмы</h2>
 <table tabindex="0" aria-label="Механизмы">
 <colgroup>
@@ -275,7 +307,7 @@
 <li><label><input type="checkbox" id="check-macos-001" data-check-id="macos-001" />FileVault включён, recovery key сохранён вне Mac.</label></li>
 <li><label><input type="checkbox" id="check-macos-002" data-check-id="macos-002" />Gatekeeper не в режиме «Anywhere».</label></li>
 <li><label><input type="checkbox" id="check-macos-003" data-check-id="macos-003" /><code>csrutil status</code> → enabled.</label></li>
-<li><label><input type="checkbox" id="check-macos-004" data-check-id="macos-004" />Автообновления ОС включены.</label></li>
+<li><label><input type="checkbox" id="check-macos-004" data-check-id="macos-004" />Автообновления ОС включены; версия не ниже 27.3.1 (старшие ветки — 26.7.5, 15.8.5, 14.8.10), CVE-2026-114015.</label></li>
 <li><label><input type="checkbox" id="check-macos-005" data-check-id="macos-005" />Ревизия TCC: Accessibility, Full Disk Access, Screen Recording, Input Monitoring — только известные приложения.</label></li>
 <li><label><input type="checkbox" id="check-macos-006" data-check-id="macos-006" />Login Items: ничего незнакомого.</label></li>
 <li><label><input type="checkbox" id="check-macos-007" data-check-id="macos-007" />Профили конфигурации отсутствуют (или объяснимы).</label></li>
@@ -323,7 +355,8 @@
 
   <nav class="toc" aria-label="Содержание страницы">
     <div class="toc-title">На странице</div>
-    <a class="d2" href="#механизмы">Механизмы</a>
+    <a class="d2" href="#обновления-декабря-2026">Обновления декабря 2026</a>
+<a class="d2" href="#механизмы">Механизмы</a>
 <a class="d2" href="#разрешения-которые-надо-перечитать">Разрешения, которые надо перечитать</a>
 <a class="d2" href="#автозагрузка-и-постоянные-механизмы">Автозагрузка и постоянные механизмы</a>
 <a class="d2" href="#инструменты">Инструменты</a>
@@ -345,7 +378,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=ba32ab32af75"></script>
-<script src="assets/app.js?v=ba32ab32af75"></script>
+<script src="assets/search-index.js?v=63ab44c13395"></script>
+<script src="assets/app.js?v=63ab44c13395"></script>
 </body>
 </html>

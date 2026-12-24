@@ -738,6 +738,489 @@
           "path": "provenance/.private/osquery-license-5-24-1-20261224T012913Z.html"
         }
       ]
+    },
+    {
+      "id": "cisa-kev-2026-12-24",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "title": "Known Exploited Vulnerabilities Catalog (feed)",
+      "author": "CISA",
+      "publisher": "CISA",
+      "published": "2026-12-24",
+      "kind": "dataset",
+      "lang": "en",
+      "note": "Записи декабря 2026: CVE-2026-145693 (07.12), CVE-2026-23871 (09.12), CVE-2026-145459 (22.12) и сроки устранения.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:44:59Z",
+          "status": 200,
+          "content_type": "application/json",
+          "etag": "\"1eb564-66350b15a7588\"",
+          "last_modified": "Wed, 23 Dec 2026 17:48:04 GMT",
+          "bytes": 2012516,
+          "sha256": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b",
+          "path": "provenance/.private/cisa-kev-2026-12-24-20261224T134459Z.json"
+        }
+      ]
+    },
+    {
+      "id": "apple-ios-27-3-1-2026-12-21",
+      "url": "https://support.apple.com/en-us/150281",
+      "title": "About the security content of iOS 27.3.1 and iPadOS 27.3.1",
+      "author": "Apple",
+      "publisher": "Apple",
+      "published": "2026-12-21",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "CVE-2026-145459 (MobileBackup, эксплуатация в целевых атаках), CVE-2026-114015 (boringssl), CVE-2026-145443 (WebKit/Private Relay).",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:01Z",
+          "status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "etag": "\"51acdb978957f13b3d13d57d5ebef16c--gzip\"",
+          "last_modified": "Mon, 21 Dec 2026 19:50:53 GMT",
+          "bytes": 110666,
+          "sha256": "e386122bfe4483ddbd8f7b7bb973a7e5e7377c25c36479ccf3421c32c4e0cee1",
+          "path": "provenance/.private/apple-ios-27-3-1-2026-12-21-20261224T134501Z.html"
+        }
+      ]
+    },
+    {
+      "id": "apple-macos-27-3-1-2026-12-21",
+      "url": "https://support.apple.com/en-us/150285",
+      "title": "About the security content of macOS Golden Gate 27.3.1",
+      "author": "Apple",
+      "publisher": "Apple",
+      "published": "2026-12-21",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "CVE-2026-114015 и CVE-2026-145443; CVE-2026-145459 в macOS-релиз не входит.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:02Z",
+          "status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "etag": "\"51acdb978957f13b3d13d57d5ebef16c--gzip\"",
+          "last_modified": "Mon, 21 Dec 2026 20:22:28 GMT",
+          "bytes": 109516,
+          "sha256": "73c35e41e7a6b350d5835fba29cd7a55c4d5c89d857b5538d87ddaae9b806899",
+          "path": "provenance/.private/apple-macos-27-3-1-2026-12-21-20261224T134502Z.html"
+        }
+      ]
+    },
+    {
+      "id": "android-bulletin-2026-12-01",
+      "url": "https://source.android.com/docs/security/bulletin/2026/2026-12-01",
+      "title": "Android Security Bulletin—December 2026",
+      "author": "Google",
+      "publisher": "Android Open Source Project",
+      "published": "2026-12-07",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "Патч-уровень 2026-12-05, 21 CVE; критические в System: CVE-2026-55268, CVE-2026-58820, CVE-2026-59062.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:04Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": "Fri, 11 Dec 2026 03:31:46 GMT",
+          "bytes": 189947,
+          "sha256": "f2120ce6570e98578f7badf73cb7d7dd321a6a57ef18e043331335c5afe3b3c7",
+          "path": "provenance/.private/android-bulletin-2026-12-01-20261224T134504Z.html"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-kb5135566-2026-12-08",
+      "url": "https://support.microsoft.com/help/5135566",
+      "title": "December 8, 2026 — KB5135566 (OS Builds 26300.10248, 26200.10248 and 26100.10248)",
+      "author": "Microsoft",
+      "publisher": "Microsoft Support",
+      "published": "2026-12-08",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "Декабрьское обновление безопасности Windows 11 26H2/25H2/24H2.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:07Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 213556,
+          "sha256": "4cf435ac2ddcea8edbbca44481f199b351d17b49003e6d6f8c3e163b9b103629",
+          "path": "provenance/.private/microsoft-kb5135566-2026-12-08-20261224T134507Z.html"
+        }
+      ]
+    },
+    {
+      "id": "microsoft-kb5143579-2026-12-10",
+      "url": "https://support.microsoft.com/help/5143579",
+      "title": "December 10, 2026 — KB5143579 (OS Builds 26300.10251, 26200.10251 and 26100.10251) Out-of-band",
+      "author": "Microsoft",
+      "publisher": "Microsoft Support",
+      "published": "2026-12-10",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "Внеплановое обновление: IIS CVE-2026-105519; отдельно от .NET CVE-2026-142748.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:10Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 204738,
+          "sha256": "613eb33d67586d51dcee49a43fcf59588363dd1917d22d9794d35f02b034ce7b",
+          "path": "provenance/.private/microsoft-kb5143579-2026-12-10-20261224T134510Z.html"
+        }
+      ]
+    },
+    {
+      "id": "msrc-cve-2026-145693-2026-12-08",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+      "title": "CVE-2026-145693 — Microsoft Exchange Server Spoofing Vulnerability",
+      "author": "Microsoft",
+      "publisher": "Microsoft Security Response Center",
+      "published": "2026-12-08",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "XSS в Outlook on the web, CVSS 9.3, Exploited: Yes; проверено по CVRF за декабрь 2026.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:11Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": "Thursday, 24-Dec-2026 13:45:11 GMT",
+          "bytes": 2717,
+          "sha256": "31607e3f90a9b48dfe0ea08360e0b4cf58247fbce6a147f2e17bb6c884d376ae",
+          "path": "provenance/.private/msrc-cve-2026-145693-2026-12-08-20261224T134511Z.html"
+        }
+      ]
+    },
+    {
+      "id": "mozilla-mfsa-2026-136-2026-12-08",
+      "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-136/",
+      "title": "Security Vulnerabilities fixed in Firefox 162",
+      "author": "Mozilla",
+      "publisher": "Mozilla",
+      "published": "2026-12-08",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "Firefox 162: CVE-2026-147090 (New Tab Page, moderate) и другие.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:13Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "\"c3a2eda1fd374c602b991379c05173c7\"",
+          "last_modified": null,
+          "bytes": 97020,
+          "sha256": "12f00ae7ed05e4b4aab2dc6c57d0f14923373c28f34efbca9ebfaf1830bacad1",
+          "path": "provenance/.private/mozilla-mfsa-2026-136-2026-12-08-20261224T134513Z.html"
+        }
+      ]
+    },
+    {
+      "id": "mozilla-mfsa-2026-138-2026-12-08",
+      "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/",
+      "title": "Security Vulnerabilities fixed in Firefox ESR 153.9",
+      "author": "Mozilla",
+      "publisher": "Mozilla",
+      "published": "2026-12-08",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "Firefox ESR 153.9: исправления для ветки ESR.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:14Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "\"8a7d786957fe6876cf094942e4e1477e\"",
+          "last_modified": null,
+          "bytes": 91121,
+          "sha256": "2ef13348700d5c30504e7682297384d0a308ee6ece3c491d8ab52cdcc4aa4378",
+          "path": "provenance/.private/mozilla-mfsa-2026-138-2026-12-08-20261224T134514Z.html"
+        }
+      ]
+    },
+    {
+      "id": "mozilla-mfsa-2026-142-2026-12-15",
+      "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/",
+      "title": "Security Vulnerabilities fixed in Firefox 162.0.1",
+      "author": "Mozilla",
+      "publisher": "Mozilla",
+      "published": "2026-12-15",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "Firefox 162.0.1: CVE-2026-151049, high.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:15Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "\"4ab080e11166693c34931dcab6a7d604\"",
+          "last_modified": null,
+          "bytes": 35883,
+          "sha256": "81471325b8b69aeae6062063e68c85bd5bca61c40d2924d6a6be88547bc70269",
+          "path": "provenance/.private/mozilla-mfsa-2026-142-2026-12-15-20261224T134515Z.html"
+        }
+      ]
+    },
+    {
+      "id": "ubuntu-usn-9730-1-2026-12-08",
+      "url": "https://ubuntu.com/security/notices/USN-9730-1",
+      "title": "USN-9730-1: GNU C Library vulnerabilities",
+      "author": "Canonical",
+      "publisher": "Ubuntu Security Notices",
+      "published": "2026-12-08",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "glibc CVE-2026-136270 и ещё пять; 24.04 — 2.39-0ubuntu8.13, 22.04 — 2.35-0ubuntu3.19.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:17Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 80055,
+          "sha256": "708242330cf7fb46569e5882b07c9e565abe0002339c09f48dbd325452aa1707",
+          "path": "provenance/.private/ubuntu-usn-9730-1-2026-12-08-20261224T134517Z.html"
+        }
+      ]
+    },
+    {
+      "id": "debian-dsa-6693-1-2026-12",
+      "url": "https://www.debian.org/security/2026/dsa-6693",
+      "title": "DSA-6693-1 glibc - security update",
+      "author": "Debian",
+      "publisher": "Debian Security",
+      "published": "2026-12-08",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "glibc CVE-2026-136270 в trixie: 2.41-12+deb13u6; bookworm — 2.36-9+deb12u15 (DLA-4975-1).",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:20Z",
+          "status": 200,
+          "content_type": "text/html",
+          "etag": "W/\"1ac6-6622f20ce8011-gzip\"",
+          "last_modified": "Wed, 09 Dec 2026 08:20:13 GMT",
+          "bytes": 6854,
+          "sha256": "8d9bea9a5f32f2726a2f113163c1a9e78da01da341294731a19d1801355d27f4",
+          "path": "provenance/.private/debian-dsa-6693-1-2026-12-20261224T134520Z.html"
+        }
+      ]
+    },
+    {
+      "id": "asus-security-advisory-2026-12-02",
+      "url": "https://www.asus.com/security-advisory/",
+      "title": "Security Update for ASUS Router Firmware (3.0.0.6_102 series)",
+      "author": "ASUS",
+      "publisher": "ASUS PSIRT",
+      "published": "2026-12-02",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "CVE-2026-16688 (CVSS 5.3) и CVE-2026-124614 (CVSS 7.1): соседний по сети атакующий без аутентификации.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:55:29Z",
+          "status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 79291,
+          "sha256": "4ee579e221a79b41ea9c34cc100217028735cfcc25fa14c043dc8cd510ba18a5",
+          "path": "provenance/.private/asus-security-advisory-2026-12-02-20261224T135529Z.html"
+        }
+      ]
+    },
+    {
+      "id": "netgear-kb-000071028-2026-12-15",
+      "url": "https://kb.netgear.com/000071028/December-2026-NETGEAR-Security-Advisory",
+      "title": "December 2026 NETGEAR Security Advisory",
+      "author": "NETGEAR",
+      "publisher": "NETGEAR Support",
+      "published": "2026-12-15",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "PHP2SHELL CVE-2026-109618/109619 в Nighthawk (локальная админка), CVE-2026-142520 (RAX30), EOS-модели D6400 и R7000.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:24Z",
+          "status": 200,
+          "content_type": "text/html;charset=UTF-8",
+          "etag": null,
+          "last_modified": "Thu, 24 Dec 2026 13:45:24 GMT",
+          "bytes": 145990,
+          "sha256": "d30485f1300b120f8e16d4bcc3686cc84ce4a355d84a655de44e47781dfd2359",
+          "path": "provenance/.private/netgear-kb-000071028-2026-12-15-20261224T134524Z.html"
+        }
+      ]
+    },
+    {
+      "id": "tplink-faq-5434-2026-12-14",
+      "url": "https://www.tp-link.com/us/support/faq/5434/",
+      "title": "Security Advisory: Heap-Based Buffer Overflow in MediaTek WiFi AP Driver (CVE-2026-79062)",
+      "author": "TP-Link",
+      "publisher": "TP-Link",
+      "published": "2026-12-14",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "CVE-2026-79062, CVSS 6.4: неаутентифицированный атакующий в радиусе Wi-Fi; исправленные прошивки для LTE-роутеров, WR850N, Archer C20, EC220-F5.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:26Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 219109,
+          "sha256": "2e874973c5b6f8d5fa31c1ed6a5d3ecfc266069271124f5f5d7333d8d24b45b8",
+          "path": "provenance/.private/tplink-faq-5434-2026-12-14-20261224T134526Z.html"
+        }
+      ]
+    },
+    {
+      "id": "onepassword-root-cause-2026-12-17",
+      "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+      "title": "November 2026 security incident: Root cause and remediation",
+      "author": "1Password",
+      "publisher": "1Password",
+      "published": "2026-12-17",
+      "kind": "article",
+      "lang": "en",
+      "note": "Причина инцидента ноября 2026: украденный GitHub-токен, вредоносный релиз бэкенда, утечка части записей пользователей 1Password.com (США); хранилища не затронуты.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:28Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "\"glu1ip38nv4k5n\"",
+          "last_modified": null,
+          "bytes": 212905,
+          "sha256": "2edde191a09eedc4f8e8b32fd35efda05b10cb81c9b1b176323433aef3f89d7c",
+          "path": "provenance/.private/onepassword-root-cause-2026-12-17-20261224T134528Z.html"
+        }
+      ]
+    },
+    {
+      "id": "doordash-nov-2026-incident",
+      "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+      "title": "What to know about a recent DoorDash security incident",
+      "author": "DoorDash",
+      "publisher": "DoorDash Help Center",
+      "published": "2026-11-30",
+      "kind": "article",
+      "lang": "en",
+      "note": "Ноябрь 2026: доступ к контактным данным пользователей через автоматизированные AI-инструменты; пароли и платёжные данные не затронуты.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:29Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 422871,
+          "sha256": "e2ac01160c07250610af42e9d1203370f88a09bbeea5c614330da37ea22e0338",
+          "path": "provenance/.private/doordash-nov-2026-incident-20261224T134529Z.html"
+        }
+      ]
+    },
+    {
+      "id": "github-securitylab-ghsl-2026-110",
+      "url": "https://securitylab.github.com/advisories/GHSL-2026-110_Signal-Android/",
+      "title": "GHSL-2026-110: Local apps can decrypt and play Signal for Android audio attachments on a locked device - CVE-2026-140110",
+      "author": "Jaroslav Lobačevski",
+      "publisher": "GitHub Security Lab",
+      "published": "2026-12-18",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "Signal Android 6.30.0+ через экспортированный MediaSession; исправлено в 8.14.3.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:31Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "\"6b296be8-18d9e\"",
+          "last_modified": "Mon, 21 Dec 2026 18:11:52 GMT",
+          "bytes": 101790,
+          "sha256": "b0f24b3b6417bd9c904e49c1acce71bda306ac92dbb195941f93b02772c73c82",
+          "path": "provenance/.private/github-securitylab-ghsl-2026-110-20261224T134531Z.html"
+        }
+      ]
+    },
+    {
+      "id": "github-securitylab-ghsl-2026-111",
+      "url": "https://securitylab.github.com/advisories/GHSL-2026-111_Signal-Android/",
+      "title": "GHSL-2026-111: Local apps can read Signal for Android conversation metadata via exported MediaSession - CVE-2026-140111",
+      "author": "Jaroslav Lobačevski",
+      "publisher": "GitHub Security Lab",
+      "published": "2026-12-18",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "Метаданные переписки Signal Android через тот же MediaSession; исправлено в 8.14.3.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:32Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "\"6b296be8-16857\"",
+          "last_modified": "Mon, 21 Dec 2026 18:11:52 GMT",
+          "bytes": 92247,
+          "sha256": "921cc235ff7b13ede86fc65229a0cae8efa47367060c39082a8ae78baff1e000",
+          "path": "provenance/.private/github-securitylab-ghsl-2026-111-20261224T134532Z.html"
+        }
+      ]
+    },
+    {
+      "id": "cve-2026-144454",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-144454",
+      "title": "CVE-2026-144454: Signal-Android APNG decoder denial of service",
+      "author": "AISLE (CNA)",
+      "publisher": "CVE.org",
+      "published": "2026-12-03",
+      "kind": "advisory",
+      "lang": "en",
+      "note": "Signal-Android до 7.56.5: переполнение памяти при открытии выбора вложений, CVSS 4.6.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:34Z",
+          "status": 200,
+          "content_type": "text/html",
+          "etag": "\"6b7890d8ea74e0a4dd5f369c90a5e3f0\"",
+          "last_modified": "Tue, 22 Dec 2026 19:33:55 GMT",
+          "bytes": 880,
+          "sha256": "6f8fe71a51b4af62ec32a434131f0882115fc1968399f3b166e531bc6fcdd9f2",
+          "path": "provenance/.private/cve-2026-144454-20261224T134534Z.html"
+        }
+      ]
+    },
+    {
+      "id": "whatsapp-security-advisories-2026-12-24",
+      "url": "https://www.whatsapp.com/security/advisories/",
+      "title": "WhatsApp Security Advisories",
+      "author": "WhatsApp",
+      "publisher": "WhatsApp",
+      "published": "2026-12-24",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Проверено 24.12.2026: последний блок — ноябрь 2026, декабрьских advisory нет.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T13:45:36Z",
+          "status": 200,
+          "content_type": "text/html; charset=\"utf-8\"",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 197728,
+          "sha256": "1f8755aa196974d60150719d2b82d535874b8e46d5e5bb32e8f1f2c1e48828ca",
+          "path": "provenance/.private/whatsapp-security-advisories-2026-12-24-20261224T134536Z.html"
+        }
+      ]
     }
   ]
 }

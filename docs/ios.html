@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
-<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=63ab44c13395">
+<link rel="stylesheet" href="assets/tokens-01.css?v=63ab44c13395" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -62,7 +62,7 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Платформы</span><span class="sep">/</span><span class="here">iOS</span></div>
-      <h1>iOS</h1><p class="verified"><time datetime="2026-11-23">проверено 23.11.2026</time></p>
+      <h1>iOS</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
       <blockquote>
 <p>На iPhone почти нет «вирусного» вектора — зато есть кража кода-пароля, подглядывание и профили конфигурации. И есть жёсткая привязка защиты к версии iOS.</p>
 </blockquote>
@@ -120,7 +120,43 @@
 </tbody>
 </table>
 <p>Важно про модели: <strong>iOS 18 поддерживают iPhone XS, XS Max и XR и новее.</strong> iPhone X (A11) на iOS 18 не обновляется — его последняя версия 16.7.16 (11 мая 2026). Если на устройстве «iPhone X» установилась 18.7.12, это XS/XR, а не X.</p>
-<p>Актуальная ветка 18.7 на ноябрь 2026 — <strong>18.7.12 (сборка 22H390, 9 ноября 2026)</strong>: шесть CVE в Bluetooth, AirPlay, CoreUtils (две), MediaRemote и rapportd, включая спаривание Bluetooth без участия пользователя. Эксплуатации в дикой природе Apple не заявляла.</p>
+<p>Актуальные версии на 24 декабря 2026: <strong>iOS/iPadOS 27.3.1</strong> (21.12.2026), для планшетов на ветке 26 — <strong>iPadOS 26.7.5</strong>, для iPhone XS/XS Max/XR и iPad 7 — <strong>iOS/iPadOS 18.7.13</strong>, для старых iPad — <strong>iPadOS 17.7.12</strong>. Ветка 18.7.12 (9 ноября 2026) закрывала шесть CVE в Bluetooth, AirPlay, CoreUtils, MediaRemote и rapportd; декабрьский релиз её заменил.</p>
+<h2 id="обновления-декабря-2026">Обновления декабря 2026</h2>
+<div class="callout warning"><span class="callout-title">Важно</span>
+<p><strong>CVE-2026-145459</strong> в MobileBackup — SQL-инъекция при обработке специально собранной SQLite-базы во время резервного копирования, выполнение кода. Apple: «могла быть использована в исключительно сложной целевой атаке» против отдельных людей на версиях до iOS 27.3. Исправлено <strong>только в iOS/iPadOS 27.3.1</strong> (21.12.2026); CISA добавила в KEV 22.12.2026 со сроком устранения 25.12.2026. Ветки iPadOS 26.7.5, iOS/iPadOS 18.7.13 и iPadOS 17.7.12 этот CVE <strong>не закрывают</strong>.</p>
+</div>
+<table tabindex="0" aria-label="Обновления декабря 2026">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Дата</th>
+<th scope="col">Релиз</th>
+<th scope="col">CVE</th>
+<th scope="col">Кому</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21.12.2026</td>
+<td>iOS/iPadOS 27.3.1</td>
+<td>CVE-2026-145459 (MobileBackup, эксплуатируется), CVE-2026-114015 (boringssl), CVE-2026-145443 (WebKit)</td>
+<td>iPhone 11 и новее, iPad Pro 12.9 4-го поколения и новее, iPad Air 4+, iPad 9+, iPad mini 6+</td>
+</tr>
+<tr>
+<td>21.12.2026</td>
+<td>iPadOS 26.7.5 · iOS/iPadOS 18.7.13 · iPadOS 17.7.12</td>
+<td>CVE-2026-114015 (boringssl)</td>
+<td>промежуточные ветки и старые устройства</td>
+</tr>
+</tbody>
+</table>
+<p>CVE-2026-114015 — ошибка проверки сертификата: атакующий в привилегированной позиции в сети мог перехватывать трафик. CVE-2026-145443 — сайт мог узнать реальный IP при включённом iCloud Private Relay (исправлено также в macOS Golden Gate 27.3.1).</p>
+<p><strong>Что делать.</strong> Обновиться до 27.3.1: <code>Настройки → Основные → Обновление ПО</code>; на устройствах без 27.3 — iPadOS 26.7.5, iOS/iPadOS 18.7.13 или iPadOS 17.7.12. Проверить установку вручную: дедлайн KEV 25.12.2026. Резервную копию в доверенный Mac или ПК делать только после обновления обеих сторон — 145459 работает на приёме бэкапа. Статус — <strong>подтверждено</strong> (Apple Security Releases, CISA KEV).</p>
 <h2 id="микрофон-без-разрешения">Микрофон без разрешения</h2>
 <div class="callout warning"><span class="callout-title">Важно</span>
 <p>CVE-2026-65339: приложение могло записывать звук после нажатия «Не разрешать». Исправлено в iOS 26.6.1 и iPadOS 26.6.1 (17 августа 2026), для старых устройств — в iOS 18.7.11 (26 октября 2026).</p>
@@ -274,7 +310,7 @@ mvt-ios check-backup --iocs malware.stix2 ./decrypted</code></pre>
 <li><label><input type="checkbox" id="check-ios-003" data-check-id="ios-003" />Advanced Data Protection включён, recovery key сохранён.</label></li>
 <li><label><input type="checkbox" id="check-ios-004" data-check-id="ios-004" />Профили конфигурации: список пуст.</label></li>
 <li><label><input type="checkbox" id="check-ios-005" data-check-id="ios-005" />Пользовательские корневые сертификаты: незнакомых нет.</label></li>
-<li><label><input type="checkbox" id="check-ios-006" data-check-id="ios-006" />Автообновления iOS включены; версия не ниже 26.6.1 или 18.7.11 (CVE-2026-65339).</label></li>
+<li><label><input type="checkbox" id="check-ios-006" data-check-id="ios-006" />Автообновления iOS включены; версия не ниже 27.3.1, на ветках без 27.3 — 26.7.5, 18.7.13 или 17.7.12 (CVE-2026-145459, CVE-2026-114015).</label></li>
 <li><label><input type="checkbox" id="check-ios-007" data-check-id="ios-007" />E2EE-бэкап WhatsApp (см. <a href="whatsapp.html">WhatsApp</a>).</label></li>
 </ul>
 <h3 id="p1">P1</h3>
@@ -328,6 +364,7 @@ mvt-ios check-backup --iocs malware.stix2 ./decrypted</code></pre>
   <nav class="toc" aria-label="Содержание страницы">
     <div class="toc-title">На странице</div>
     <a class="d2" href="#версии-и-возможности">Версии и возможности</a>
+<a class="d2" href="#обновления-декабря-2026">Обновления декабря 2026</a>
 <a class="d2" href="#микрофон-без-разрешения">Микрофон без разрешения</a>
 <a class="d2" href="#ключевые-механизмы">Ключевые механизмы</a>
 <a class="d2" href="#профили-и-сертификаты">Профили и сертификаты</a>
@@ -350,7 +387,7 @@ mvt-ios check-backup --iocs malware.stix2 ./decrypted</code></pre>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=ba32ab32af75"></script>
-<script src="assets/app.js?v=ba32ab32af75"></script>
+<script src="assets/search-index.js?v=63ab44c13395"></script>
+<script src="assets/app.js?v=63ab44c13395"></script>
 </body>
 </html>

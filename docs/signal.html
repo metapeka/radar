@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
-<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=63ab44c13395">
+<link rel="stylesheet" href="assets/tokens-01.css?v=63ab44c13395" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -62,7 +62,7 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Мессенджеры</span><span class="sep">/</span><span class="here">Signal</span></div>
-      <h1>Signal</h1><p class="verified"><time datetime="2026-11-23">проверено 23.11.2026</time></p>
+      <h1>Signal</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
       <blockquote>
 <p>Наименьшая поверхность атаки из трёх мессенджеров. Но привязка устройств остаётся реальным вектором.</p>
 </blockquote>
@@ -73,42 +73,45 @@
 <li>Открытый протокол и открытый клиент.</li>
 <li>Нет облачного бэкапа по умолчанию: история живёт на устройстве (на Android есть локальный экспорт).</li>
 </ul>
-<h2 id="свежая-уязвимость">Свежая уязвимость</h2>
-<table tabindex="0" aria-label="Свежая уязвимость">
+<h2 id="свежие-уязвимости-декабрь-2026">Свежие уязвимости (декабрь 2026)</h2>
+<table tabindex="0" aria-label="Свежие уязвимости (декабрь 2026)">
 <colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
 </colgroup>
 <thead>
 <tr>
-<th scope="col">Параметр</th>
-<th scope="col">Значение</th>
+<th scope="col">Дата</th>
+<th scope="col">Что</th>
+<th scope="col">Исправление</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>CVE</td>
-<td>CVE-2026-113380, CVSS 9.3</td>
+<td>18.12.2026</td>
+<td>CVE-2026-140110 (GHSL-2026-110): Signal для Android 6.30.0+ экспортирует MediaSession для голосовых заметок и принимает подключения любого установленного приложения. При включённом экране блокировки Signal чужое приложение без разрешений может включить воспроизведение аудиовложений и перебирать их по ID</td>
+<td>8.14.3 (стабильный релиз 09.06.2026)</td>
 </tr>
 <tr>
-<td>Где</td>
-<td>RingRTC до 2.72.0 — библиотека звонков</td>
+<td>18.12.2026</td>
+<td>CVE-2026-140111 (GHSL-2026-111): через тот же MediaSession читаются метаданные переписки — имя отправителя, название чата, ID получателя и время сообщения. Работает и на заблокированном устройстве</td>
+<td>8.14.3</td>
 </tr>
 <tr>
-<td>Что</td>
-<td>собеседник переполняет очередь событий, и завершение звонка не срабатывает: аудио, возможно видео, остаются активными</td>
+<td>03.12.2026</td>
+<td>CVE-2026-144454: APNG-декодер Signal для Android до 7.56.5 выделяет буфер по размерам из заголовка картинки; специально собранный APNG в галерее роняет приложение по памяти при открытии выбора вложений, CVSS 4.6</td>
+<td>7.56.5</td>
 </tr>
 <tr>
-<td>Исправление</td>
-<td>RingRTC 2.72.0; код исправлен 4 сентября, CVE опубликован 20 октября 2026</td>
-</tr>
-<tr>
-<td>Эксплуатация</td>
-<td>не заявлена</td>
+<td>20.10.2026</td>
+<td>CVE-2026-113380, CVSS 9.3: RingRTC до 2.72.0 — собеседник не даёт завершить звонок, аудио и видео остаются активными</td>
+<td>RingRTC 2.72.0 (код исправлен 04.09.2026)</td>
 </tr>
 </tbody>
 </table>
-<p>Обновитесь. До обновления не говорите чувствительное сразу после «положить трубку»: индикатора «звонок не завершился» нет.</p>
+<p>Что делать: обновиться до <strong>8.14.3 или новее</strong> — эта версия закрывает все три Android-CVE декабря (она новее 7.56.5). Следов эксплуатации ни в одном из advisory нет; данные по GHSL-2026-110/111 опубликованы GitHub Security Lab 18.12.2026, через полгода после выхода исправления. Статус — <strong>подтверждено</strong> (advisory GitHub Security Lab, CVE.org, CISA KEV не содержит этих записей).</p>
+<p>До обновления: не оставляйте телефон с включённым Signal без присмотра и не рассчитывайте, что экранная блокировка Signal защищает вложения от других приложений на том же устройстве. Индикатора «звонок не завершился» по CVE-2026-113380 нет — не говорите чувствительное сразу после «положить трубку».</p>
 <h2 id="главный-вектор">Главный вектор</h2>
 <p>Связанные устройства. Схема та же, что в WhatsApp: жертву убеждают отсканировать QR «для приглашения в группу» или «для проверки безопасности» — и получают вторую сессию, которая видит новые сообщения в реальном времени.</p>
 <p>В 2025 году эту технику использовали против Signal и WhatsApp в целевых кампаниях. Защита не в криптографии, а в привычке проверять список устройств.</p>
@@ -118,7 +121,7 @@
 <li><label><input type="checkbox" id="check-signal-001" data-check-id="signal-001" /><strong>Registration Lock (PIN).</strong> <code>Настройки → Приватность → Registration Lock</code>. Без PIN при переоформлении номера аккаунт можно перехватить.</label></li>
 <li><label><input type="checkbox" id="check-signal-002" data-check-id="signal-002" /><strong>Ревизия связанных устройств.</strong> <code>Настройки → Связанные устройства</code> — удалить всё незнакомое.</label></li>
 <li><label><input type="checkbox" id="check-signal-003" data-check-id="signal-003" /><strong>PIN-код приложения и автоблокировка</strong> — на уровне ОС или самого Signal.</label></li>
-<li><label><input type="checkbox" id="check-signal-004" data-check-id="signal-004" /><strong>Обновления.</strong> Signal обновляется часто; RingRTC 2.72.0+ закрывает CVE-2026-113380.</label></li>
+<li><label><input type="checkbox" id="check-signal-004" data-check-id="signal-004" /><strong>Обновления.</strong> Signal обновляется часто; RingRTC 2.72.0+ закрывает CVE-2026-113380, Android 8.14.3+ — CVE-2026-140110, -140111 и -144454.</label></li>
 </ul>
 <h3 id="p1">P1</h3>
 <ul class="task-list">
@@ -180,7 +183,7 @@
   <nav class="toc" aria-label="Содержание страницы">
     <div class="toc-title">На странице</div>
     <a class="d2" href="#что-даёт">Что даёт</a>
-<a class="d2" href="#свежая-уязвимость">Свежая уязвимость</a>
+<a class="d2" href="#свежие-уязвимости-декабрь-2026">Свежие уязвимости (декабрь 2026)</a>
 <a class="d2" href="#главный-вектор">Главный вектор</a>
 <a class="d2" href="#чек-лист">Чек-лист</a>
 <a class="d3" href="#p0">P0</a>
@@ -200,7 +203,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=ba32ab32af75"></script>
-<script src="assets/app.js?v=ba32ab32af75"></script>
+<script src="assets/search-index.js?v=63ab44c13395"></script>
+<script src="assets/app.js?v=63ab44c13395"></script>
 </body>
 </html>

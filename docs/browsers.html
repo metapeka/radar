@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
-<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=63ab44c13395">
+<link rel="stylesheet" href="assets/tokens-01.css?v=63ab44c13395" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -62,7 +62,7 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Практика</span><span class="sep">/</span><span class="here">Браузеры</span></div>
-      <h1>Браузеры</h1><p class="verified"><time datetime="2026-11-23">проверено 23.11.2026</time></p>
+      <h1>Браузеры</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
       <blockquote>
 <p>Браузер — окно во все аккаунты: сохранённые пароли, открытые сессии и расширения переживают перезагрузку и переезд на другое устройство.</p>
 </blockquote>
@@ -70,9 +70,41 @@
 <p>Обновления и ревизия расширений важнее «секретных» настроек: большинство атак приходит через устаревший движок и лишние права.</p>
 </div>
 <h2 id="firefox">Firefox</h2>
+<p>Обновления декабря 2026:</p>
+<table tabindex="0" aria-label="Firefox">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Дата</th>
+<th scope="col">Версия</th>
+<th scope="col">MFSA</th>
+<th scope="col">Что важно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08.12.2026</td>
+<td>Firefox 162 · ESR 153.9</td>
+<td>MFSA 2026-136, MFSA 2026-138</td>
+<td>пакет исправлений; CVE-2026-147090 — повышение привилегий в New Tab Page (moderate)</td>
+</tr>
+<tr>
+<td>15.12.2026</td>
+<td>Firefox 162.0.1</td>
+<td>MFSA 2026-142</td>
+<td>CVE-2026-151049 (high): недействительный указатель в Layout: Generated Content, Lists, and Counters</td>
+</tr>
+</tbody>
+</table>
+<p>Актуальная версия на 24.12.2026 — <strong>162.0.1</strong>, для ESR — <strong>153.9</strong>. Следов эксплуатации вживую в advisory нет. Проверка: <code>Справка → О Firefox</code>; отложенное фоновое обновление — самый частый случай. Статус — <strong>подтверждено</strong> (Mozilla Security Advisories).</p>
 <h3 id="p0">P0</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" id="check-firefox-001" data-check-id="firefox-001" /><strong>Автообновление.</strong> Проверьте, что Firefox обновляется сам: отложенное обновление — известная уязвимость движка.</label></li>
+<li><label><input type="checkbox" id="check-firefox-001" data-check-id="firefox-001" /><strong>Автообновление.</strong> Проверьте, что Firefox обновляется сам: отложенное обновление — известная уязвимость движка. Актуально: Firefox 162.0.1 или ESR 153.9 (MFSA 2026-136, -138, -142).</label></li>
 <li><label><input type="checkbox" id="check-firefox-002" data-check-id="firefox-002" /><strong>Ревизия расширений.</strong> Удалите неиспользуемые: расширение читает содержимое всех вкладок и форм.</label></li>
 <li><label><input type="checkbox" id="check-firefox-003" data-check-id="firefox-003" /><strong>Основной пароль</strong> защищает сохранённые логины; без него профиль открыт любому, кто получил доступ к устройству.</label></li>
 </ul>
@@ -146,7 +178,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=ba32ab32af75"></script>
-<script src="assets/app.js?v=ba32ab32af75"></script>
+<script src="assets/search-index.js?v=63ab44c13395"></script>
+<script src="assets/app.js?v=63ab44c13395"></script>
 </body>
 </html>

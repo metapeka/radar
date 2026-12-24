@@ -8,6 +8,15 @@
 
 ## Firefox
 
+Обновления декабря 2026:
+
+| Дата | Версия | MFSA | Что важно |
+|---|---|---|---|
+| 08.12.2026 | Firefox 162 · ESR 153.9 | MFSA 2026-136, MFSA 2026-138 | пакет исправлений; CVE-2026-147090 — повышение привилегий в New Tab Page (moderate) |
+| 15.12.2026 | Firefox 162.0.1 | MFSA 2026-142 | CVE-2026-151049 (high): недействительный указатель в Layout: Generated Content, Lists, and Counters |
+
+Актуальная версия на 24.12.2026 — **162.0.1**, для ESR — **153.9**. Следов эксплуатации вживую в advisory нет. Проверка: `Справка → О Firefox`; отложенное фоновое обновление — самый частый случай. Статус — **подтверждено** (Mozilla Security Advisories).
+
 [Чек-лист на сайте](https://metapeka.github.io/radar/browsers.html#firefox) <!--services:firefox-->
 
 ## Источники

@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
-<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=63ab44c13395">
+<link rel="stylesheet" href="assets/tokens-01.css?v=63ab44c13395" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -62,7 +62,7 @@
   <main id="main" class="content">
     <article>
       <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Практика</span><span class="sep">/</span><span class="here">Проверка утечек</span></div>
-      <h1>Проверка утечек</h1><p class="verified"><time datetime="2026-11-23">проверено 23.11.2026</time></p>
+      <h1>Проверка утечек</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
       <blockquote>
 <p>Узнать, попадали ли ваши данные в утечки, можно без нашего участия: здесь только ссылки, вы открываете их сами.</p>
 </blockquote>
@@ -83,6 +83,8 @@
 <li>Проверить активные сессии и устройства.</li>
 <li>Не переходить по ссылкам из писем «об утечке»: открывать сервис вручную.</li>
 </ul>
+<h2 id="свежий-пример-doordash-ноябрь-2026">Свежий пример: DoorDash (ноябрь 2026)</h2>
+<p>DoorDash сообщил, что автоматизированные AI-инструменты дали несанкционированный доступ к контактным данным пользователей: имена, почты, телефоны, адреса доставки. Пароли и платёжные данные, по заявлению компании, не затронуты. Have I Been Pwned добавил утечку 07.12.2026 (около 274 млн уникальных почт). Риск здесь не в пароле, а в персонализированном фишинге со знанием имени и адреса. Если есть аккаунт DoorDash — проверить почту в HIBP; пароли менять только там, где они повторялись; не доверять письмам и звонкам, которые «знают» ваши данные. Статус — <strong>подтверждено</strong> (DoorDash, HIBP).</p>
 <h2 id="границы">Границы</h2>
 <ul>
 <li>HIBP и аналоги знают только опубликованные утечки; отсутствие записи не гарантирует, что данных нигде нет.</li>
@@ -110,6 +112,7 @@
     <div class="toc-title">На странице</div>
     <a class="d2" href="#что-проверить">Что проверить</a>
 <a class="d2" href="#что-делать-после">Что делать после</a>
+<a class="d2" href="#свежий-пример-doordash-ноябрь-2026">Свежий пример: DoorDash (ноябрь 2026)</a>
 <a class="d2" href="#границы">Границы</a>
 <a class="d2" href="#см.-также">См. также</a>
   </nav>
@@ -124,7 +127,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=ba32ab32af75"></script>
-<script src="assets/app.js?v=ba32ab32af75"></script>
+<script src="assets/search-index.js?v=63ab44c13395"></script>
+<script src="assets/app.js?v=63ab44c13395"></script>
 </body>
 </html>

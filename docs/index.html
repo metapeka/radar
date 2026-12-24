@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
-<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=63ab44c13395">
+<link rel="stylesheet" href="assets/tokens-01.css?v=63ab44c13395" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -67,7 +67,7 @@
 <p>Свежие уязвимости и версии, которые нужно поставить: iPhone, WhatsApp, Telegram, Signal, MAX. Дата среза, статус и ссылка на чек-лист. Описание проекта и методика — в разделе <a href="about.html">«О проекте»</a>.</p>
 </blockquote>
 <p class="radar-stamp">
-Данные на 24–30 ноября 2026
+Данные на 30 ноября — 24 декабря 2026
 </p>
 <h2 id="обновить-сейчас">
 Обновить сейчас
@@ -77,13 +77,13 @@
 </h3>
 <ul class="radar">
 <li>
-<b>Telegram</b><span class="radar-ver">последняя версия</span><span class="radar-why">рассылка про уязвимую iOS; виджеты незнакомых ботов не запускать</span><a href="telegram.html">Чек-лист</a>
+<b>Signal</b><span class="radar-ver">Android 8.14.3+</span><span class="radar-why">CVE-2026-140110, -140111 (18.12) и CVE-2026-144454 (03.12); RingRTC 2.72.0+ закрывает CVE-2026-113380</span><a href="signal.html">Чек-лист</a>
 </li>
 <li>
-<b>WhatsApp</b><span class="radar-ver">Android 2.26.35.74+ · iOS 2.26.24.72+</span><span class="radar-why">три CVE от 20.11: утечка IP, SQL-инъекция, проверка сертификата</span><a href="whatsapp.html">Чек-лист</a>
+<b>WhatsApp</b><span class="radar-ver">Android 2.26.35.74+ · iOS 2.26.24.72+</span><span class="radar-why">CVE-2026-23871 в CISA KEV с 09.12 (срок 23.12); новых advisory в декабре нет</span><a href="whatsapp.html">Чек-лист</a>
 </li>
 <li>
-<b>Signal</b><span class="radar-ver">RingRTC 2.72.0+</span><span class="radar-why">CVE-2026-113380 закрыт, новых advisory нет</span><a href="signal.html">Чек-лист</a>
+<b>Telegram</b><span class="radar-ver">последняя версия</span><span class="radar-why">заявление об RCE через голосовые (FFmpeg, CVE нет, один источник); виджеты незнакомых ботов не запускать</span><a href="telegram.html">Чек-лист</a>
 </li>
 <li>
 <b>MAX</b><span class="radar-ver">—</span><span class="radar-why">публичных CVE нет; 213 находок bug bounty не раскрыты — чувствительное не хранить</span><a href="max.html">Чек-лист</a>
@@ -94,22 +94,19 @@
 </h3>
 <ul class="radar">
 <li>
-<b>iPhone и iPad</b><span class="radar-ver">27.2.1 · 26.7.3 · 18.7.12</span><span class="radar-why">iOS 27.2.1: 9 CVE — App Intents, iMessage, Bluetooth и AirPlay</span><a href="ios.html">Чек-лист</a>
+<b>iPhone и iPad</b><span class="radar-ver">27.3.1 · iPadOS 26.7.5 · 18.7.13 · iPadOS 17.7.12</span><span class="radar-why">CVE-2026-145459 в MobileBackup эксплуатировалась в целевой атаке; закрывает её только 27.3.1; CISA KEV с 22.12, срок 25.12</span><a href="ios.html">Чек-лист</a>
 </li>
 <li>
-<b>Windows 11</b><span class="radar-ver">26H2 · KB5132057</span><span class="radar-why">обновление безопасности от 19.11.2026; ветка 24H2 для домашних версий больше не обновляется</span><a href="windows.html">Чек-лист</a>
+<b>macOS</b><span class="radar-ver">27.3.1 · 26.7.5 · 15.8.5 · 14.8.10</span><span class="radar-why">CVE-2026-114015 (перехват трафика) и CVE-2026-145443; iOS-CVE 145459 в релизы macOS не входит</span><a href="macos.html">Чек-лист</a>
 </li>
 <li>
-<b>Windows 10</b><span class="radar-ver">только ESU</span><span class="radar-why">поддержка закончилась 14.10.2025; патчи — по подписке Extended Security Updates</span><a href="windows.html">Чек-лист</a>
+<b>Android</b><span class="radar-ver">патч 2026-12-05</span><span class="radar-why">декабрьский бюллетень от 07.12: 21 CVE, критические в System — CVE-2026-55268, -58820, -59062</span><a href="android.html">Чек-лист</a>
 </li>
 <li>
-<b>macOS</b><span class="radar-ver">27.2.1</span><span class="radar-why">обновление от 09.11.2026: 9 CVE, App Intents и iMessage</span><a href="macos.html">Чек-лист</a>
+<b>Windows 11</b><span class="radar-ver">KB5135566 от 08.12 · KB5143579 от 10.12</span><span class="radar-why">плановый Patch Tuesday для 26H2/25H2/24H2; внеплановое — IIS CVE-2026-105519</span><a href="windows.html">Чек-лист</a>
 </li>
 <li>
-<b>Ubuntu и Debian</b><span class="radar-ver">26.04.1 LTS · 13.8</span><span class="radar-why">проверить apt list –upgradable и unattended-upgrades</span><a href="linux.html">Чек-лист</a>
-</li>
-<li>
-<b>Android</b><span class="radar-ver">патч 2026-11-05</span><span class="radar-why">ноябрьский бюллетень: критические RCE в Framework и System</span><a href="android.html">Чек-лист</a>
+<b>Ubuntu и Debian</b><span class="radar-ver">glibc по USN-9730-1 / DSA-6693-1</span><span class="radar-why">CVE-2026-136270: локальное повышение привилегий; обновить <code>libc6</code> и перезапустить службы</span><a href="linux.html">Чек-лист</a>
 </li>
 </ul>
 <h3 id="системы-и-администраторы">
@@ -117,7 +114,13 @@
 </h3>
 <ul class="radar">
 <li>
-<b>Администраторам</b><span class="radar-ver">патч по KEV</span><span class="radar-why">Drupal Core, Mitel MiCollab, Juniper Session Smart, GeoServer, Xen Orchestra</span><a href="digest.html">Чек-лист</a>
+<b>Firefox</b><span class="radar-ver">162.0.1 · ESR 153.9</span><span class="radar-why">MFSA 2026-136, -138, -142: CVE-2026-147090 и CVE-2026-151049</span><a href="browsers.html">Чек-лист</a>
+</li>
+<li>
+<b>Роутер</b><span class="radar-ver">прошивка по advisory вендора</span><span class="radar-why">ASUS 3.0.0.6_102, NETGEAR Nighthawk, TP-Link CVE-2026-79062</span><a href="routers.html">Чек-лист</a>
+</li>
+<li>
+<b>Администраторам</b><span class="radar-ver">Exchange, IIS, KEV</span><span class="radar-why">Exchange CVE-2026-145693 (CVSS 9.3, эксплуатируется, KEV 07.12); волны KEV 16–23.12</span><a href="digest.html">Чек-лист</a>
 </li>
 </ul>
 <h2 id="свежее-за-неделю">
@@ -125,21 +128,21 @@
 </h2>
 <ul class="week">
 <li>
-<time>28.11.2026</time>
+<time>21.12.2026</time>
 <div>
-<b>Telegram разослал владельцам iPhone с устаревшей iOS предупреждение обновиться. Дуров: «взламывают в массовом масштабе», для взлома может хватить открытия сайта. CVE, затронутых версий и описания атаки нет — статус не подтверждено</b><span>iPhone и iPad — обновиться до последней доступной версии; ссылки из таких сообщений не открывать</span>
+<b>Apple: iOS/iPadOS 27.3.1, iPadOS 26.7.5, 18.7.13, 17.7.12 и macOS 27.3.1 / 26.7.5 / 15.8.5 / 14.8.10; CVE-2026-145459 (MobileBackup) — в целевой атаке, CISA KEV 22.12, срок 25.12</b><span>iPhone/iPad, Mac — iOS 27.3.1 (без 27.3 — 26.7.5, 18.7.13, 17.7.12); 145459 закрыт только в iOS 27.3.1</span>
 </div>
 </li>
 <li>
-<time>09.11.2026</time>
+<time>18.12.2026</time>
 <div>
-<b>iOS 27.2.1: 9 CVE — App Intents (CVE-2026-113963, доступ к данным), iMessage (CVE-2026-113961, -113960), Bluetooth и AirPlay (CVE-2026-113964…-113970), brotli (CVE-2026-111497). Эксплуатацию Apple не заявляла</b><span>iPhone 11 и новее, iPad — 27.2.1; ветка 26 — 26.7.3; iPhone XS, XR и старые iPad — 18.7.12</span>
+<b>Signal Android: CVE-2026-140110 и -140111 (GHSL-2026-110/111) — сторонние приложения через MediaSession читают аудиовложения и метаданные переписки</b><span>Signal на Android — 8.14.3+ (закрывает и CVE-2026-144454 от 03.12)</span>
 </div>
 </li>
 <li>
-<time>24–27.11.2026</time>
+<time>09.12.2026</time>
 <div>
-<b>CISA KEV: Drupal Core — захват сайта через installer (CVE-2026-132165, -136716); Mitel MiCollab — 5 CVE; Juniper Session Smart — внедрение команд (CVE-2026-103406); GeoServer — 2 CVE; Xen Orchestra — обход аутентификации (CVE-2026-133469). Эксплуатация подтверждена</b><span>администраторам — закрыть немедленно: дедлайны 26.11–09.12, большинство уже прошли</span>
+<b>CISA KEV: WhatsApp CVE-2026-23871 — утечка IP через рекламный ответ Click to WhatsApp, эксплуатация подтверждена, срок 23.12</b><span>администраторам; Android — 2.26.35.74+; ниже — закрыть немедленно</span>
 </div>
 </li>
 </ul>
@@ -155,13 +158,13 @@
 </h2>
 <ul class="changelog">
 <li>
-<time>24.12.2026</time><a href="howto.html">How-to: связанные устройства и сеансы, минимальные артефакты до очистки, локальная базовая линия на osquery 5.24.1; отдельный круг из пяти проверенных ресурсов с версиями и ограничениями</a>
+<time>24.12.2026</time><a href="digest.html">Сводка 30.11–24.12: Apple 27.3.1 и CVE-2026-145459 в KEV, декабрьские бюллетени Android и Windows (Exchange), glibc, Firefox, роутеры, Signal Android 8.14.3+, WhatsApp в KEV, 1Password и DoorDash</a>
 </li>
 <li>
-<time>30.11.2026</time><a href="index.html">Радар: добавлены платформы — Windows 11, Windows 10 (ESU), macOS, Ubuntu/Debian, Android, iPhone, с версиями и ссылками</a>
+<time>24.12.2026</time><a href="ios.html">Платформы и практика: iOS 27.3.1 и ветки 26.7.5/18.7.13/17.7.12, macOS 27.3.1, Android патч 2026-12-05, KB5135566 и Exchange CVE-2026-145693, glibc CVE-2026-136270, Firefox 162.0.1, advisory ASUS/NETGEAR/TP-Link, инциденты 1Password и DoorDash</a>
 </li>
 <li>
-<time>30.11.2026</time><a href="linux.html">Linux: блок «Ubuntu и Debian» — автообновления, ufw, AppArmor, Snap, источники; Windows: карта «где что искать»; радар разделён на «Мессенджеры» и «Системы»</a>
+<time>24.12.2026</time><a href="signal.html">Мессенджеры: Signal Android 8.14.3+ (CVE-2026-140110, -140111, -144454), CVE-2026-23871 в CISA KEV; Telegram — голосовые через FFmpeg (один источник); таблица CVE в сравнении обновлена</a>
 </li>
 </ul>
 <p class="more">
@@ -202,7 +205,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=ba32ab32af75"></script>
-<script src="assets/app.js?v=ba32ab32af75"></script>
+<script src="assets/search-index.js?v=63ab44c13395"></script>
+<script src="assets/app.js?v=63ab44c13395"></script>
 </body>
 </html>
