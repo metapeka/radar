@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -96,7 +96,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Компонент</th>
 <th scope="col">Зачем</th>
 <th scope="col">Варианты</th>
@@ -104,43 +104,43 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Изоляция</td>
 <td>Не пустить устройство в LAN</td>
 <td>Гостевая сеть + client isolation; OpenWrt-зона с <code>forward: REJECT</code>; VLAN</td>
 <td>низкая / средняя</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Прокси</td>
 <td>Расшифровка HTTP(S)</td>
 <td>mitmproxy <code>--mode wireguard</code>; regular; transparent</td>
 <td>низкая / средняя</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Захват на устройстве</td>
 <td>Привязка «пакет → приложение»</td>
 <td>PCAPdroid (VpnService, без root)</td>
 <td>низкая</td>
 </tr>
-<tr class="even">
+<tr>
 <td>DNS с логами</td>
 <td>Домены, время, корреляция</td>
 <td>Pi-hole, AdGuard Home, Unbound</td>
 <td>низкая</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>IDS</td>
 <td>Сигнатуры и аномалии</td>
 <td>Suricata, Zeek</td>
 <td>средняя</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Форензика</td>
 <td>Проверка на компрометацию</td>
 <td>MVT, iVerify</td>
 <td>низкая / высокая</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Хранение</td>
 <td>Единый таймлайн</td>
 <td>Loki + Grafana, ELK</td>
@@ -164,44 +164,44 @@
 <h2 id="методика-эксперимента">Методика эксперимента</h2>
 <table tabindex="0" aria-label="Методика эксперимента">
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Шаг</th>
 <th scope="col">Что делаем</th>
 <th scope="col">Что фиксируем</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>Чистое устройство, тестовый аккаунт</td>
 <td>Версия ОС, модель, дата</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>Установка приложения</td>
 <td>Источник, версия, SHA-256</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>Первый запуск без входа</td>
 <td>Домены, запросы, разрешения</td>
 </tr>
-<tr class="even">
+<tr>
 <td>4</td>
 <td>Регистрация</td>
 <td>Новые домены и поля</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5</td>
 <td>Отправка сообщения</td>
 <td>Что уходит помимо текста</td>
 </tr>
-<tr class="even">
+<tr>
 <td>6</td>
 <td>Простой 15 минут, экран выключен</td>
 <td>Фоновые запросы</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>7</td>
 <td>Перезагрузка</td>
 <td>Автозапуск, повторные запросы</td>
@@ -240,24 +240,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Уровень</th>
 <th scope="col">Железо</th>
 <th scope="col">Что появляется</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Минимальный</td>
 <td>Роутер + ноутбук + телефон</td>
 <td>Изоляция, прокси, PCAPdroid, DNS-логи</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Средний</td>
 <td>+ Raspberry Pi или мини-ПК</td>
 <td>Постоянные DNS-логи, pcap на зеркале, adb-пайплайн</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Продвинутый</td>
 <td>+ коммутатор с зеркалом, NAS</td>
 <td>VLAN, IDS, единое хранилище, длинный baseline</td>
@@ -311,7 +311,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

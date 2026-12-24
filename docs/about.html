@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -93,29 +93,29 @@
 <h2 id="как-устроен-сайт">Как устроен сайт</h2>
 <table tabindex="0" aria-label="Как устроен сайт">
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Слой</th>
 <th scope="col">Что</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Исходники</td>
 <td><code>site/content/*.md</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Сборка</td>
 <td><code>tools/build_site.py</code> → pandoc</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Шаблон</td>
 <td><code>site/template.html</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Публикация</td>
 <td><code>docs/</code> → GitHub Pages</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Провенанс</td>
 <td><code>provenance/</code></td>
 </tr>
@@ -251,6 +251,8 @@ How-to
 <li>
 <a href="howto-baseline.html">Базовая линия ПК</a> · <a href="resources.html">Проверенные ресурсы</a><br><small>локальное сравнение и пять отобранных источников</small>
 </li>
+</ul>
+</div>
 </div>
 <h2 id="см.-также">См. также</h2>
 <ul>
@@ -297,7 +299,7 @@ How-to
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

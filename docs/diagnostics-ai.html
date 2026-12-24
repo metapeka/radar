@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -75,7 +75,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Модель</th>
 <th scope="col">Что реально возможно</th>
 <th scope="col">Что нужно от вас</th>
@@ -83,25 +83,25 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><strong>(c) Офлайн-анализ артефактов</strong></td>
 <td>Разбор бэкапов, sysdiagnose, androidqf, osquery-выгрузок без устройства</td>
 <td>Извлечь и передать архив</td>
 <td>Архив целиком чувствителен</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>(a) Скрипты, запуск локально</strong></td>
 <td>Полный сбор, но модель видит только вывод</td>
 <td>Запустить, отфильтровать лишнее</td>
 <td>Утечка того, что попало в вывод</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><strong>(b) Read-only агент</strong></td>
 <td>Чтение состояния в песочнице по allowlist</td>
 <td>Настроить правила и sandbox</td>
 <td>Ограничен правами пользователя</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>(d) Полный remote shell</strong></td>
 <td>Всё, что позволяет ОС</td>
 <td>Админ-доступ и доверие каналу</td>
@@ -125,33 +125,33 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Ожидание</th>
 <th scope="col">Почему нет</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>«Прочитать TCC.db, Keychain, реестр удалённо»</td>
 <td>Требует прав на самом устройстве</td>
 </tr>
-<tr class="even">
+<tr>
 <td>«Посмотреть память чужого процесса»</td>
 <td>Запрещено архитектурой современных ОС</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>«Найти имплант ниже ОС»</td>
 <td>Программа в юзерспейсе видит только то, что показывает ядро</td>
 </tr>
-<tr class="even">
+<tr>
 <td>«Найти закладку в прошивке»</td>
 <td>Не обнаруживается программно</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>«Доказать, что заражения нет»</td>
 <td>Отсутствие индикаторов ничего не доказывает</td>
 </tr>
-<tr class="even">
+<tr>
 <td>«Определить шпиона по нагреву и разряду»</td>
 <td>Неспецифичные признаки, масса ложных срабатываний</td>
 </tr>
@@ -164,29 +164,29 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Сценарий</th>
 <th scope="col">Действия</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Проверка iPhone</td>
 <td>Кабель, «Доверять», код-пароль, шифрованный бэкап, передача архива</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Проверка Android</td>
 <td>Отладка по USB, подтверждение на экране, архив androidqf</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Проверка macOS</td>
 <td>Full Disk Access для сборщика, выгрузка Autoruns-аналога (<code>sfltool</code>, KnockKnock)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Проверка Windows</td>
 <td>Права администратора, экспорт Autoruns, журналы</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Проверка Linux</td>
 <td>sudo для части команд, выгрузка <code>journalctl</code> и списка юнитов</td>
 </tr>
@@ -244,7 +244,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

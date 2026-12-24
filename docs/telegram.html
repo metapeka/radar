@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -74,24 +74,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Тип чата</th>
 <th scope="col">Шифрование</th>
 <th scope="col">Кто видит содержимое</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Облачный чат (личный, группа, канал)</td>
 <td>Клиент ↔︎ сервер</td>
 <td>Сервер Telegram</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Секретный чат</td>
 <td>E2EE</td>
 <td>Только участники</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Группы и каналы</td>
 <td>Никогда не E2EE</td>
 <td>Сервер</td>
@@ -115,19 +115,19 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Дата</th>
 <th scope="col">Что</th>
 <th scope="col">Статус</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>15.10.2026</td>
 <td>ZDI-26-757 / CVE-2026-111105: numeric truncation в rlottie, RCE; CVSS 7.0, нужно открыть файл или страницу</td>
 <td>advisory опубликован; Telegram заявил серверную валидацию</td>
 </tr>
-<tr class="even">
+<tr>
 <td>17.11.2026</td>
 <td>Виджеты: заявлен обход sandbox и RCE на Android 13.2.2; Kaspersky сообщила о WebRAT через виджеты</td>
 <td>CVE нет, детали не раскрыты; обновляться</td>
@@ -172,25 +172,25 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Ожидание</th>
 <th scope="col">Реальность</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>«Telegram шифрует всё»</td>
 <td>Только секретные чаты</td>
 </tr>
-<tr class="even">
+<tr>
 <td>«Облачный пароль шифрует переписку»</td>
 <td>Он защищает вход, а не содержимое</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>«Удалённое сообщение исчезло»</td>
 <td>У собеседника и в кэше может остаться</td>
 </tr>
-<tr class="even">
+<tr>
 <td>«Аккаунт привязан к номеру, значит безопасно»</td>
 <td>Номер — самый слабый фактор из всех</td>
 </tr>
@@ -204,34 +204,34 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Критерий</th>
 <th scope="col">WhatsApp</th>
 <th scope="col">Telegram</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>E2EE по умолчанию</td>
 <td>да</td>
 <td>нет (только секретные чаты)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Хранение истории</td>
 <td>на устройстве</td>
 <td>на сервере</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Восстановление истории</td>
 <td>из бэкапа</td>
 <td>автоматически при входе</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Риск при угоне</td>
 <td>новые сообщения; история — из бэкапа</td>
 <td>вся облачная история</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Защита входа</td>
 <td>2SV-пароль + passkey</td>
 <td>облачный пароль + passcode</td>
@@ -283,7 +283,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

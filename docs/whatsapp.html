@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -77,44 +77,44 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Объект</th>
 <th scope="col">Защита</th>
 <th scope="col">Комментарий</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Текст и медиа в пути</td>
 <td>E2EE (Signal Protocol)</td>
 <td>Сервер видит только шифротекст</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Доставленные сообщения на сервере</td>
 <td>Не хранятся</td>
 <td>Удаляются после доставки</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Недоставленные сообщения</td>
 <td>Хранятся в шифрованном виде</td>
 <td>До 30 дней, затем удаление</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Метаданные (кто, кому, когда, IP, модель)</td>
 <td>Не защищены</td>
 <td>Основа анализа и судебных запросов</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Облачный бэкап</td>
 <td><strong>Зависит от вас</strong></td>
 <td>E2EE-бэкап по умолчанию <strong>выключен</strong></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Локальная база на телефоне</td>
 <td>Шифрование ОС</td>
 <td>При разблокированном устройстве читается</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Превью уведомлений</td>
 <td>Не защищены</td>
 <td>Отключаются в настройках ОС</td>
@@ -130,34 +130,34 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Год</th>
 <th scope="col">Событие</th>
 <th scope="col">Что это было</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>2019</td>
 <td>NSO Pegasus</td>
 <td>Эксплойт в VoIP-стеке (CVE-2019-3568), ~1 400 устройств. Атака на телефон после расшифровки, не на сервер</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2021</td>
 <td>«533 млн пользователей»</td>
 <td>Утечка Facebook, не WhatsApp</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>2022</td>
 <td>«487–500 млн номеров»</td>
 <td>Перечисление номеров; WhatsApp отрицал утечку</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2022</td>
 <td>Инсайдеры Meta</td>
 <td>Захват аккаунтов через инструмент поддержки; о WhatsApp не сообщалось</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>2025</td>
 <td>«3,5 млрд аккаунтов»</td>
 <td>Уязвимость контроля частоты в поиске контактов, не переписка</td>
@@ -173,24 +173,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">CVE</th>
 <th scope="col">Что</th>
 <th scope="col">Версия</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>CVE-2026-23871</td>
 <td>Утечка IP через специально собранный рекламный ответ Click to WhatsApp; подозрение на использование в скаме, CVSS 3.5</td>
 <td>Android и Business до 2.26.17.4</td>
 </tr>
-<tr class="even">
+<tr>
 <td>CVE-2026-102769</td>
 <td>SQL-инъекция при открытии «order details» от неофициального клиента; удаление локальных файлов и утечка одного бита, CVSS 6.8</td>
 <td>Android до 2.26.35.74</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>CVE-2026-44908</td>
 <td>Неверная проверка цепочки сертификата в аттестации Meta AI, CVSS 4.8</td>
 <td>iOS до 2.26.24.72, Android до 2.26.23.74, Mac до 2.26.23.72</td>
@@ -206,39 +206,39 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Вектор</th>
 <th scope="col">Как выглядит</th>
 <th scope="col">Что даёт</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Код подтверждения</td>
 <td>«Проголосуй за ребёнка», «я ошибся номером», «поддержка»</td>
 <td>Аккаунт и новые сообщения</td>
 </tr>
-<tr class="even">
+<tr>
 <td>QR / код привязки</td>
 <td>«Отсканируй для входа», 8-значный код на сайте</td>
 <td>Полная сессия и синхронизированная история</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Кража сессии на ПК</td>
 <td>Инфостилер забирает профиль браузера</td>
 <td>Сессия WhatsApp Web</td>
 </tr>
-<tr class="even">
+<tr>
 <td>SIM-swap / eSIM</td>
 <td>Перевыпуск номера через оператора</td>
 <td>Код, затем аккаунт</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Поддельный клиент</td>
 <td>«WhatsApp Plus», фейковое приложение</td>
 <td>Устройство целиком</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Zero-click</td>
 <td>Целевой эксплойт (Paragon, NSO)</td>
 <td>Всё устройство</td>
@@ -249,7 +249,7 @@
 <h2 id="что-получает-атакующий">Что получает атакующий</h2>
 <table tabindex="0" aria-label="Что получает атакующий">
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Способ</th>
 <th scope="col">Новые сообщения</th>
 <th scope="col">История</th>
@@ -258,28 +258,28 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Повторная регистрация номера</td>
 <td>да</td>
 <td>нет</td>
 <td>новые</td>
 <td>да</td>
 </tr>
-<tr class="even">
+<tr>
 <td>То же + облачный бэкап</td>
 <td>да</td>
 <td>да</td>
 <td>да</td>
 <td>да</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Привязанное устройство</td>
 <td>да</td>
 <td>синхронизированная часть</td>
 <td>да</td>
 <td>да</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Заражение устройства</td>
 <td>да</td>
 <td>локальная</td>
@@ -321,29 +321,29 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Миф</th>
 <th scope="col">Реальность</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>«Переустановить приложение»</td>
 <td>Не возвращает аккаунт; нужна повторная регистрация номера</td>
 </tr>
-<tr class="even">
+<tr>
 <td>«Сменить пароль»</td>
 <td>Если злоумышленник включил свою 2SV — сброс через 7 дней</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>«Антивирус остановит zero-click»</td>
 <td>Paragon заражал полностью пропатченные устройства</td>
 </tr>
-<tr class="even">
+<tr>
 <td>«VPN защитит от угона»</td>
 <td>Угон идёт через номер и социнженерию, VPN не участвует</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>«Меня прослушивают через сервер»</td>
 <td>В судах фигурируют метаданные и бэкапы, не серверный перехват</td>
 </tr>
@@ -405,7 +405,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

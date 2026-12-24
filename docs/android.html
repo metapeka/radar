@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -75,7 +75,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Механизм</th>
 <th scope="col">Где</th>
 <th scope="col">Что даёт</th>
@@ -83,43 +83,43 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Блокировка экрана 6+</td>
 <td>Безопасность и конфиденциальность</td>
 <td>Базовая защита; графический ключ слабее</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Play Protect</td>
 <td>Play Store → Play Protect</td>
 <td>Сканирование всех приложений, включая сторонние</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Запрет неизвестных источников</td>
 <td>Приложения → Специальный доступ</td>
 <td>Блокировка sideloading</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Advanced Protection</td>
 <td>Безопасность → Advanced Protection</td>
 <td>Запрет sideload, USB-защита, ограничение Accessibility, Intrusion Logs</td>
 <td>P0 (где есть)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Администраторы устройства</td>
 <td>Безопасность → Дополнительно</td>
 <td>Список приложений с правом блокировки удаления</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Private Space</td>
 <td>Безопасность → Приватное пространство</td>
 <td>Изолированный профиль со скрытыми приложениями</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Google 2FA / passkeys</td>
 <td>myaccount.google.com</td>
 <td>Защита аккаунта, а через него — устройства</td>
@@ -136,34 +136,34 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Разрешение</th>
 <th scope="col">Что позволяет</th>
 <th scope="col">Почему опасно</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><strong>Accessibility</strong></td>
 <td>Читать экран, нажимать, автозаполнять</td>
 <td>Главный API банковских троянов</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>Notification access</strong></td>
 <td>Читать все уведомления</td>
 <td>Перехват кодов и push-подтверждений</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><strong>Device admin</strong></td>
 <td>Блокировать удаление, сбрасывать</td>
 <td>Самозащита сталкерского ПО</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>Usage access</strong></td>
 <td>Видеть, что и когда запускалось</td>
 <td>Разведка перед атакой</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><strong>Display over other apps</strong></td>
 <td>Рисовать поверх интерфейса</td>
 <td>Подмена окон и вводов</td>
@@ -182,24 +182,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Инструмент</th>
 <th scope="col">Как работает</th>
 <th scope="col">Ограничение</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>androidqf</td>
 <td>Собирает APK, APEX, логи, <code>dumpsys</code>, <code>getprop</code> по USB</td>
 <td>Нужна отладка по USB и подтверждение на экране</td>
 </tr>
-<tr class="even">
+<tr>
 <td>MVT</td>
 <td><code>mvt-android check-androidqf</code> — анализ архива офлайн</td>
 <td>Прямой ADB-анализ удалён из MVT</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Intrusion Logs</td>
 <td>Журналы вторжений при Advanced Protection</td>
 <td>Только Android 16+ и не на всех прошивках</td>
@@ -293,7 +293,7 @@ mvt-android check-androidqf ./case-01</code></pre>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -79,7 +79,7 @@
 <col style="width: 20%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Применимость</th>
 <th scope="col">Навыки</th>
 <th scope="col">Время</th>
@@ -88,7 +88,7 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Живо проверено: Debian 13 x86_64, osquery 5.24.1; другие ОС требуют сверки своей <a href="https://osquery.readthedocs.io/en/stable/">схемы таблиц</a></td>
 <td>Терминал, базовый SQL, локальные JSON и Python 3 для сравнения</td>
 <td>20–40 минут на первый сбор и разбор различий</td>
@@ -174,24 +174,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Исход</th>
 <th scope="col">Признаки</th>
 <th scope="col">Что делать</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Нормальный</td>
 <td>Различий нет или каждое объясняется вашим задокументированным изменением и ожидаемой версией пакета</td>
 <td>Сохраните пояснение и новую согласованную линию. Отсутствие различий не доказывает отсутствие компрометации: snapshot охватывает немного таблиц и момент времени</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Подозрительный</td>
 <td>Несколько связанных изменений без ваших действий; новый автозапуск сопровождается незнакомым портом/пакетом или другим событием</td>
 <td>Не очищайте автоматически. Сохраните контекст по <a href="howto-artifacts.html">маршруту артефактов</a> и эскалируйте при активном риске</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Неопределённый</td>
 <td>Одно новое имя, другой PID, пустая таблица, ошибка доступа, неизвестная подпись или разные версии osquery/схемы</td>
 <td>Проверьте условия сбора и документацию пакета/ОС; повторите с теми же правами и версией. Не присваивайте статус «вредоносно» или «чисто»</td>
@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

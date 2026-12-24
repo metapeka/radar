@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -74,39 +74,39 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Задача</th>
 <th scope="col">Что смотреть</th>
 <th scope="col">Раздел</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Зашифровать диск и защитить вход</td>
 <td>BitLocker, Secure Boot + TPM 2.0, Windows Hello, UAC</td>
 <td><a href="#механизмы">Механизмы</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Остановить стилер и шифровальщик</td>
 <td>Defender + ASR, Controlled Folder Access, Smart App Control, Recall выключить</td>
 <td><a href="#механизмы">Механизмы</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Понять, что запускается при старте</td>
 <td>Run, Startup-папки, Планировщик, службы, WMI-подписки, IFEO, Winlogon</td>
 <td><a href="#автозагрузка-и-постоянные-механизмы">Автозагрузка</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Проверить подозрительный процесс или файл</td>
 <td>Autoruns, Process Explorer, TCPView, Procmon, проверка подписи</td>
 <td><a href="#инструменты">Инструменты</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Найти данные мессенджеров</td>
 <td>Signal, Telegram Desktop, WhatsApp Desktop</td>
 <td><a href="#мессенджеры-на-windows">Мессенджеры</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Пройти по пунктам P0 / P1 / P2</td>
 <td>Чек-лист под эту страницу</td>
 <td><a href="#чек-лист">Чек-лист</a></td>
@@ -123,7 +123,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Механизм</th>
 <th scope="col">Где включить</th>
 <th scope="col">Что даёт</th>
@@ -131,61 +131,61 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>BitLocker / Device Encryption</td>
 <td>Settings → Privacy &amp; security → Device encryption</td>
 <td>Шифрование диска</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Secure Boot + TPM 2.0</td>
 <td>UEFI, <code>msinfo32</code></td>
 <td>Цепочка доверия от прошивки</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Windows Hello</td>
 <td>Settings → Accounts → Sign-in options</td>
 <td>Ключи в TPM, устойчивость к фишингу</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>UAC</td>
 <td>Control Panel → User Accounts</td>
 <td>Подтверждение повышения прав</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Defender + ASR</td>
 <td>Windows Security → Virus &amp; threat protection</td>
 <td>Поведенческие правила против LSASS-кражи, WMI-персистентности</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Controlled Folder Access</td>
 <td>Virus &amp; threat protection → Ransomware protection</td>
 <td>Защита документов от шифрования</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Credential Guard</td>
 <td>Windows Security → Device security</td>
 <td>Изоляция хэшей и тикетов</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Smart App Control</td>
 <td>App &amp; browser control</td>
 <td>Блокировка неподписанных и безрепутационных файлов</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Administrator Protection</td>
 <td>Windows Security → Account protection (26H2)</td>
 <td>Повышение прав через Hello, а не «вечный админ»</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Recall</td>
 <td>Privacy &amp; security → Recall</td>
 <td><strong>Выключить</strong> на общих машинах</td>
@@ -200,45 +200,45 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Место</th>
 <th scope="col">Как проверить</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Run / RunOnce</td>
 <td><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>, <code>HKLM\...\Run</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Startup-папки</td>
 <td><code>%APPDATA%\...\Startup</code>, <code>%ProgramData%\...\Startup</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Планировщик</td>
 <td><code>taskschd.msc</code>, <code>schtasks /query /v /fo LIST</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Службы</td>
 <td><code>services.msc</code>, <code>Get-Service</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>WMI-подписки</td>
 <td><code>Get-WmiObject -Namespace root\subscription -Class __EventFilter</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>IFEO</td>
 <td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>AppInit_DLLs</td>
 <td><code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Winlogon</td>
 <td><code>...\Winlogon</code> → <code>Userinit</code>, <code>Shell</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Расширения браузера</td>
 <td><code>edge://extensions</code>, <code>chrome://extensions</code>, <code>about:addons</code> — во <strong>всех</strong> профилях</td>
 </tr>
@@ -248,37 +248,37 @@
 <h2 id="инструменты">Инструменты</h2>
 <table tabindex="0" aria-label="Инструменты">
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Инструмент</th>
 <th scope="col">Что делает</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Autoruns</td>
 <td>Единый список всех точек автозапуска с проверкой подписи</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Process Explorer</td>
 <td>Процессы, handles, подписи, родительские связи</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>TCPView</td>
 <td>Активные соединения</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Process Monitor</td>
 <td>Файлы и реестр в реальном времени</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Defender Offline</td>
 <td>Сканирование вне загруженной ОС</td>
 </tr>
-<tr class="even">
+<tr>
 <td>KVRT</td>
 <td>Вторичный сканер для новых образцов</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>Get-AuthenticodeSignature</code>, <code>sigcheck</code></td>
 <td>Проверка подписи файла</td>
 </tr>
@@ -292,24 +292,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Приложение</th>
 <th scope="col">Где данные</th>
 <th scope="col">Чем защищать</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Signal Desktop</td>
 <td><code>%APPDATA%\Signal</code></td>
 <td>BitLocker; ключ через DPAPI</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Telegram Desktop</td>
 <td><code>%APPDATA%\Telegram Desktop\tdata</code></td>
 <td>Локальный код-пароль + BitLocker</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>WhatsApp Desktop</td>
 <td><code>%LOCALAPPDATA%\Packages\...WhatsAppDesktop...\LocalState</code></td>
 <td>BitLocker; отдельного пароля нет</td>
@@ -395,7 +395,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

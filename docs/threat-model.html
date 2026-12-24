@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -99,7 +99,7 @@
 <col style="width: 11%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">#</th>
 <th scope="col">Угроза</th>
 <th scope="col">Куда бьёт</th>
@@ -112,7 +112,7 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>T1</td>
 <td>Выманивание кода / 2FA-фишинг</td>
 <td>аккаунт</td>
@@ -123,7 +123,7 @@
 <td>○</td>
 <td>○</td>
 </tr>
-<tr class="even">
+<tr>
 <td>T2</td>
 <td>Подсунутый QR или код привязки</td>
 <td>сессия</td>
@@ -134,7 +134,7 @@
 <td>○</td>
 <td>○</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>T3</td>
 <td>Кража сессии на ПК (стилер)</td>
 <td>ОС → сессия</td>
@@ -145,7 +145,7 @@
 <td>—</td>
 <td>—</td>
 </tr>
-<tr class="even">
+<tr>
 <td>T4</td>
 <td>SIM-swap / eSIM</td>
 <td>аккаунт</td>
@@ -156,7 +156,7 @@
 <td>○</td>
 <td>○</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>T5</td>
 <td>Незашифрованный облачный бэкап</td>
 <td>данные</td>
@@ -167,7 +167,7 @@
 <td>○</td>
 <td>○</td>
 </tr>
-<tr class="even">
+<tr>
 <td>T6</td>
 <td>Вредоносный мод или фейк-клиент</td>
 <td>устройство</td>
@@ -178,7 +178,7 @@
 <td>○</td>
 <td>○</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>T7</td>
 <td>Android-банкер с Accessibility</td>
 <td>устройство</td>
@@ -189,7 +189,7 @@
 <td>—</td>
 <td>○</td>
 </tr>
-<tr class="even">
+<tr>
 <td>T8</td>
 <td>Профиль конфигурации / MDM</td>
 <td>устройство</td>
@@ -200,7 +200,7 @@
 <td>○</td>
 <td>○</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>T9</td>
 <td>Zero-click шпионское ПО</td>
 <td>устройство</td>
@@ -211,7 +211,7 @@
 <td>○</td>
 <td>○</td>
 </tr>
-<tr class="even">
+<tr>
 <td>T10</td>
 <td>Общий или рабочий ПК</td>
 <td>сессия</td>
@@ -222,7 +222,7 @@
 <td>—</td>
 <td>—</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>T11</td>
 <td>ClickFix («вставьте команду»)</td>
 <td>ОС</td>
@@ -233,7 +233,7 @@
 <td>—</td>
 <td>—</td>
 </tr>
-<tr class="even">
+<tr>
 <td>T12</td>
 <td>Скомпрометированный роутер или DNS</td>
 <td>сеть</td>
@@ -255,24 +255,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Профиль</th>
 <th scope="col">Кто</th>
 <th scope="col">Что добавляется</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><strong>Обычный</strong></td>
 <td>Личные переписки, банк, работа</td>
 <td>База: 2SV, passkey, E2EE-бэкап, обновления, ревизия сессий</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>Повышенный</strong></td>
 <td>Руководитель, бухгалтер, HR, активист</td>
 <td>Отдельный профиль ОС, Lockdown Mode, отказ от облачных бэкапов, второй канал для денег</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><strong>Целевой</strong></td>
 <td>Журналист, правозащитник, чиновник</td>
 <td>Всё выше плюс: отдельное устройство, MVT-проверки, отказ от SMS, физическая гигиена</td>
@@ -336,7 +336,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

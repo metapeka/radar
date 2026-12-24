@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -74,29 +74,29 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Платформа</th>
 <th scope="col">Что снять</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>macOS</td>
 <td>Login Items, LaunchAgents/Daemons, профили, TCC-разрешения, расширения, <code>sfltool dumpbtm</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Windows</td>
 <td>Autoruns (полный экспорт), задачи планировщика, службы, расширения браузеров, сертификаты</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Linux</td>
 <td>systemd units, XDG autostart, cron, <code>authorized_keys</code>, sudoers, <code>lsmod</code>, <code>dpkg --verify</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>iOS</td>
 <td>Список приложений, профили, сертификаты, доверенные устройства</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Android</td>
 <td>Список пакетов, администраторы, Accessibility, доступ к уведомлениям</td>
 </tr>
@@ -109,25 +109,25 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Событие</th>
 <th scope="col">Что делать</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Раз в квартал</td>
 <td>Полная ревизия по чек-листу платформы</td>
 </tr>
-<tr class="even">
+<tr>
 <td>После крупного обновления ОС</td>
 <td>Проверить, что защитные настройки не сбросились</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>После установки «полезной утилиты»</td>
 <td>Проверить автозагрузку и разрешения</td>
 </tr>
-<tr class="even">
+<tr>
 <td>После инцидента</td>
 <td>Полный цикл: сбор → анализ → переустановка при необходимости</td>
 </tr>
@@ -147,34 +147,34 @@ sha256sum -c baseline-2026-11-21.txt --quiet</code></pre>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Признак</th>
 <th scope="col">Скорее дрейф</th>
 <th scope="col">Скорее проблема</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Новый автозапуск</td>
 <td>Появился после установки приложения</td>
 <td>Появился без установки</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Подпись файла</td>
 <td>Валидная, известный разработчик</td>
 <td>Нет подписи или подпись отозвана</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Сетевое соединение</td>
 <td>К известному сервису</td>
 <td>К неизвестному IP по расписанию</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Разрешение</td>
 <td>Выдано вами осознанно</td>
 <td>Выдано «само» или после «обновления»</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Время появления</td>
 <td>Совпадает с апдейтом</td>
 <td>Ночью, без ваших действий</td>
@@ -218,7 +218,7 @@ sha256sum -c baseline-2026-11-21.txt --quiet</code></pre>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

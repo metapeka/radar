@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -83,34 +83,34 @@ apksigner verify --print-certs app.apk</code></pre>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Этап</th>
 <th scope="col">Инструмент</th>
 <th scope="col">Что получаем</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Манифест</td>
 <td>apktool 3.x</td>
 <td>Точный XML: разрешения, <code>exported</code>, <code>networkSecurityConfig</code>, <code>debuggable</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Код</td>
 <td>jadx 1.5.x</td>
 <td>Java/Kotlin, поиск SDK, URL, ключей</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Обзор</td>
 <td>MobSF 4.6.x</td>
 <td>Сводный отчёт, SBOM, список трекеров</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Трекеры</td>
 <td>Exodus Privacy</td>
 <td>Сопоставление классов с каталогом трекеров</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Нативные</td>
 <td>Ghidra 12.x</td>
 <td><code>.so</code>, JNI, кастомный pinning</td>
@@ -133,29 +133,29 @@ adb logcat --uid=&lt;uid&gt; -v threadtime &gt; logcat.txt</code></pre>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Инструмент</th>
 <th scope="col">Режим</th>
 <th scope="col">Ограничение</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>PCAPdroid</td>
 <td>VpnService, без root</td>
 <td>Даёт pcap + привязку «пакет → UID приложения»; QUIC не расшифровывает</td>
 </tr>
-<tr class="even">
+<tr>
 <td>mitmproxy 12.x</td>
 <td><code>--mode wireguard</code></td>
 <td>UDP поддерживается, root не нужен</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>mitmproxy</td>
 <td><code>--mode regular</code></td>
 <td>Приложения часто игнорируют системный прокси</td>
 </tr>
-<tr class="even">
+<tr>
 <td>mitmproxy</td>
 <td><code>--mode transparent</code></td>
 <td>Только TCP, сложная настройка</td>
@@ -180,39 +180,39 @@ adb logcat --uid=&lt;uid&gt; -v threadtime &gt; logcat.txt</code></pre>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Возможность</th>
 <th scope="col">Без джейлбрейка</th>
 <th scope="col">С джейлбрейком</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Info.plist, Privacy Manifest, entitlements</td>
 <td>да</td>
 <td>да</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Список фреймворков и SDK</td>
 <td>да</td>
 <td>да</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Чтение кода (Mach-O <code>__TEXT</code>)</td>
 <td>нет: FairPlay-шифрование</td>
 <td>да, после расшифровки</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Прокси и TLS</td>
 <td>да, где нет pinning</td>
 <td>да</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Frida/objection</td>
 <td>только своя debug-сборка</td>
 <td>да</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Дамп памяти, sandbox</td>
 <td>нет</td>
 <td>да</td>
@@ -298,7 +298,7 @@ strings -a -n 6 Payload/App.app/App | grep -E &#39;https?://&#39;</code></pre>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

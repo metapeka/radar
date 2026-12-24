@@ -164,6 +164,9 @@ def cache_version() -> str:
 
 def transform(body: str) -> str:
     """Бейджи приоритетов, scope у th, подписи таблиц и заголовки callout."""
+    # Pandoc 3.7 перестал добавлять классы к строкам таблиц; служебные классы
+    # не используются в стилях и мешают воспроизводимой сборке между версиями.
+    body = re.sub(r'<tr class="(?:header|odd|even)">', "<tr>", body)
     body = re.sub(r"<td>\s*(?:<strong>)?P([012])(?:</strong>)?\s*</td>",
                   lambda m: f'<td><span class="badge p{m.group(1)}">P{m.group(1)}</span></td>', body)
     body = re.sub(r"<th(?=[\s>])(?![^>]*\bscope=)", '<th scope="col"', body)

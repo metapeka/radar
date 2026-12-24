@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -77,24 +77,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Вопрос</th>
 <th scope="col">Что означает</th>
 <th scope="col">Где смотреть</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Есть ли E2EE</td>
 <td>Может ли оператор прочитать текст</td>
 <td>Модель шифрования</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Что отдаёт по запросу</td>
 <td>Какие данные и на каком основании</td>
 <td>Прозрачность и политика</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Какие были уязвимости</td>
 <td>Можно ли прочитать устройство в обход шифрования</td>
 <td>CVE и инциденты</td>
@@ -111,7 +111,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Мессенджер</th>
 <th scope="col">E2EE по умолчанию</th>
 <th scope="col">Сервер читает содержимое</th>
@@ -119,25 +119,25 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Signal</td>
 <td>да, все чаты</td>
 <td>нет</td>
 <td>на устройстве</td>
 </tr>
-<tr class="even">
+<tr>
 <td>WhatsApp</td>
 <td>да, все чаты</td>
 <td>нет, кроме бэкапа и заражённого устройства</td>
 <td>на устройстве; бэкап — в облаке</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Telegram</td>
 <td>нет, только секретные чаты</td>
 <td>да, облачные чаты</td>
 <td>на сервере</td>
 </tr>
-<tr class="even">
+<tr>
 <td>MAX</td>
 <td>нет</td>
 <td>да</td>
@@ -164,7 +164,7 @@
 <col style="width: 20%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Параметр</th>
 <th scope="col">Signal</th>
 <th scope="col">WhatsApp</th>
@@ -173,42 +173,42 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Номер телефона</td>
 <td>да, при регистрации</td>
 <td>да</td>
 <td>да</td>
 <td>да</td>
 </tr>
-<tr class="even">
+<tr>
 <td>IP и устройство</td>
 <td>нет</td>
 <td>да</td>
 <td>да</td>
 <td>да</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Время активности</td>
 <td>только последнее подключение</td>
 <td>да</td>
 <td>да</td>
 <td>да</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Содержимое переписки</td>
 <td>нет</td>
 <td>нет, кроме бэкапа</td>
 <td>облачные чаты</td>
 <td>да</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Облачный бэкап</td>
 <td>нет</td>
 <td>у Apple или Google</td>
 <td>на сервере</td>
 <td>на сервере</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Адресная книга</td>
 <td>нет</td>
 <td>да, для поиска</td>
@@ -228,25 +228,25 @@
 <h3 id="что-это-значит">Что это значит</h3>
 <table tabindex="0" aria-label="Что это значит">
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Если для вас важно</th>
 <th scope="col">Выбор</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Чтобы сервер не имел текста</td>
 <td>Signal</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Чтобы был E2EE в массовом канале</td>
 <td>WhatsApp + E2EE-бэкап</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Чтобы были сообщества</td>
 <td>Telegram, секретные чаты для чувствительного</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Чтобы было обязательно</td>
 <td>MAX, только организационное</td>
 </tr>
@@ -263,39 +263,39 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Дата</th>
 <th scope="col">Кто</th>
 <th scope="col">Что стало известно</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Сентябрь 2024</td>
 <td>Telegram</td>
 <td>Политика изменена: IP и номер по обоснованным запросам в уголовных делах</td>
 </tr>
-<tr class="even">
+<tr>
 <td>07.01.2025</td>
 <td>Telegram</td>
 <td>За 2024 год: США — 900 запросов (2 253 пользователя), Индия — 14 641 (23 535)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>06.03.2026</td>
 <td>Signal</td>
 <td>Повестка: отдано только время регистрации и последнего подключения</td>
 </tr>
-<tr class="even">
+<tr>
 <td>17.03.2026</td>
 <td>Meta</td>
 <td>H1 2025: 374 516 запросов, 78,7% удовлетворено, 46 400 экстренных</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>22.10.2026</td>
 <td>InterSecLab</td>
 <td>MAX: E2EE нет, содержимое читаемо сервером</td>
 </tr>
-<tr class="even">
+<tr>
 <td>03.11.2026</td>
 <td>Signal</td>
 <td>Вторая повестка; данных, кроме времени, нет</td>
@@ -312,7 +312,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Дата</th>
 <th scope="col">Мессенджер</th>
 <th scope="col">Что</th>
@@ -320,55 +320,55 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>29.08.2025</td>
 <td>WhatsApp</td>
 <td>CVE-2025-55177: неполная авторизация при синхронизации связанных устройств на iOS и macOS; в цепочке с CVE-2025-43300 могла использоваться в целевой атаке</td>
 <td>исправлено: iOS 2.25.21.73, macOS 2.25.21.78</td>
 </tr>
-<tr class="even">
+<tr>
 <td>15.10.2026</td>
 <td>Telegram</td>
 <td>ZDI-26-757 / CVE-2026-111105: numeric truncation в rlottie, RCE; CVSS 7.0, нужно открыть файл или страницу</td>
 <td>advisory опубликован; Telegram заявил серверную валидацию</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>17.11.2026</td>
 <td>Telegram</td>
 <td>Виджеты: заявлен обход sandbox и RCE на Android 13.2.2; Kaspersky сообщила о WebRAT через виджеты</td>
 <td>CVE нет, детали не раскрыты; обновляться</td>
 </tr>
-<tr class="even">
+<tr>
 <td>21.09.2026</td>
 <td>Telegram Desktop</td>
 <td>CVE-2026-94488: stored XSS в HTML-экспорте чата; бот мог спрятать код в кнопке и получить историю при открытии файла</td>
 <td>исправлено в 7.0.1; старые экспорты пересоздать</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>20.10.2026</td>
 <td>Signal</td>
 <td>CVE-2026-113380: в RingRTC до 2.72.0 собеседник мог не дать завершить звонок, аудио и видео оставались активны; CVSS 9.3</td>
 <td>исправлено в 2.72.0; следов эксплуатации нет</td>
 </tr>
-<tr class="even">
+<tr>
 <td>20.11.2026</td>
 <td>WhatsApp</td>
 <td>CVE-2026-23871: утечка IP через рекламный ответ Click to WhatsApp на Android до 2.26.17.4; подозрение на использование в скаме, CVSS 3.5</td>
 <td>исправлено в 2.26.17.4</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>20.11.2026</td>
 <td>WhatsApp</td>
 <td>CVE-2026-102769: SQL-инъекция в Android до 2.26.35.74 при открытии «order details» от неофициального клиента; удаление файлов и утечка одного бита, CVSS 6.8</td>
 <td>исправлено в 2.26.35.74; эксплуатации не видели</td>
 </tr>
-<tr class="even">
+<tr>
 <td>20.11.2026</td>
 <td>WhatsApp</td>
 <td>CVE-2026-44908: неверная проверка цепочки сертификата Meta AI, CVSS 4.8</td>
 <td>исправлено; следов эксплуатации нет</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>—</td>
 <td>MAX</td>
 <td>ZipSlip в DownloadService, CVSS 7.0–9.8 по заявлению исследователя</td>
@@ -432,7 +432,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Дата</th>
 <th scope="col">Работа</th>
 <th scope="col">Что даёт</th>
@@ -440,85 +440,85 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>29.08.2025</td>
 <td>MITRE, CVE-2025-55177</td>
 <td>Уязвимость WhatsApp для iOS и macOS</td>
 <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-55177">cve.org</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>07.01.2025</td>
 <td>TechCrunch</td>
 <td>Раскрытия Telegram в 2024 году</td>
 <td><a href="https://techcrunch.com/2025/01/07/telegram-reports-spike-in-sharing-user-data-with-law-enforcement/">techcrunch.com</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>17.03.2026</td>
 <td>Meta Transparency Report (обзор Voronoi)</td>
 <td>374 516 запросов Meta за H1 2025</td>
 <td><a href="https://www.voronoiapp.com/technology/Meta-Gave-Governments-User-Data-295000-Times-in-H1-2025-7827">voronoiapp.com</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>30.03.2026</td>
 <td>Security Affairs</td>
 <td>ZDI-CAN-30207 и отрицание Telegram</td>
 <td><a href="https://securityaffairs.com/190167/security/its-a-mystery-alleged-unpatched-telegram-zero-day-allows-device-takeover-but-telegram-denies.html">securityaffairs.com</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>21.09.2026</td>
 <td>MITRE, CVE-2026-94488</td>
 <td>XSS в HTML-экспорте Telegram Desktop</td>
 <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-94488">cve.org</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>20.10.2026</td>
 <td>MITRE, CVE-2026-113380</td>
 <td>Уязвимость RingRTC в Signal</td>
 <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-113380">cve.org</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>22.10.2026</td>
 <td>InterSecLab</td>
 <td>MAX: отсутствие E2EE, СОРМ, инфраструктура</td>
 <td><a href="https://interseclab.org/research/max">interseclab.org</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>03.11.2026</td>
 <td>Signal Government Requests</td>
 <td>Повестки и минимум данных</td>
 <td><a href="https://signal.org/bigbrother">signal.org/bigbrother</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>10.04.2026</td>
 <td>iXBT / «Коммерсантъ»</td>
 <td>213 уязвимостей MAX по bug bounty</td>
 <td><a href="https://www.ixbt.com/news/2026/04/10/belye-hakery-nashli-213-ujazvimostej-v-messendzhere-max-no-v-centre-bezopasnosti-platformy-zajavili-chto-dannye.html">ixbt.com</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>15.10.2026</td>
 <td>ZDI</td>
 <td>ZDI-26-757, CVE-2026-111105</td>
 <td><a href="https://www.zerodayinitiative.com/advisories/ZDI-26-757">zerodayinitiative.com</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>17.11.2026</td>
 <td>The Hacker News</td>
 <td>Виджеты Telegram и WebRAT</td>
 <td><a href="https://thehackernews.com/2026/11/researchers-claim-two-rce-exploits-that.html">thehackernews.com</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>20.11.2026</td>
 <td>The Hacker News</td>
 <td>Три CVE WhatsApp</td>
 <td><a href="https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html">thehackernews.com</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>20.11.2026</td>
 <td>MITRE, CVE-2026-23871</td>
 <td>Утечка IP через рекламный ответ</td>
 <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-23871">cve.org</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td>20.11.2026</td>
 <td>MITRE, CVE-2026-102769</td>
 <td>SQL-инъекция в WhatsApp для Android</td>
@@ -573,7 +573,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

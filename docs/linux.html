@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -75,7 +75,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Механизм</th>
 <th scope="col">Команда / место</th>
 <th scope="col">Что даёт</th>
@@ -83,43 +83,43 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>LUKS2</td>
 <td><code>cryptsetup luksDump /dev/nvme0n1p3</code></td>
 <td>Шифрование диска</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Secure Boot</td>
 <td><code>mokutil --sb-state</code>, <code>bootctl status</code></td>
 <td>Подпись загрузчика и ядра</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Автообновления</td>
 <td><code>unattended-upgrades</code> / <code>dnf-automatic</code></td>
 <td>Патчи безопасности без ручных действий</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Брандмауэр</td>
 <td><code>ufw</code>, <code>nftables</code>, <code>firewalld</code></td>
 <td>Закрытые входящие</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Блокировка экрана</td>
 <td><code>gsettings ... idle-delay</code>, <code>loginctl lock-session</code></td>
 <td>Физическая защита</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>AppArmor / SELinux</td>
 <td><code>aa-status</code> / <code>getenforce</code></td>
 <td>MAC-профили приложений</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>USBGuard</td>
 <td><code>usbguard list-devices</code></td>
 <td>Защита от BadUSB</td>
@@ -136,54 +136,54 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Задача</th>
 <th scope="col">Ubuntu</th>
 <th scope="col">Debian</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Автообновления безопасности</td>
 <td><code>unattended-upgrades</code> установлен с 18.04: проверить <code>systemctl status unattended-upgrades</code></td>
 <td>по умолчанию не включён: <code>sudo apt install unattended-upgrades</code>, затем <code>sudo dpkg-reconfigure -plow unattended-upgrades</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Репозиторий безопасности</td>
 <td>включён</td>
 <td>проверить строку <code>security</code> в <code>/etc/apt/sources.list</code> и <code>/etc/apt/sources.list.d/</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Ручная проверка обновлений</td>
 <td><code>sudo apt update &amp;&amp; apt list --upgradable</code></td>
 <td>то же</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Установка обновлений</td>
 <td><code>sudo apt full-upgrade</code></td>
 <td>то же</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Перезагрузка после ядра</td>
 <td><code>test -f /var/run/reboot-required &amp;&amp; cat /var/run/reboot-required.pkgs</code></td>
 <td>то же; <code>sudo needrestart -r l</code>, если установлен</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Брандмауэр</td>
 <td><code>ufw</code> установлен, но выключен: <code>sudo ufw default deny incoming</code>, <code>sudo ufw allow ssh</code>, <code>sudo ufw enable</code>, <code>sudo ufw status verbose</code></td>
 <td><code>sudo apt install ufw</code>, дальше те же команды</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>AppArmor</td>
 <td>включён: <code>aa-status</code></td>
 <td><code>sudo apt install apparmor apparmor-utils</code>, затем <code>aa-status</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Snap-пакеты</td>
 <td><code>snap list</code>, <code>snap refresh --list</code>; обновляются автоматически</td>
 <td>не используется по умолчанию</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Чистка старых ядер</td>
 <td><code>sudo apt autoremove --purge</code></td>
 <td>то же</td>
@@ -205,34 +205,34 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Механизм</th>
 <th scope="col">Команда</th>
 <th scope="col">Что даёт</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Flatpak</td>
 <td><code>flatpak info --show-permissions org.telegram.desktop</code></td>
 <td>Песочница: нет доступа к <code>$HOME</code>, кроме своего каталога</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Override прав</td>
 <td><code>flatpak override --user --nofilesystem=home --nosocket=x11 &lt;app&gt;</code></td>
 <td>Убирает лишние доступы</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Flatseal</td>
 <td>GUI к тем же правилам</td>
 <td>Удобная ревизия</td>
 </tr>
-<tr class="even">
+<tr>
 <td>firejail</td>
 <td><code>firejail --private firefox</code></td>
 <td>Профили для нативных сборок</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Wayland</td>
 <td><code>echo $XDG_SESSION_TYPE</code></td>
 <td>На X11 любой клиент читает чужие нажатия и экран</td>
@@ -248,39 +248,39 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Механизм</th>
 <th scope="col">Команда</th>
 <th scope="col">Что даёт</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>journald постоянно</td>
 <td><code>Storage=persistent</code> в <code>journald.conf.d</code></td>
 <td>Логи переживают перезагрузку</td>
 </tr>
-<tr class="even">
+<tr>
 <td>auditd</td>
 <td><code>augenrules --load</code>, <code>ausearch -k key</code></td>
 <td>События доступа и исполнения</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>AIDE</td>
 <td><code>aide --check</code></td>
 <td>Целостность файлов относительно базы</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Проверка пакетов</td>
 <td><code>dpkg --verify</code>, <code>rpm -Va</code>, <code>pacman -Qkk</code></td>
 <td>Подмена файлов пакетов</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>osquery</td>
 <td><code>osqueryi 'select * from startup_items;'</code></td>
 <td>SQL-инвентарь</td>
 </tr>
-<tr class="even">
+<tr>
 <td>bpftrace</td>
 <td><code>bpftrace -e 'tracepoint:syscalls:sys_enter_execve {...}'</code></td>
 <td>Живое наблюдение за запуском процессов</td>
@@ -294,45 +294,45 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Место</th>
 <th scope="col">Команда</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>systemd (system)</td>
 <td><code>systemctl list-unit-files --state=enabled</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>systemd (user)</td>
 <td><code>systemctl --user list-unit-files --state=enabled</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>XDG autostart</td>
 <td><code>ls ~/.config/autostart /etc/xdg/autostart</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>cron / at</td>
 <td><code>crontab -l</code>, <code>ls /etc/cron.*</code>, <code>atq</code>, <code>systemctl list-timers --all</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Shell-хуки</td>
 <td><code>grep -nE '^[^#]' ~/.bashrc ~/.profile /etc/profile</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Преload</td>
 <td><code>cat /etc/ld.so.preload</code>, <code>grep -rn LD_PRELOAD ~ /etc 2&gt;/dev/null</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>SSH</td>
 <td><code>cat ~/.ssh/authorized_keys</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>sudo</td>
 <td><code>sudo visudo -c</code>, <code>ls -la /etc/sudoers.d/</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Модули ядра</td>
 <td><code>lsmod</code>, <code>/etc/modprobe.d/</code></td>
 </tr>
@@ -346,29 +346,29 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Приложение</th>
 <th scope="col">Где данные</th>
 <th scope="col">Чем защищать</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Telegram Desktop</td>
 <td><code>~/.local/share/TelegramDesktop/tdata</code></td>
 <td>Локальный код-пароль + LUKS</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Signal Desktop</td>
 <td><code>~/.config/Signal</code> (ключ в keyring)</td>
 <td>LUKS + заблокированный keyring</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>WhatsApp Desktop</td>
 <td><code>~/.config/&lt;app&gt;</code> или Flatpak-каталог</td>
 <td>LUKS + изоляция профиля</td>
 </tr>
-<tr class="even">
+<tr>
 <td>WhatsApp Web</td>
 <td><code>&lt;profile&gt;/Default/IndexedDB/https_web.whatsapp.com_*</code></td>
 <td>Отдельный профиль браузера</td>
@@ -408,25 +408,25 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Что</th>
 <th scope="col">Первоисточник</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Автообновления Ubuntu</td>
 <td><a href="https://documentation.ubuntu.com/security/security-updates">documentation.ubuntu.com</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>unattended-upgrades</code></td>
 <td><a href="https://manpages.debian.org/bookworm/unattended-upgrades/unattended-upgrades.8.en.html">manpages.debian.org</a></td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>ufw</code></td>
 <td><a href="https://manpages.debian.org/bookworm/ufw/ufw.8.en.html">manpages.debian.org</a></td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>aa-status</code></td>
 <td><a href="https://manpages.debian.org/bookworm/apparmor/aa-status.8.en.html">manpages.debian.org</a></td>
 </tr>
@@ -476,7 +476,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

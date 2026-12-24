@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -75,7 +75,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Механизм</th>
 <th scope="col">Где включить</th>
 <th scope="col">Что даёт</th>
@@ -83,55 +83,55 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>FileVault</td>
 <td>Privacy &amp; Security → FileVault</td>
 <td>Шифрование тома; без пароля данные не читаются</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Gatekeeper</td>
 <td>Privacy &amp; Security → Allow applications from</td>
 <td>Проверка подписи и нотаризации при первом запуске</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>SIP</td>
 <td>Включён по умолчанию, <code>csrutil status</code></td>
 <td>Защита системных путей от подмены</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>XProtect</td>
 <td>Автоматически</td>
 <td>Сигнатуры известного вредоносного ПО</td>
 <td>P0 (фон)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>TCC</td>
 <td>Privacy &amp; Security → Privacy</td>
 <td>Явные разрешения на доступ к данным и вводу</td>
 <td>P0 (ревизия)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Lockdown Mode</td>
 <td>Privacy &amp; Security → Lockdown Mode</td>
 <td>Сокращает поверхность атаки; ломает часть функций</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Advanced Data Protection</td>
 <td>Apple Account → iCloud</td>
 <td>E2EE для бэкапа iCloud, включая бэкап WhatsApp</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Application Firewall</td>
 <td>Network → Firewall</td>
 <td>Блокировка входящих, скрытый режим</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Background Task Management</td>
 <td>Автоматически (macOS 26)</td>
 <td>Спрашивает разрешение на фоновые задачи</td>
@@ -156,37 +156,37 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Место</th>
 <th scope="col">Что смотреть</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>System Settings → General → Login Items &amp; Extensions</td>
 <td>«Open at Login» и «Allow in the Background»</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>~/Library/LaunchAgents/</code></td>
 <td>Пользовательские агенты</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>/Library/LaunchAgents/</code>, <code>/Library/LaunchDaemons/</code></td>
 <td>Системные агенты и демоны (root)</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>/System/Library/Launch*</code></td>
 <td>Только Apple; менять нельзя при SIP</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>crontab -l</code>, <code>/etc/periodic/*</code></td>
 <td>Задачи по расписанию</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Privacy &amp; Security → Profiles</td>
 <td>Профили конфигурации; если есть — разобраться, откуда</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>sfltool dumpbtm</code></td>
 <td>Полный статус фоновых задач</td>
 </tr>
@@ -200,37 +200,37 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Инструмент</th>
 <th scope="col">Что делает</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>KnockKnock</td>
 <td>Инвентарь постоянных механизмов: агенты, демоны, расширения</td>
 </tr>
-<tr class="even">
+<tr>
 <td>BlockBlock</td>
 <td>Уведомляет об установке persistent-компонентов в реальном времени</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>LuLu</td>
 <td>Открытый брандмауэр исходящих соединений</td>
 </tr>
-<tr class="even">
+<tr>
 <td>OverSight</td>
 <td>Контроль доступа к камере и микрофону</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>WhatsYourSign</td>
 <td>Показывает подпись и нотаризацию файла</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>spctl --assess --verbose</code>, <code>codesign -dv</code></td>
 <td>Проверка подписи из терминала</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>csrutil status</code></td>
 <td>Состояние SIP</td>
 </tr>
@@ -244,24 +244,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Приложение</th>
 <th scope="col">Где данные</th>
 <th scope="col">Чем защищать</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Signal Desktop</td>
 <td><code>~/Library/Application Support/Signal</code></td>
 <td>Шифрование диска; ключ в Keychain</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Telegram Desktop</td>
 <td><code>~/Library/Application Support/Telegram Desktop/tdata</code></td>
 <td>Локальный код-пароль + FileVault</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>WhatsApp Desktop</td>
 <td>Контейнер приложения в <code>~/Library/Containers</code></td>
 <td>FileVault; отдельного пароля приложения нет</td>
@@ -345,7 +345,7 @@
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>

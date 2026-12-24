@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
-<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=ba32ab32af75">
+<link rel="stylesheet" href="assets/tokens-01.css?v=ba32ab32af75" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -73,7 +73,7 @@
 <p>Поддержка функций зависит не от модели, а от версии системы. Это первое, что надо проверить.</p>
 <table tabindex="0" aria-label="Версии и возможности">
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Функция</th>
 <th scope="col">С какой версии</th>
 <th scope="col">На iOS 18.7.x</th>
@@ -81,37 +81,37 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Lockdown Mode</td>
 <td>16.0</td>
 <td>есть</td>
 <td>есть</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Advanced Data Protection (iCloud)</td>
 <td>16.2</td>
 <td>есть</td>
 <td>есть</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>USB Restricted Mode</td>
 <td>11.4.1</td>
 <td>есть</td>
 <td>есть</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Stolen Device Protection</td>
 <td>17.3</td>
 <td>есть</td>
 <td><strong>нет</strong></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Apple Threat Notifications</td>
 <td>17.6+/18</td>
 <td>есть</td>
 <td>не гарантируется</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Background Security Improvements</td>
 <td>26.1</td>
 <td><strong>нет</strong></td>
@@ -131,29 +131,29 @@
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Параметр</th>
 <th scope="col">Значение</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>CVE</td>
 <td>CVE-2026-65339, CVSS 5.0</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Что</td>
 <td>логическая ошибка в аудиосервисе <code>audiomxd</code>: приложение подменяло идентификатор процесса и обходило TCC</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Что нужно</td>
 <td>установленное приложение; в тестах — сборка через Xcode, вне App Review</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Индикатор</td>
 <td>оранжевый индикатор микрофона мог не появляться</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Эксплуатация</td>
 <td>не заявлена; Apple и исследователи не сообщают об атаках</td>
 </tr>
@@ -169,7 +169,7 @@
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Механизм</th>
 <th scope="col">Где</th>
 <th scope="col">Что даёт</th>
@@ -177,43 +177,43 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Код-пароль 6+</td>
 <td>Face ID и код-пароль</td>
 <td>Базовая защита; 4 цифры — плохая идея</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Stolen Device Protection</td>
 <td>Face ID и код-пароль</td>
 <td>Вне знакомых мест Face ID без запасного кода + часовой задержки</td>
 <td>P0 (17.3+)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Advanced Data Protection</td>
 <td>Apple Account → iCloud</td>
 <td>E2EE для бэкапа, фото, заметок</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Lockdown Mode</td>
 <td>Конфиденциальность и безопасность</td>
 <td>Режет поверхность атаки: вложения, сложный веб, профили</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>USB Restricted Mode</td>
 <td>Автоматически</td>
 <td>Через час блокировки порт не передаёт данные</td>
 <td><span class="badge p1">P1</span></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Профили конфигурации</td>
 <td>Основные → VPN и управление устройством</td>
 <td>Должно быть пусто</td>
 <td><span class="badge p0">P0</span></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Сертификаты</td>
 <td>Основные → Об этом устройстве</td>
 <td>Пользовательский корневой CA = MITM</td>
@@ -235,24 +235,24 @@
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Инструмент</th>
 <th scope="col">Как работает</th>
 <th scope="col">Ограничение</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>MVT (<code>mvt-ios</code>)</td>
 <td>Анализ шифрованного бэкапа и sysdiagnose на известные индикаторы</td>
 <td>Ловит только известные IOC</td>
 </tr>
-<tr class="even">
+<tr>
 <td>iVerify</td>
 <td>On-device проверка логов и артефактов</td>
 <td>Не доказывает отсутствие заражения</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Apple Threat Notifications</td>
 <td>Системное уведомление о mercenary-атаке</td>
 <td>Приходит редко и не всем</td>
@@ -350,7 +350,7 @@ mvt-ios check-backup --iocs malware.stix2 ./decrypted</code></pre>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=3b6d4eaef369"></script>
-<script src="assets/app.js?v=3b6d4eaef369"></script>
+<script src="assets/search-index.js?v=ba32ab32af75"></script>
+<script src="assets/app.js?v=ba32ab32af75"></script>
 </body>
 </html>
