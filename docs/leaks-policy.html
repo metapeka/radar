@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика работы с утечками и чужими персональными данными (черновик) — Личная безопасность и мессенджеры</title>
+<meta name="description" content="Черновик, не проверен юристом: правила Security Wiki о том, что проект не принимает и не публикует из утечек и чужих персональных данных. Не использовать для принятия решений.">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
+<script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
+<link rel="stylesheet" href="assets/style.css?v=5558c4993725">
+<link rel="stylesheet" href="assets/tokens-01.css?v=5558c4993725" data-theme-link="1">
+<link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
+<link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
+    <div class="profile-switch">
+      <div class="nav-title">Профиль риска</div>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
+      </div>
+      <div class="profile-hint" aria-live="polite"></div>
+    </div>
+    <div class="profile-switch theme-switch">
+      <div class="nav-title">Тема</div>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
+      </div>
+      <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
+    </div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
+<div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
+<div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
+<div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
+<div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
+  </aside>
+
+  <main id="main" class="content">
+    <article>
+      <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Черновики</span><span class="sep">/</span><span class="here">Политика работы с утечками и чужими персональными данными (черновик)</span></div>
+      <h1>Политика работы с утечками и чужими персональными данными (черновик)</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
+      <blockquote>
+<p>Черновик, не проверен юристом: правила Security Wiki о том, что проект не принимает и не публикует из утечек и чужих персональных данных. Не использовать для принятия решений.</p>
+</blockquote>
+<div class="callout warning"><span class="callout-title">Важно</span>
+<p><strong>Черновик, не проверен юристом.</strong> Версия 0.1 от 24.12.2026. Документ подготовлен как основа для проверки юристом (см. <a href="leaks-review.html">Материал для юридической проверки</a>) и не является юридическим заключением. Не использовать для принятия решений — информация не проверена для персонального пользования. Опубликован на сайте как черновик с предупреждением.</p>
+</div>
+<h2 id="зачем-и-на-кого-распространяется">1. Зачем и на кого распространяется</h2>
+<p>Политика действует для репозитория <code>metapeka/radar</code> (сайт Security Wiki, <a href="https://metapeka.github.io/radar/" class="uri">https://metapeka.github.io/radar/</a>): исходники страниц <code>site/content/</code>, сводка, новости, issues, pull requests, комментарии, провенанс и переписка по проекту. Ответственный — владелец репозитория; участники и авторы PR соблюдают те же правила.</p>
+<p>Цель проекта — помочь читателю защитить <strong>свои</strong> аккаунты, устройства и переписку, а не собирать или распространять чужие данные.</p>
+<h2 id="что-проект-никогда-не-принимает-не-хранит-и-не-публикует">2. Что проект никогда не принимает, не хранит и не публикует</h2>
+<ul>
+<li><strong>Пароли и секреты</strong> — пароли, парольные фразы, коды подтверждения, PIN, токены, ключи, cookie и сессии, коды восстановления. В том числе «свои» и «для демонстрации»: для примеров — только синтетические данные.</li>
+<li><strong>Полные дампы и выгрузки утечек</strong> — архивы, файлы, таблицы, фрагменты, ссылки на скачивание, зеркала и каналы, где их распространяют или продают.</li>
+<li><strong>Сырые наборы персональных данных</strong> — строки и выборки из утечек, списки с ФИО, почтой, телефоном, адресом, паспортными данными, СНИЛС/ИНН и т. п.; «обезличенные» наборы, если субъекта можно восстановить.</li>
+<li><strong>Доступ к «базам» и его перепродажа</strong> — предложения «пробить», купить, продать или передать доступ, инструкции по поиску и деанонимизации, ссылки на такие сервисы.</li>
+<li><strong>Данные из чужих устройств, переписок и аккаунтов</strong> — скриншоты, бэкапы, логи, вложения, фрагменты переписки без согласия владельца.</li>
+<li><strong>Специальные категории и данные несовершеннолетних</strong> — сведения о здоровье, интимной жизни, политических, религиозных, национальных взглядах, биометрия, данные детей: не публикуем и не пересказываем даже как пример.</li>
+<li><strong>Чужие учётные данные</strong> — даже если цель «показать, что утечка реальна».</li>
+<li><strong>Инструкции по атакам</strong> — в любом фрейминге (GOAL.md, CONTRIBUTING.md).</li>
+</ul>
+<p>Такие материалы не используются как иллюстрация. Если они пришли в issue, PR, комментарий или письмо — действуем по §5.</p>
+<h2 id="что-допустимо">3. Что допустимо</h2>
+<ul>
+<li><strong>Ссылки на официальные сервисы проверки</strong> — Have I Been Pwned, Pwned Passwords, Google Password Checkup, Mozilla Monitor и аналоги. Сайт не встраивает формы и не вызывает API: читатель открывает сервис сам (ROADMAP, решения 3 и 6). Ссылка ведёт на официальный адрес, а не на зеркало.</li>
+<li><strong>Публичные заявления вендора, регулятора, исследователя</strong> — пересказ или короткая цитата с ссылкой на первоисточник и датой; приоритет — вендор или регулятор, а не статья о них (EDITORIAL.md).</li>
+<li><strong>Агрегированные цифры без персональных данных</strong> — сколько почт или аккаунтов, какие категории данных назвал сам вендор, даты, статус. Числа сверяем с первоисточником и указываем дату.</li>
+<li><strong>Собственные скриншоты</strong> — только свои тестовые аккаунты и синтетические данные, без чужих имён, адресов и переписок; по возможности заменять скриншот текстом и путём в меню.</li>
+<li><strong>Разбор класса угрозы</strong> — например, смещение риска с пароля на персонализированный фишинг (пример DoorDash на странице проверки утечек) без образцов чужих записей.</li>
+</ul>
+<h2 id="границы-для-страницы-проверки-утечек-сводки-и-новостей">4. Границы для страницы проверки утечек, сводки и новостей</h2>
+<ul>
+<li><strong>Страница проверки утечек (<code>site/content/breaches.md</code>)</strong> — только ссылки и объяснение. Никаких форм, полей ввода и запросов к сервисам; никаких «проверок по ФИО или телефону»; никаких инструкций по использованию утёкших данных. Проверка чужой почты или телефона — только с согласия владельца (это уже написано в «Границах» страницы).</li>
+<li><strong>Сводка и новости</strong> — событие попадает, только если меняет действие читателя (EDITORIAL.md §1). Из утечки берём заявление и категории данных, названные вендором или регулятором; не публикуем списки пострадавших, образцы строк и поля, по которым можно найти человека.</li>
+<li><strong>Статус и источник обязательны</strong> — «Подтверждено» (два независимых источника или документация вендора), «Один источник», «Оценка». Ссылка на дамп или «базу» не публикуется даже как «источник».</li>
+<li><strong>Issues, PR и комментарии</strong> — тоже публичный вклад: действуют те же границы. Владелец или мейнтейнер скрывает либо удаляет комментарий с чужими персональными данными, не перепечатывая его содержимое.</li>
+</ul>
+<h2 id="если-чужие-персональные-данные-пришли-в-issue-pr-комментарий-или-письмо">5. Если чужие персональные данные пришли в issue, PR, комментарий или письмо</h2>
+<ol type="1">
+<li><strong>Не копировать дальше</strong>: не цитировать в ответе, не прикладывать к новому issue или PR, не пересылать в сторонние чаты, облака и ИИ-сервисы, не делать скриншотов.</li>
+<li><strong>Остановить обработку</strong>: не открывать вложения и архивы, не скачивать дамп, не запускать присланные файлы.</li>
+<li><strong>Удалить или скрыть</strong> комментарий, вложение либо ветку PR; попросить автора удалить материал.</li>
+<li><strong>Сообщить владельцу репозитория</strong> по приватному каналу (GitHub Security Advisory или контакт владельца в профиле), указав только место и суть — без самих данных.</li>
+<li>Если данные попали в опубликованный файл <code>docs/</code> — снять публикацию по §6, а не ограничиваться правкой комментария.</li>
+<li>Если данные попали в историю git — зафиксировать факт; решение об очистке истории принимает владелец (переписывание истории — отдельное действие, требующее его решения).</li>
+<li>В журнале действий (Issue, <code>updates.md</code>) указываем, что было удалено и когда, без пересказа содержимого.</li>
+</ol>
+<h2 id="удаление-и-исправление-по-запросу-takedown">6. Удаление и исправление по запросу (takedown)</h2>
+<p>Роль, отвечающая за решение, — <strong>владелец репозитория</strong>. Он может поручить разбор мейнтейнеру, но решение и ответственность остаются за владельцем.</p>
+<ol type="1">
+<li><strong>Как прислать запрос.</strong> В issue или лучше приватным каналом, чтобы не раскрывать данные в публичном обсуждении. Достаточно указать адрес страницы или файла, что именно исправить, и на каком основании; копии документов и лишние персональные данные присылать не нужно.</li>
+<li><strong>Что делает владелец.</strong> Проверяет, относится ли материал к субъекту или его представителю, и выбирает действие: исправить неточность, удалить фразу или скриншот либо снять публикацию целиком.</li>
+<li><strong>Целевые внутренние сроки</strong> (ориентир — сроки ст. 21 152-ФЗ; их применимость к проекту должен подтвердить юрист): подтвердить получение — 3 рабочих дня; скрыть спорный материал на время проверки — в тот же срок; уточнить или исправить — 7 рабочих дней; прекратить неправомерную обработку — 3 рабочих дня, а если это невозможно, удалить — 10 рабочих дней.</li>
+<li><strong>Честное ограничение.</strong> Удаление из текущей версии и <code>docs/</code> не удаляет копии из истории git, форков, кэшей поисковиков и сторонних зеркал. Владелец фиксирует, что сделано, и при необходимости решает вопрос об очистке истории.</li>
+<li><strong>Необоснованный запрос.</strong> Если запрос просит удалить ссылку на официальный сервис проверки или проверенный факт из публичного заявления вендора, владелец отвечает мотивированно и может не удалять. Это не отменяет обязанности убрать собственно персональные данные, если они есть.</li>
+<li><strong>Ответ заявителю</strong> — без раскрытия данных третьих лиц и без юридических обещаний, которых проект не может исполнить.</li>
+</ol>
+<h2 id="почему-статический-сайт-техническая-мера-защиты">7. Почему статический сайт — техническая мера защиты</h2>
+<ul>
+<li>На сайте нет форм, полей ввода, серверных обработчиков, аккаунтов, подписок и аналитики. Он не принимает и не хранит то, что вводит читатель: <strong>обработки данных на нашей стороне нет</strong>.</li>
+<li>Сайт не отправляет запросов к HIBP, Google, Mozilla и другим сервисам и не подключает внешние API (решение 3 ROADMAP); проверку читатель запускает сам на стороне сервиса и по его правилам.</li>
+<li>Мониторинг домена и подобные сервисы не планируются: они требовали бы сервера и обработки чужих данных (решение 6 ROADMAP).</li>
+<li>Приватные снапшоты провенанса (<code>provenance/.private/</code>) хранятся локально, не коммитятся и не публикуются; в них не должно быть дампов, паролей и чужих персональных данных — только публичные страницы-источники.</li>
+<li>Ограничение честно: сайт хостится на GitHub Pages, а обсуждения идут в GitHub Issues и PR. GitHub обрабатывает технические данные (IP-адреса, логи) по своим правилам; это вне нашего контроля и требует отдельной юридической оценки (см. <a href="leaks-review.html">Материал для юридической проверки</a>).</li>
+</ul>
+<h2 id="уверенность-и-лицензирование-вклада">8. Уверенность и лицензирование вклада</h2>
+<ul>
+<li>Уровни уверенности — как на сайте: <strong>Подтверждено</strong> (два независимых источника или документация вендора), <strong>Один источник</strong>, <strong>Оценка</strong>. Формулировка «подтверждено» без второго источника — ошибка.</li>
+<li>Каждое утверждение — с источником и датой; числа из новостей сверяются с первоисточником; при расхождении публикуем по первоисточнику (EDITORIAL.md §5).</li>
+<li>Тексты и вклад — CC BY-SA 4.0, код — MIT (CONTRIBUTING.md). Автор вклада подтверждает, что вправе его опубликовать и что в нём нет чужих персональных данных, секретов и полных текстов чужих статей. Вклад с такими данными отклоняется или редактируется до публикации.</li>
+<li>Политика не является юридической консультацией, не заменяет проверку юристом и описывает только внутренние правила проекта.</li>
+</ul>
+<h2 id="см.-также">См. также</h2>
+<ul>
+<li><a href="leaks-legal.html">Правовая рамка работы с чужими данными (черновик)</a> — читательский текст.</li>
+<li><a href="leaks-review.html">Материал для юридической проверки (черновик)</a> — нормы, вопросы и источники для юриста.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Соседние разделы"></nav>
+    <footer class="foot">
+      Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
+      <a href="about.html">Как устроен проект и откуда факты</a>.
+      Проверяйте версии ОС — названия пунктов меняются между релизами.
+      Ленты: <a href="feed-updates.xml">обновления</a>, <a href="feed-digest.xml">сводка</a>.
+    </footer>
+  </main>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <div class="toc-title">На странице</div>
+    <a class="d2" href="#зачем-и-на-кого-распространяется">1. Зачем и на кого распространяется</a>
+<a class="d2" href="#что-проект-никогда-не-принимает-не-хранит-и-не-публикует">2. Что проект никогда не принимает, не хранит и не публикует</a>
+<a class="d2" href="#что-допустимо">3. Что допустимо</a>
+<a class="d2" href="#границы-для-страницы-проверки-утечек-сводки-и-новостей">4. Границы для страницы проверки утечек, сводки и новостей</a>
+<a class="d2" href="#если-чужие-персональные-данные-пришли-в-issue-pr-комментарий-или-письмо">5. Если чужие персональные данные пришли в issue, PR, комментарий или письмо</a>
+<a class="d2" href="#удаление-и-исправление-по-запросу-takedown">6. Удаление и исправление по запросу (takedown)</a>
+<a class="d2" href="#почему-статический-сайт-техническая-мера-защиты">7. Почему статический сайт — техническая мера защиты</a>
+<a class="d2" href="#уверенность-и-лицензирование-вклада">8. Уверенность и лицензирование вклада</a>
+<a class="d2" href="#см.-также">См. также</a>
+  </nav>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
+  </div>
+</div>
+
+<script src="assets/search-index.js?v=5558c4993725"></script>
+<script src="assets/app.js?v=5558c4993725"></script>
+</body>
+</html>

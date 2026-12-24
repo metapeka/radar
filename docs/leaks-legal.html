@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Правовая рамка работы с чужими данными (черновик) — Личная безопасность и мессенджеры</title>
+<meta name="description" content="Черновик, не проверен юристом: общие границы того, что можно и чего нельзя, когда речь о чужой почте, чужом телефоне или утечке. Не использовать для принятия решений.">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
+<script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
+<link rel="stylesheet" href="assets/style.css?v=5558c4993725">
+<link rel="stylesheet" href="assets/tokens-01.css?v=5558c4993725" data-theme-link="1">
+<link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
+<link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
+    <div class="profile-switch">
+      <div class="nav-title">Профиль риска</div>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
+      </div>
+      <div class="profile-hint" aria-live="polite"></div>
+    </div>
+    <div class="profile-switch theme-switch">
+      <div class="nav-title">Тема</div>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
+      </div>
+      <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
+    </div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
+<div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
+<div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
+<div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
+<div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
+  </aside>
+
+  <main id="main" class="content">
+    <article>
+      <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>Черновики</span><span class="sep">/</span><span class="here">Правовая рамка работы с чужими данными (черновик)</span></div>
+      <h1>Правовая рамка работы с чужими данными (черновик)</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
+      <blockquote>
+<p>Черновик, не проверен юристом: общие границы того, что можно и чего нельзя, когда речь о чужой почте, чужом телефоне или утечке. Не использовать для принятия решений.</p>
+</blockquote>
+<div class="callout warning"><span class="callout-title">Важно</span>
+<p><strong>Черновик, не проверен юристом.</strong> Версия 0.1 от 24.12.2026. Это не юридическая консультация и не разбор вашей ситуации; не использовать для принятия решений — информация не проверена для персонального пользования. При реальном инциденте с данными других людей нужен юрист.</p>
+</div>
+<h2 id="свои-данные-проверяйте-сами">Свои данные — проверяйте сами</h2>
+<ul>
+<li>Свою почту можно проверить в Have I Been Pwned, сохранённые пароли — в Google Password Checkup, мониторинг почты — в Mozilla Monitor (ссылки — на странице <a href="breaches.html">Проверка утечек</a>).</li>
+<li>Пароль вводите только на самом Have I Been Pwned (Pwned Passwords) или в проверенном менеджере паролей; никому не присылайте пароль и код подтверждения.</li>
+<li>После проверки смените пароль в затронутом сервисе и везде, где он повторялся, включите второй фактор и проверьте активные сеансы.</li>
+</ul>
+<h2 id="чужие-данные-только-с-согласия-владельца">Чужие данные — только с согласия владельца</h2>
+<ul>
+<li>По правилам проекта проверять чужую почту или телефон в сервисах проверки можно только с согласия владельца. Лучше попросить владельца проверить свои данные самому.</li>
+<li>Вводить чужой пароль или код подтверждения нельзя, даже если владелец об этом просит.</li>
+<li>Собирать, копировать, хранить или пересылать чужие данные без согласия — нельзя.</li>
+</ul>
+<h2 id="чего-нельзя-делать-никому">Чего нельзя делать никому</h2>
+<ul>
+<li>Публиковать чужие персональные данные — из утечек, переписок, скриншотов, «для предупреждения».</li>
+<li>Покупать, продавать или перепродавать доступ к «базам», «пробивать» по ним людей, передавать такой доступ.</li>
+<li>Публиковать полные дампы утечек и ссылки на их скачивание.</li>
+<li>Особым риском считаются данные несовершеннолетних и специальные категории: здоровье, интимная жизнь, политические, религиозные и национальные взгляды, биометрия. Их не публикуют и не пересказывают.</li>
+</ul>
+<h2 id="если-вы-нашли-утечку-или-чужие-данные">Если вы нашли утечку или чужие данные</h2>
+<ul>
+<li>Не скачивайте и не пересылайте их, не публикуйте образцы строк.</li>
+<li>Сообщите вендору или регулятору по официальному каналу; в Issues проекта можно написать о классе проблемы без самих данных.</li>
+</ul>
+<h2 id="границы-и-уверенность">Границы и уверенность</h2>
+<ul>
+<li>Мы не даём инструкций по проверке чужих данных и по работе с дампами.</li>
+<li>Ссылки ведут на официальные сервисы; сайт сам ничего не отправляет и не собирает.</li>
+<li>Уровни уверенности: <strong>Подтверждено</strong> — два независимых источника или документация вендора; <strong>Один источник</strong>; <strong>Оценка</strong> — вывод, включая правовые формулировки до их проверки юристом.</li>
+</ul>
+<h2 id="см.-также">См. также</h2>
+<ul>
+<li><a href="breaches.html">Проверка утечек</a> — сервисы и что делать после проверки.</li>
+<li><a href="leaks-policy.html">Политика работы с утечками (черновик)</a> — правила проекта.</li>
+<li><a href="leaks-review.html">Материал для юридической проверки (черновик)</a> — нормы, вопросы и источники для юриста.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Соседние разделы"></nav>
+    <footer class="foot">
+      Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
+      <a href="about.html">Как устроен проект и откуда факты</a>.
+      Проверяйте версии ОС — названия пунктов меняются между релизами.
+      Ленты: <a href="feed-updates.xml">обновления</a>, <a href="feed-digest.xml">сводка</a>.
+    </footer>
+  </main>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <div class="toc-title">На странице</div>
+    <a class="d2" href="#свои-данные-проверяйте-сами">Свои данные — проверяйте сами</a>
+<a class="d2" href="#чужие-данные-только-с-согласия-владельца">Чужие данные — только с согласия владельца</a>
+<a class="d2" href="#чего-нельзя-делать-никому">Чего нельзя делать никому</a>
+<a class="d2" href="#если-вы-нашли-утечку-или-чужие-данные">Если вы нашли утечку или чужие данные</a>
+<a class="d2" href="#границы-и-уверенность">Границы и уверенность</a>
+<a class="d2" href="#см.-также">См. также</a>
+  </nav>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
+  </div>
+</div>
+
+<script src="assets/search-index.js?v=5558c4993725"></script>
+<script src="assets/app.js?v=5558c4993725"></script>
+</body>
+</html>

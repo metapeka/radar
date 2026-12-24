@@ -38,7 +38,10 @@ NAV = [
 ]
 
 FLAT = [(slug, label, group) for group, pages in NAV for slug, label in pages]
-AUTHOR_PAGES = [("styleguide", "Элементы", "Для редакторов")]
+AUTHOR_PAGES = [("styleguide", "Элементы", "Для редакторов"),
+                ("leaks-legal", "Правовая рамка (черновик)", "Черновики"),
+                ("leaks-policy", "Политика утечек (черновик)", "Черновики"),
+                ("leaks-review", "Материал для юрпроверки (черновик)", "Черновики")]
 PAGES = FLAT + AUTHOR_PAGES
 
 CALL_NOTES = {"note": "Контекст", "warning": "Важно", "ok": "Проверено", "myth": "Миф"}
