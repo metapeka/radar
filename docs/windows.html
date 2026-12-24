@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300845">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300845" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -28,34 +28,35 @@
 </header>
 
 <div class="shell">
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
     <div class="profile-switch">
       <div class="nav-title">Профиль риска</div>
-      <div class="seg" role="radiogroup" aria-label="Профиль риска">
-        <button type="button" data-profile="basic" aria-pressed="true">Обычный</button>
-        <button type="button" data-profile="elevated" aria-pressed="false">Повыш.</button>
-        <button type="button" data-profile="targeted" aria-pressed="false">Целевой</button>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
       </div>
       <div class="profile-hint" aria-live="polite"></div>
     </div>
     <div class="profile-switch theme-switch">
       <div class="nav-title">Тема</div>
-      <div class="seg" role="radiogroup" aria-label="Тема оформления">
-        <button type="button" data-theme-btn="01" aria-pressed="true" title="Тема 01, Ctrl+Alt+1">01</button>
-        <button type="button" data-theme-btn="02" aria-pressed="false" title="Тема 02, Ctrl+Alt+2">02</button>
-        <button type="button" data-theme-btn="03" aria-pressed="false" title="Тема 03, Ctrl+Alt+3">03</button>
-        <button type="button" data-theme-btn="04" aria-pressed="false" title="Тема 04, Ctrl+Alt+4">04</button>
-        <button type="button" data-theme-btn="05" aria-pressed="false" title="Тема 05, Ctrl+Alt+5">05</button>
-        <button type="button" data-theme-btn="06" aria-pressed="false" title="Тема 06, Ctrl+Alt+6">06</button>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
       </div>
       <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
     </div>
-    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a><a href="styleguide.html">Элементы</a></div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
 <div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
 <div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html" class="active" aria-current="page">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
 <div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
 <div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
-    <div class="sidebar-foot">Версия 0.4 · 23.11.2026</div>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
   </aside>
 
   <main id="main" class="content">
@@ -319,29 +320,29 @@
 <h2 id="чек-лист">Чек-лист</h2>
 <h3 id="p0">P0</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />BitLocker (или Device Encryption) включён, ключ сохранён вне устройства.</label></li>
-<li><label><input type="checkbox" />Secure Boot включён, TPM присутствует.</label></li>
-<li><label><input type="checkbox" />UAC не в режиме «Never notify».</label></li>
-<li><label><input type="checkbox" />Defender активен: облачная защита, PUA, ASR-правила.</label></li>
-<li><label><input type="checkbox" />Controlled Folder Access включён (сначала в Audit, чтобы не сломать бэкапы).</label></li>
-<li><label><input type="checkbox" />RDP выключен, если не нужен.</label></li>
-<li><label><input type="checkbox" />SMBv1 отключён.</label></li>
-<li><label><input type="checkbox" />Автозагрузка проверена (Autoruns, включая подписи).</label></li>
+<li><label><input type="checkbox" id="check-windows-001" data-check-id="windows-001" />BitLocker (или Device Encryption) включён, ключ сохранён вне устройства.</label></li>
+<li><label><input type="checkbox" id="check-windows-002" data-check-id="windows-002" />Secure Boot включён, TPM присутствует.</label></li>
+<li><label><input type="checkbox" id="check-windows-003" data-check-id="windows-003" />UAC не в режиме «Never notify».</label></li>
+<li><label><input type="checkbox" id="check-windows-004" data-check-id="windows-004" />Defender активен: облачная защита, PUA, ASR-правила.</label></li>
+<li><label><input type="checkbox" id="check-windows-005" data-check-id="windows-005" />Controlled Folder Access включён (сначала в Audit, чтобы не сломать бэкапы).</label></li>
+<li><label><input type="checkbox" id="check-windows-006" data-check-id="windows-006" />RDP выключен, если не нужен.</label></li>
+<li><label><input type="checkbox" id="check-windows-007" data-check-id="windows-007" />SMBv1 отключён.</label></li>
+<li><label><input type="checkbox" id="check-windows-008" data-check-id="windows-008" />Автозагрузка проверена (Autoruns, включая подписи).</label></li>
 </ul>
 <h3 id="p1">P1</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />Windows Hello вместо пароля; отдельная учётная запись администратора.</label></li>
-<li><label><input type="checkbox" />Credential Guard (если редакция позволяет).</label></li>
-<li><label><input type="checkbox" />Smart App Control — на домашней машине.</label></li>
-<li><label><input type="checkbox" />Recall выключен.</label></li>
-<li><label><input type="checkbox" />Обновления ОС и приложений автоматические.</label></li>
-<li><label><input type="checkbox" />Расширения браузера проверены во всех профилях.</label></li>
+<li><label><input type="checkbox" id="check-windows-009" data-check-id="windows-009" />Windows Hello вместо пароля; отдельная учётная запись администратора.</label></li>
+<li><label><input type="checkbox" id="check-windows-010" data-check-id="windows-010" />Credential Guard (если редакция позволяет).</label></li>
+<li><label><input type="checkbox" id="check-windows-011" data-check-id="windows-011" />Smart App Control — на домашней машине.</label></li>
+<li><label><input type="checkbox" id="check-windows-012" data-check-id="windows-012" />Recall выключен.</label></li>
+<li><label><input type="checkbox" id="check-windows-013" data-check-id="windows-013" />Обновления ОС и приложений автоматические.</label></li>
+<li><label><input type="checkbox" id="check-windows-014" data-check-id="windows-014" />Расширения браузера проверены во всех профилях.</label></li>
 </ul>
 <h3 id="p2">P2</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />Sysmon (встроен в 26H2) для истории событий.</label></li>
-<li><label><input type="checkbox" />Отдельный локальный пользователь для сомнительных файлов.</label></li>
-<li><label><input type="checkbox" />Проверка задач планировщика раз в квартал.</label></li>
+<li><label><input type="checkbox" id="check-windows-015" data-check-id="windows-015" />Sysmon (встроен в 26H2) для истории событий.</label></li>
+<li><label><input type="checkbox" id="check-windows-016" data-check-id="windows-016" />Отдельный локальный пользователь для сомнительных файлов.</label></li>
+<li><label><input type="checkbox" id="check-windows-017" data-check-id="windows-017" />Проверка задач планировщика раз в квартал.</label></li>
 </ul>
 <h2 id="пределы">Пределы</h2>
 <ul>
@@ -387,13 +388,14 @@
 
 <div class="search-modal" id="searchModal" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
-    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту">
-    <div id="searchResults" class="search-results" role="listbox" aria-live="polite" aria-label="Результаты поиска"></div>
-    <div class="search-hint">Esc — закрыть · Enter — перейти · ↑↓ — выбор</div>
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300845"></script>
-<script src="assets/app.js?v=2611300845"></script>
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
 </body>
 </html>

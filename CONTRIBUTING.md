@@ -8,9 +8,9 @@
 
 ```bash
 git clone https://github.com/metapeka/radar.git
-cd whatsapp-security-research
+cd radar
 python3 tools/build_site.py        # собрать docs/
-python3 tools/verify_provenance.py # проверить хеши источников
+python3 tools/check_themes.py      # проверить темы
 ```
 
 Локальный предпросмотр:
@@ -19,18 +19,24 @@ python3 tools/verify_provenance.py # проверить хеши источни�
 cd docs && python3 -m http.server 8000
 ```
 
+Сайт будет доступен по адресу http://localhost:8000/. Команды ниже запускаются из корня репозитория, если иное не указано.
+
 ## Структура
 
 ```
-site/content/*.md      исходники страниц
-site/template.html     общий шаблон
-site/assets/           стили и поиск
-tools/build_site.py    сборка docs/
-tools/snapshot.py      приватный снапшот источника
+site/content/*.md       исходники страниц
+site/template.html      общий шаблон
+site/assets/            стили, скрипты и темы
+site/data/services.json каталог сервисов и действия чек-листов
+site/data/verified.json даты сверки страниц
+tools/build_site.py     сборка docs/
+tools/snapshot.py       приватный снапшот источника
 tools/collect_digest.py черновик недельной сводки
-provenance/            манифест и правила фиксации
-docs/                  опубликованный сайт
+provenance/             манифест и правила фиксации
+docs/                   собранный опубликованный сайт
 ```
+
+Обычные страницы в `docs/` генерируются: редактируйте их исходники в `site/content/`, а не HTML. Данные чек-листов меняются в `site/data/services.json`.
 
 ## Правила страницы
 
@@ -41,6 +47,7 @@ docs/                  опубликованный сайт
 5. Предупреждения о риске потери данных не скрываются ни в одном профиле.
 6. Таблицы — до 4 колонок; внутри `<details>` — без `h3`, чтобы не раздувать оглавление.
 7. Страница должна читаться без CSS и JavaScript: смысл только в тексте.
+8. Базовый маршрут рассчитан на обычного читателя; специальные лабораторные и исследовательские процедуры обозначаются явно.
 
 Подробно — в [DESIGN.md](DESIGN.md). Цель и критерий готовности — в [GOAL.md](GOAL.md).
 
@@ -49,9 +56,33 @@ docs/                  опубликованный сайт
 - Новый источник добавляется в `provenance/sources.json`.
 - Полный снапшот снимается командой `python3 tools/snapshot.py --id <id>` и остаётся в `provenance/.private/`.
 - Приватные снапшоты **не коммитятся**.
-- Перед PR: `python3 tools/verify_provenance.py`.
+- Перед PR выполняется `python3 tools/verify_provenance.py`, если локально доступны указанные в манифесте снапшоты. В новом публичном клоне приватных файлов может не быть; их отсутствие нельзя скрывать или заменять выдуманными хешами.
 
 Правила — в [provenance/README.md](provenance/README.md).
+
+## Проверки перед Pull Request
+
+Из корня репозитория:
+
+```bash
+python3 tools/build_site.py --clean
+python3 -m unittest discover -s tools -p 'test_*.py' -v
+python3 tools/test_core.py --links-only
+python3 tools/check_themes.py
+python3 tools/check_links.py
+python3 tools/check_verified.py
+python3 tools/verify_provenance.py  # при наличии приватных снапшотов
+```
+
+Особенности проверок:
+
+- `check_links.py` проверяет файлы, якоря и внешние URL уже собранного `docs/`, поэтому сначала нужна сборка; для внешней части нужна сеть. Быстрая проверка только внутренних ссылок — `python3 tools/test_core.py --links-only`.
+- Регрессии проверяют стабильность ID чек-листов, полный deep-link поиск и читательскую навигацию. `python3 tools/test_browser.py` дополнительно запускает opt-in smoke в локальном headless Chromium и требует пакет `websockets`; физические устройства и другие браузеры этим не покрываются.
+- `check_verified.py` сравнивает даты с историей git и видит только закоммиченные изменения Markdown и используемых данных `services.json`. Для него нужен полный клон, а не shallow checkout.
+- `verify_provenance.py` проверяет публичный манифест, хеши доступных снапшотов и отсутствие приватных файлов в git. Если снапшоты из манифеста отсутствуют в checkout, команда завершится ошибкой с их перечнем: это не пройденная проверка и не повод создавать фиктивные файлы.
+- После правки CSS дополнительно проверьте контраст и просмотрите затронутые страницы; `check_themes.py` не заменяет визуальную проверку.
+
+Workflow `.github/workflows/verify.yml` выполняет на push и Pull Request чистую сборку, consistency diff с `docs/`, проверку дат и тем, регрессионные тесты и внутренние ссылки. `.github/workflows/links.yml` отдельно проверяет внешние URL еженедельно и вручную, чтобы сетевая доступность не блокировала каждую правку. Приватные provenance-снапшоты публичному CI не требуются; полная проверка хешей остаётся локальной.
 
 ## Недельная сводка
 
@@ -72,9 +103,10 @@ Workflow `.github/workflows/digest.yml` по понедельникам соби
 - Одна логическая правка на PR.
 - В описании — что меняется и почему.
 - Ссылка на источник и дата.
-- `python3 tools/build_site.py` проходит.
-- `updates.md` обновлён.
-- Дата в `site/data/verified.json` обновлена, если менялись факты; `python3 tools/check_verified.py` проходит.
+- `python3 tools/build_site.py` проходит; внутренние ссылки не битые.
+- `site/content/updates.md` обновлён.
+- Дата в `site/data/verified.json` обновлена, если менялись факты; `python3 tools/check_verified.py` проходит после коммита.
+- Применимые проверки тем, ссылок и провенанса выполнены; ограничения окружения указаны в описании PR.
 - Приватные снапшоты и секреты не добавлены.
 
 Шаблон PR подставится автоматически.

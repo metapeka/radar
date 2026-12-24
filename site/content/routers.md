@@ -8,7 +8,7 @@
 
 ## Домашний роутер {#router}
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/routers.html#router) <!--services:router-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/routers.html#router) <!--services:router-->
 
 ## Источники
 

@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300845">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300845" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -28,34 +28,35 @@
 </header>
 
 <div class="shell">
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
     <div class="profile-switch">
       <div class="nav-title">Профиль риска</div>
-      <div class="seg" role="radiogroup" aria-label="Профиль риска">
-        <button type="button" data-profile="basic" aria-pressed="true">Обычный</button>
-        <button type="button" data-profile="elevated" aria-pressed="false">Повыш.</button>
-        <button type="button" data-profile="targeted" aria-pressed="false">Целевой</button>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
       </div>
       <div class="profile-hint" aria-live="polite"></div>
     </div>
     <div class="profile-switch theme-switch">
       <div class="nav-title">Тема</div>
-      <div class="seg" role="radiogroup" aria-label="Тема оформления">
-        <button type="button" data-theme-btn="01" aria-pressed="true" title="Тема 01, Ctrl+Alt+1">01</button>
-        <button type="button" data-theme-btn="02" aria-pressed="false" title="Тема 02, Ctrl+Alt+2">02</button>
-        <button type="button" data-theme-btn="03" aria-pressed="false" title="Тема 03, Ctrl+Alt+3">03</button>
-        <button type="button" data-theme-btn="04" aria-pressed="false" title="Тема 04, Ctrl+Alt+4">04</button>
-        <button type="button" data-theme-btn="05" aria-pressed="false" title="Тема 05, Ctrl+Alt+5">05</button>
-        <button type="button" data-theme-btn="06" aria-pressed="false" title="Тема 06, Ctrl+Alt+6">06</button>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
       </div>
       <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
     </div>
-    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a><a href="styleguide.html">Элементы</a></div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
 <div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html" class="active" aria-current="page">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
 <div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
 <div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
 <div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
-    <div class="sidebar-foot">Версия 0.4 · 23.11.2026</div>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
   </aside>
 
   <main id="main" class="content">
@@ -291,27 +292,27 @@
 <h2 id="чек-лист">Чек-лист</h2>
 <h3 id="p0-без-этого-остального-мало">P0 — без этого остального мало</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" /><strong>Двухшаговая проверка.</strong> <code>Настройки → Аккаунт → Двухшаговая проверка</code>. С 25 августа 2026 PIN заменяется полноценным паролем — используйте его, а не шесть цифр.</label></li>
-<li><label><input type="checkbox" /><strong>Резервная почта.</strong> <code>Настройки → Аккаунт → Адрес электронной почты</code>. Без неё сброс только через 7 дней ожидания.</label></li>
-<li><label><input type="checkbox" /><strong>E2EE-бэкап.</strong> <code>Настройки → Чаты → Резервная копия → Резервная копия со сквозным шифрованием</code>. Пароль или 64-значный ключ — сохранить <strong>вне телефона</strong>. Ключ невосстановим.</label></li>
-<li><label><input type="checkbox" /><strong>Ревизия устройств.</strong> <code>Настройки → Связанные устройства</code>. Всё незнакомое — «Выйти». Лимит: 4 устройства плюс телефон.</label></li>
-<li><label><input type="checkbox" /><strong>Обновления.</strong> ОС и приложения. CVE-2025-55177 эксплуатировалась в дикой природе; ноябрьские CVE — Android 2.26.35.74 и новее.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-001" data-check-id="whatsapp-001" /><strong>Двухшаговая проверка.</strong> <code>Настройки → Аккаунт → Двухшаговая проверка</code>. С 25 августа 2026 PIN заменяется полноценным паролем — используйте его, а не шесть цифр.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-002" data-check-id="whatsapp-002" /><strong>Резервная почта.</strong> <code>Настройки → Аккаунт → Адрес электронной почты</code>. Без неё сброс только через 7 дней ожидания.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-003" data-check-id="whatsapp-003" /><strong>E2EE-бэкап.</strong> <code>Настройки → Чаты → Резервная копия → Резервная копия со сквозным шифрованием</code>. Пароль или 64-значный ключ — сохранить <strong>вне телефона</strong>. Ключ невосстановим.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-004" data-check-id="whatsapp-004" /><strong>Ревизия устройств.</strong> <code>Настройки → Связанные устройства</code>. Всё незнакомое — «Выйти». Лимит: 4 устройства плюс телефон.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-005" data-check-id="whatsapp-005" /><strong>Обновления.</strong> ОС и приложения. CVE-2025-55177 эксплуатировалась в дикой природе; ноябрьские CVE — Android 2.26.35.74 и новее.</label></li>
 </ul>
 <h3 id="p1-гигиена">P1 — гигиена</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" /><strong>Passkey.</strong> <code>Настройки → Аккаунт → Passkeys</code>. Фишинг на passkey не работает.</label></li>
-<li><label><input type="checkbox" /><strong>Уведомления безопасности.</strong> <code>Настройки → Аккаунт → Уведомления безопасности</code> — по умолчанию выключены.</label></li>
-<li><label><input type="checkbox" /><strong>Блокировка приложения.</strong> <code>Настройки → Приватность → Блокировка приложения</code>, «через 1 минуту».</label></li>
-<li><label><input type="checkbox" /><strong>Превью уведомлений</strong> — выключить в настройках ОС, не в WhatsApp.</label></li>
-<li><label><input type="checkbox" /><strong>Защита IP в звонках.</strong> <code>Приватность → Расширенные</code>.</label></li>
-<li><label><input type="checkbox" /><strong>Молча отклонять неизвестные звонки.</strong> <code>Приватность → Звонки</code>.</label></li>
-<li><label><input type="checkbox" /><strong>Advanced Chat Privacy</strong> — на чувствительные чаты, по умолчанию выключено. Блокирует экспорт и автозагрузку, но <strong>не скриншоты</strong>.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-006" data-check-id="whatsapp-006" /><strong>Passkey.</strong> <code>Настройки → Аккаунт → Passkeys</code>. Фишинг на passkey не работает.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-007" data-check-id="whatsapp-007" /><strong>Уведомления безопасности.</strong> <code>Настройки → Аккаунт → Уведомления безопасности</code> — по умолчанию выключены.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-008" data-check-id="whatsapp-008" /><strong>Блокировка приложения.</strong> <code>Настройки → Приватность → Блокировка приложения</code>, «через 1 минуту».</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-009" data-check-id="whatsapp-009" /><strong>Превью уведомлений</strong> — выключить в настройках ОС, не в WhatsApp.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-010" data-check-id="whatsapp-010" /><strong>Защита IP в звонках.</strong> <code>Приватность → Расширенные</code>.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-011" data-check-id="whatsapp-011" /><strong>Молча отклонять неизвестные звонки.</strong> <code>Приватность → Звонки</code>.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-012" data-check-id="whatsapp-012" /><strong>Advanced Chat Privacy</strong> — на чувствительные чаты, по умолчанию выключено. Блокирует экспорт и автозагрузку, но <strong>не скриншоты</strong>.</label></li>
 </ul>
 <h3 id="p2-по-ситуации">P2 — по ситуации</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />Chat Lock и секретный код на отдельные чаты.</label></li>
-<li><label><input type="checkbox" />Исчезающие сообщения по умолчанию для новых чатов.</label></li>
-<li><label><input type="checkbox" />Отказ от облачного бэкапа целиком, если история не нужна.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-013" data-check-id="whatsapp-013" />Chat Lock и секретный код на отдельные чаты.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-014" data-check-id="whatsapp-014" />Исчезающие сообщения по умолчанию для новых чатов.</label></li>
+<li><label><input type="checkbox" id="check-whatsapp-015" data-check-id="whatsapp-015" />Отказ от облачного бэкапа целиком, если история не нужна.</label></li>
 </ul>
 <h2 id="мифы">Мифы</h2>
 <table tabindex="0" aria-label="Мифы">
@@ -397,13 +398,14 @@
 
 <div class="search-modal" id="searchModal" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
-    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту">
-    <div id="searchResults" class="search-results" role="listbox" aria-live="polite" aria-label="Результаты поиска"></div>
-    <div class="search-hint">Esc — закрыть · Enter — перейти · ↑↓ — выбор</div>
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300845"></script>
-<script src="assets/app.js?v=2611300845"></script>
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
 </body>
 </html>

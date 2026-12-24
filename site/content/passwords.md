@@ -23,15 +23,15 @@
 
 ## Bitwarden
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/passwords.html#bitwarden) <!--services:bitwarden-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/passwords.html#bitwarden) <!--services:bitwarden-->
 
 ## 1Password {#1password}
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/passwords.html#1password) <!--services:onepassword-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/passwords.html#1password) <!--services:onepassword-->
 
 ## KeePassXC
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/passwords.html#keepassxc) <!--services:keepassxc-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/passwords.html#keepassxc) <!--services:keepassxc-->
 
 ## Источники
 

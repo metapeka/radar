@@ -12,7 +12,7 @@
 
 ## Gmail
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/mail.html#gmail) <!--services:gmail-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/mail.html#gmail) <!--services:gmail-->
 
 ## Источники
 

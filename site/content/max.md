@@ -87,7 +87,7 @@ iOS: отдельного публичного разбора разрешени
 
 ## Чек-лист
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/max.html) <!--services:max-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/max.html) <!--services:max-->
 
 ## Открытые вопросы
 

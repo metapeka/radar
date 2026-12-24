@@ -8,7 +8,7 @@
 
 ## Firefox
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/browsers.html#firefox) <!--services:firefox-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/browsers.html#firefox) <!--services:firefox-->
 
 ## Источники
 

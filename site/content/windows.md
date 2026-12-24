@@ -70,7 +70,7 @@
 
 ## Чек-лист
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/windows.html) <!--services:windows-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/windows.html) <!--services:windows-->
 
 ## Пределы
 

@@ -2,8 +2,9 @@
 """Ищет страницы, изменённые позже даты проверки: бейдж может врать.
 
 Сравнивает дату в site/data/verified.json с датой последнего коммита страницы.
+Для блоков <!--services:...--> учитывается и история site/data/services.json.
 Если текст статьи между прошлой правкой и текущей сборкой не изменился
-(например, пункты перенесли в services.json), расхождение не считается.
+(например, в чек-лист добавили только стабильные ID), расхождение не считается.
 Нужен полный клон (в CI — fetch-depth: 0), иначе git отдаст дату чекаута.
 Проверяет только закоммиченное: незакоммиченная правка страницы не видна.
 """
@@ -16,10 +17,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "site" / "content"
 
 
+def source_paths(slug: str):
+    paths = [f"site/content/{slug}.md"]
+    if "<!--services:" in (CONTENT / f"{slug}.md").read_text(encoding="utf-8"):
+        paths.append("site/data/services.json")
+    return paths
+
+
 def history(slug: str, n: int = 2):
+    paths = ["--"] + source_paths(slug)
     res = subprocess.run(
-        ["git", "log", f"-{n}", "--format=%h %cs", "--", f"site/content/{slug}.md"],
-        cwd=ROOT, capture_output=True, text=True,
+        ["git", "log", f"-{n}", "--format=%h %cs", *paths],
+        cwd=ROOT, capture_output=True, text=True, check=True,
     )
     return [line.split() for line in res.stdout.splitlines() if line.strip()]
 

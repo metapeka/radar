@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверенные ресурсы: первый круг — Личная безопасность и мессенджеры</title>
+<meta name="description" content="Ровно пять ресурсов для конкретных защитных задач. Это не список «лучших инструментов», не призыв установить всё и не аудит безопасности самих проектов. Дата проверки карточек: 24.12.2026. Версии и лицензии сверены с первичными источниками; живые проверки указаны отдельно.">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
+<script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
+<link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
+    <div class="profile-switch">
+      <div class="nav-title">Профиль риска</div>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
+      </div>
+      <div class="profile-hint" aria-live="polite"></div>
+    </div>
+    <div class="profile-switch theme-switch">
+      <div class="nav-title">Тема</div>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
+      </div>
+      <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
+    </div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
+<div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
+<div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
+<div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html" class="active" aria-current="page">Проверенные ресурсы</a></div>
+<div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
+  </aside>
+
+  <main id="main" class="content">
+    <article>
+      <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>How-to</span><span class="sep">/</span><span class="here">Проверенные ресурсы: первый круг</span></div>
+      <h1>Проверенные ресурсы: первый круг</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
+      <blockquote>
+<p>Ровно пять ресурсов для конкретных защитных задач. Это не список «лучших инструментов», не призыв установить всё и не аудит безопасности самих проектов. <strong>Дата проверки карточек: 24.12.2026.</strong> Версии и лицензии сверены с первичными источниками; живые проверки указаны отдельно.</p>
+</blockquote>
+<table tabindex="0" aria-label="Таблица">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Ресурс</th>
+<th scope="col">Защитная задача</th>
+<th scope="col">Основной профиль</th>
+<th scope="col">Целевая версия на дату проверки</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#cis-controls-v8.1">CIS Controls v8.1</a></td>
+<td>Приоритизация мер</td>
+<td>Ответственный за программу защиты</td>
+<td>Стандарт v8.1</td>
+</tr>
+<tr class="even">
+<td><a href="#mvt-project">MVT Project</a></td>
+<td>Согласованный мобильный форензик-анализ</td>
+<td>Специалист по реагированию</td>
+<td>v2026.12.17</td>
+</tr>
+<tr class="odd">
+<td><a href="#sigma">Sigma</a></td>
+<td>Переносимая логика обнаружения</td>
+<td>Автор детектов / инженер SIEM</td>
+<td>Правила r2026-07-01</td>
+</tr>
+<tr class="even">
+<td><a href="#osquery">osquery</a></td>
+<td>Инвентаризация и локальная базовая линия</td>
+<td>Владелец своего ПК / системный инженер</td>
+<td>5.24.1</td>
+</tr>
+<tr class="odd">
+<td><a href="#uk-ncsc-incident-management">UK NCSC — Incident management</a></td>
+<td>Подготовка и управление реагированием</td>
+<td>Руководитель и участник ИБ-процесса</td>
+<td>Постоянно обновляемая коллекция</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cis-controls-v8.1">CIS Controls v8.1</h2>
+<ul>
+<li><strong>Задача:</strong> выстроить и приоритизировать программу защитных контрмер по рискам организации; ссылаться на номер контроля при обосновании работ.</li>
+<li><strong>Аудитория:</strong> специалист и руководитель защитной программы. Обычному читателю нужны отдельные применимые действия, а не копирование всего перечня.</li>
+<li><strong>Canonical и документация:</strong> <a href="https://www.cisecurity.org/controls/v8-1">официальная страница v8.1</a>; <a href="https://www.cisecurity.org/controls/v8">семейство Controls v8</a>.</li>
+<li><strong>Версия и проверка:</strong> v8.1; только сверка страницы стандарта, live-тестирование неприменимо. Проверено 24.12.2026.</li>
+<li><strong>Лицензия:</strong> стандарт защищён условиями CIS, а не автоматически свободной лицензией проекта. До копирования полного текста, Safeguards, переводов или производных материалов требуется отдельная проверка лицензии конкретного документа и Terms of Use; здесь только ссылка и краткое описание.</li>
+<li><strong>Поддержка и источник:</strong> официально поддерживаемый CIS стандарт; код репозитория нет. Выпуск v8.1 датирован июнем 2024 года, страница доступна при снапшоте.</li>
+<li><strong>Права и цена:</strong> чтение страницы бесплатно; получение отдельных материалов может требовать форму/учётную запись. Для внедрения нужны полномочия владельца активов и бюджет на процессы; сам стандарт ничего не устанавливает.</li>
+<li><strong>Риски, данные и слепые зоны:</strong> полный набор не является персональным чек-листом, гарантией соответствия закону или подтверждением защиты конкретного устройства. Оценка активов может содержать коммерчески чувствительные сведения; внешняя отправка оценки не нужна для чтения.</li>
+<li><strong>Связанная страница проекта:</strong> <a href="methodology.html">Методика</a> — как проект проверяет действия и источники.</li>
+<li><strong>Провенанс:</strong> <code>cis-controls-v8-1</code> в <code>provenance/sources.json</code>.</li>
+</ul>
+<h2 id="mvt-project">MVT Project</h2>
+<ul>
+<li><strong>Задача:</strong> провести <strong>согласованный</strong> технический анализ Android/iOS и сопоставить извлечённые артефакты с известными индикаторами компрометации (IOC).</li>
+<li><strong>Аудитория:</strong> квалифицированный специалист по мобильной форензике/реагированию. Не самодиагностика для обычного пользователя и не инструмент для чужого телефона.</li>
+<li><strong>Canonical и документация:</strong> <a href="https://mvt.re/">MVT Project</a>; <a href="https://mvt-docs.readthedocs.io/">официальная документация</a>; <a href="https://github.com/mvt-project/mvt">репозиторий</a>.</li>
+<li><strong>Версия и проверка:</strong> целевой стабильный релиз <a href="https://github.com/mvt-project/mvt/releases/tag/v2026.12.17">v2026.12.17</a>, опубликован 17.12.2026. Сверены релиз, документация и лицензия; на устройствах не выполнялся.</li>
+<li><strong>Лицензия:</strong> <a href="https://github.com/mvt-project/mvt/blob/v2026.12.17/LICENSE">MVT License 1.1</a>, собственный текст проекта, а не условная MIT/Apache. Модификации, распространение и ограничения использования проверяются по полному тексту и истории лицензии; «открытый репозиторий» не снимает это требование.</li>
+<li><strong>Поддержка и источник:</strong> актуальный tagged release от 17.12.2026, разработка и выпуски ведутся проектом; источники IOC отдельны и имеют собственные условия/качество.</li>
+<li><strong>Права и цена:</strong> код доступен без лицензионного платежа, но анализ требует рабочего окружения, зависимостей, времени и доступа к устройству/резервной копии. Возможен платный специалист и защищённое хранилище. Не обходите блокировки и не используйте root/jailbreak ради «просто проверить».</li>
+<li><strong>Риски, данные и слепые зоны:</strong> резервные копии и извлечённые базы могут содержать переписку, контакты, токены и данные третьих лиц. IOC бывают устаревшими и дают ложные срабатывания; совпадение требует экспертизы, «не найдено» не исключает компрометацию, а результаты не являются универсальной очисткой.</li>
+<li><strong>Связанная страница проекта:</strong> <a href="howto-artifacts.html">Сохранение артефактов до очистки</a>.</li>
+<li><strong>Провенанс:</strong> <code>mvt-project-v2026-12-17</code>, <code>mvt-docs</code>, <code>mvt-license-v2026-12-17</code>.</li>
+</ul>
+<h2 id="sigma">Sigma</h2>
+<ul>
+<li><strong>Задача:</strong> описать портативные правила обнаружения событий в журналах и преобразовать их совместимым backend для конкретной системы анализа.</li>
+<li><strong>Аудитория:</strong> автор детектов и инженер с уже собранными журналами. Обычному пользователю без телеметрии Sigma не даёт готового мониторинга.</li>
+<li><strong>Canonical и документация:</strong> <a href="https://github.com/SigmaHQ/sigma">репозиторий правил SigmaHQ</a>; <a href="https://sigmahq.io/docs/">официальная документация формата</a>; <a href="https://sigmahq.io/docs/digging-deeper/backends">backends и назначение преобразования</a>.</li>
+<li><strong>Версия и проверка:</strong> целевой tagged release набора <a href="https://github.com/SigmaHQ/sigma/releases/tag/r2026-07-01">r2026-07-01</a>, опубликован 09.07.2026. Сверены репозиторий, релиз и разделение лицензий; конвертация и правила живо не тестировались. Версии правил, Sigma CLI и каждого backend между собой не равны.</li>
+<li><strong>Лицензия:</strong> по <a href="https://github.com/SigmaHQ/sigma/blob/r2026-07-01/LICENSE">LICENSE репозитория</a> правила выпускаются по <strong>Detection Rule License 1.1</strong>; спецификация и логотип Sigma отмечены как public domain. Код CLI/backend и сторонних правил проверяется по собственным LICENSE, а не по этой карточке.</li>
+<li><strong>Поддержка и источник:</strong> поддерживается SigmaHQ; tagged release используется как фиксированная точка, но состояние каждого правила и внешнего набора проверяется отдельно. Не копировать неизвестные rule packs только «для охвата».</li>
+<li><strong>Права и цена:</strong> чтение правил бесплатно. Нужны источники логов, сопоставимые поля, converter/backend и среда тестирования; эксплуатация логирования/SIEM может быть платной. Доступ к журналам предоставляется владельцем системы.</li>
+<li><strong>Риски, данные и слепые зоны:</strong> правила не собирают журналы сами, не закрывают пробелы телеметрии и не блокируют атаку. Нужны пipelines/маппинг и проверка false positives/false negatives на своих данных. Журналы содержат пользователей, хосты и события; не отправляйте их в неизвестный онлайн-конвертер.</li>
+<li><strong>Связанная страница проекта:</strong> <a href="monitoring.html">Мониторинг</a> — почему результат требует базовой линии и интерпретации.</li>
+<li><strong>Провенанс:</strong> <code>sigma-release-r2026-07-01</code>, <code>sigma-docs</code>, <code>sigma-license-r2026-07-01</code>.</li>
+</ul>
+<h2 id="osquery">osquery</h2>
+<ul>
+<li><strong>Задача:</strong> получать SQL-запросами состояние Windows/macOS/Linux, составить локальную инвентаризацию и сравнить изменения; в проекте начинать только с разового <code>osqueryi</code>.</li>
+<li><strong>Аудитория:</strong> технически подготовленный владелец своего ПК и системный инженер. Демон и центральный сбор — отдельная задача с отдельной моделью данных и прав.</li>
+<li><strong>Canonical и документация:</strong> <a href="https://osquery.io/">osquery.io</a>; <a href="https://osquery.readthedocs.io/">официальная документация</a>; <a href="https://github.com/osquery/osquery">репозиторий</a>; <a href="https://osquery.readthedocs.io/en/stable/introduction/using-osqueryi/">справка <code>osqueryi</code></a>.</li>
+<li><strong>Версия и проверка:</strong> <a href="https://github.com/osquery/osquery/releases/tag/5.24.1">5.24.1</a>, выпущена 29.10.2026. На Debian 13/x86_64 живо проверены официальный распакованный бинарный пакет, запросы <code>osquery_info</code>, <code>os_version</code>, <code>system_info</code>, <code>processes</code>, <code>listening_ports</code>, <code>startup_items</code>, <code>deb_packages</code>, JSON и повторное сравнение. macOS/Windows проверены только как документированные платформы, без live-запуска.</li>
+<li><strong>Лицензия:</strong> <a href="https://github.com/osquery/osquery/blob/5.24.1/LICENSE">Apache-2.0 OR GPL-2.0-only</a> по выбору пользователя; распространение подчиняется условиям выбранного варианта.</li>
+<li><strong>Поддержка и источник:</strong> проект поддерживает актуальный стабильный релиз и официальные пакеты Linux/macOS/Windows; поддерживаемость отдельной таблицы зависит от версии и ОС.</li>
+<li><strong>Права и цена:</strong> 0 ₽ за бинарные файлы; нужны локальные запуск и хранилище. <code>osqueryi</code> в проверенном пути работал от обычного пользователя. Часть информации доступна только с повышенными правами — не включать их без необходимости. Централизованный менеджер отдельно не требуется.</li>
+<li><strong>Риски, данные и слепые зоны:</strong> результат содержит hostname, адреса, пути, пользователей и установленное ПО. <code>SELECT</code> показывает текущее состояние, но не классифицирует вредоносность и видит только доступные таблицы/права. Новое ≠ вредоносное, пустой результат ≠ отсутствие угрозы. Daemon, packs, удалённые конфиги и логирование могут расширить сбор/отправку и здесь не используются.</li>
+<li><strong>Связанная страница проекта:</strong> <a href="howto-baseline.html">How-to: базовая линия</a>.</li>
+<li><strong>Провенанс:</strong> <code>osquery-shell-docs</code>, <code>osquery-release-5-24-1</code>, <code>osquery-license-5-24-1</code>.</li>
+</ul>
+<h2 id="uk-ncsc-incident-management">UK NCSC Incident management</h2>
+<ul>
+<li><strong>Задача:</strong> планировать, создавать, развивать и поддерживать способность организации управлять киберинцидентом; выбирать отдельные рекомендации по подготовке ролей и процесса.</li>
+<li><strong>Аудитория:</strong> ответственный за реагирование, ИБ-команда и руководитель. Для частного читателя полезны принципы подготовки и эскалации, но коллекция не является персональным юридическим или техническим плейбуком.</li>
+<li><strong>Canonical и документация:</strong> <a href="https://www.ncsc.gov.uk/collection/incident-management">официальная коллекция Incident management</a>; отдельные руководства и форматы связаны с нею.</li>
+<li><strong>Версия и проверка:</strong> постоянно обновляемая коллекция без единого номера версии; фиксируем дату проверки 24.12.2026 и конкретный документ при цитировании. Живое учение и реагирование не проводились.</li>
+<li><strong>Лицензия:</strong> по <a href="https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions">официальным Terms &amp; conditions</a>, если не указано иное, контент Crown copyright доступен по <strong>Open Government Licence v3.0</strong> с указанием источника и ссылки на лицензию. Сторонние материалы и логотипы исключения — их повторное использование проверяется отдельно.</li>
+<li><strong>Поддержка и источник:</strong> официальный ресурс UK NCSC; рекомендации публикуются и обновляются по разделам, поэтому дата всей коллекции не заменяет проверку конкретной страницы.</li>
+<li><strong>Права и цена:</strong> чтение бесплатно и не требует технических привилегий. Внедрение требует мандата руководства, назначенных ролей, времени, учений и возможных внешних услуг; NCSC не настраивает вашу инфраструктуру через этот документ.</li>
+<li><strong>Риски, данные и слепые зоны:</strong> это рамка процесса, не готовый юридический порядок, автоматический детектор или гарантия восстановления. Материалы расследования могут содержать уязвимости и персональные данные; доступ и обмен ограничиваются ролями. Юрисдикционные и отраслевые обязанности проверяются отдельно.</li>
+<li><strong>Связанные страницы проекта:</strong> <a href="incident-response.html">Реагирование</a> и <a href="howto-artifacts.html">Сохранение артефактов</a>.</li>
+<li><strong>Провенанс:</strong> <code>ncsc-incident-management</code>, <code>ncsc-website-terms</code>.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="howto-baseline.html"><span class="dir">Назад</span>Базовая линия ПК</a><a class="next" href="network.html"><span class="dir">Дальше</span>Сеть и периметр</a></nav>
+    <footer class="foot">
+      Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
+      <a href="about.html">Как устроен проект и откуда факты</a>.
+      Проверяйте версии ОС — названия пунктов меняются между релизами.
+      Ленты: <a href="feed-updates.xml">обновления</a>, <a href="feed-digest.xml">сводка</a>.
+    </footer>
+  </main>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <div class="toc-title">На странице</div>
+    <a class="d2" href="#cis-controls-v8.1">CIS Controls v8.1</a>
+<a class="d2" href="#mvt-project">MVT Project</a>
+<a class="d2" href="#sigma">Sigma</a>
+<a class="d2" href="#osquery">osquery</a>
+<a class="d2" href="#uk-ncsc-incident-management">UK NCSC Incident management</a>
+  </nav>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
+  </div>
+</div>
+
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
+</body>
+</html>

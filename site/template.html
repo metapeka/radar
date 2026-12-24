@@ -28,30 +28,30 @@
 </header>
 
 <div class="shell">
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
     <div class="profile-switch">
       <div class="nav-title">Профиль риска</div>
-      <div class="seg" role="radiogroup" aria-label="Профиль риска">
-        <button type="button" data-profile="basic" aria-pressed="true">Обычный</button>
-        <button type="button" data-profile="elevated" aria-pressed="false">Повыш.</button>
-        <button type="button" data-profile="targeted" aria-pressed="false">Целевой</button>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
       </div>
       <div class="profile-hint" aria-live="polite"></div>
     </div>
     <div class="profile-switch theme-switch">
       <div class="nav-title">Тема</div>
-      <div class="seg" role="radiogroup" aria-label="Тема оформления">
-        <button type="button" data-theme-btn="01" aria-pressed="true" title="Тема 01, Ctrl+Alt+1">01</button>
-        <button type="button" data-theme-btn="02" aria-pressed="false" title="Тема 02, Ctrl+Alt+2">02</button>
-        <button type="button" data-theme-btn="03" aria-pressed="false" title="Тема 03, Ctrl+Alt+3">03</button>
-        <button type="button" data-theme-btn="04" aria-pressed="false" title="Тема 04, Ctrl+Alt+4">04</button>
-        <button type="button" data-theme-btn="05" aria-pressed="false" title="Тема 05, Ctrl+Alt+5">05</button>
-        <button type="button" data-theme-btn="06" aria-pressed="false" title="Тема 06, Ctrl+Alt+6">06</button>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
       </div>
       <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
     </div>
     <nav aria-label="Разделы"><!--NAV--></nav>
-    <div class="sidebar-foot">Версия 0.4 · 23.11.2026</div>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
   </aside>
 
   <main id="main" class="content">
@@ -77,9 +77,10 @@
 
 <div class="search-modal" id="searchModal" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
-    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту">
-    <div id="searchResults" class="search-results" role="listbox" aria-live="polite" aria-label="Результаты поиска"></div>
-    <div class="search-hint">Esc — закрыть · Enter — перейти · ↑↓ — выбор</div>
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
   </div>
 </div>
 

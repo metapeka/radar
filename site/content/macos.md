@@ -66,7 +66,7 @@ TCC — главный механизм, и главный источник пр
 
 ## Чек-лист
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/macos.html) <!--services:macos-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/macos.html) <!--services:macos-->
 
 ## Пределы
 

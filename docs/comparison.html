@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300845">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300845" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -28,34 +28,35 @@
 </header>
 
 <div class="shell">
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
     <div class="profile-switch">
       <div class="nav-title">Профиль риска</div>
-      <div class="seg" role="radiogroup" aria-label="Профиль риска">
-        <button type="button" data-profile="basic" aria-pressed="true">Обычный</button>
-        <button type="button" data-profile="elevated" aria-pressed="false">Повыш.</button>
-        <button type="button" data-profile="targeted" aria-pressed="false">Целевой</button>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
       </div>
       <div class="profile-hint" aria-live="polite"></div>
     </div>
     <div class="profile-switch theme-switch">
       <div class="nav-title">Тема</div>
-      <div class="seg" role="radiogroup" aria-label="Тема оформления">
-        <button type="button" data-theme-btn="01" aria-pressed="true" title="Тема 01, Ctrl+Alt+1">01</button>
-        <button type="button" data-theme-btn="02" aria-pressed="false" title="Тема 02, Ctrl+Alt+2">02</button>
-        <button type="button" data-theme-btn="03" aria-pressed="false" title="Тема 03, Ctrl+Alt+3">03</button>
-        <button type="button" data-theme-btn="04" aria-pressed="false" title="Тема 04, Ctrl+Alt+4">04</button>
-        <button type="button" data-theme-btn="05" aria-pressed="false" title="Тема 05, Ctrl+Alt+5">05</button>
-        <button type="button" data-theme-btn="06" aria-pressed="false" title="Тема 06, Ctrl+Alt+6">06</button>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
       </div>
       <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
     </div>
-    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a><a href="styleguide.html">Элементы</a></div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
 <div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html" class="active" aria-current="page">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
 <div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
 <div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
 <div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
-    <div class="sidebar-foot">Версия 0.4 · 23.11.2026</div>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
   </aside>
 
   <main id="main" class="content">
@@ -391,24 +392,24 @@
 <h2 id="чек-лист">Чек-лист</h2>
 <h3 id="p0">P0</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />Signal — для чувствительного; проверить <code>Registration Lock</code> и связанные устройства.</label></li>
-<li><label><input type="checkbox" />WhatsApp — включить E2EE-бэкап; без него история доступна провайдеру облака.</label></li>
-<li><label><input type="checkbox" />Telegram — облачный пароль; помнить, что облачные чаты не E2EE.</label></li>
-<li><label><input type="checkbox" />MAX — не устанавливать на основной аппарат и не отправлять документы.</label></li>
-<li><label><input type="checkbox" />Обновлять все четыре приложения: свежие CVE закрываются патчами.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-1ad9c37e2d70c56e" data-check-id="comparison-task-1ad9c37e2d70c56e" />Signal — для чувствительного; проверить <code>Registration Lock</code> и связанные устройства.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-cde2a0ed6c05fab2" data-check-id="comparison-task-cde2a0ed6c05fab2" />WhatsApp — включить E2EE-бэкап; без него история доступна провайдеру облака.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-6832926b924c5a3e" data-check-id="comparison-task-6832926b924c5a3e" />Telegram — облачный пароль; помнить, что облачные чаты не E2EE.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-81d297584f3d148c" data-check-id="comparison-task-81d297584f3d148c" />MAX — не устанавливать на основной аппарат и не отправлять документы.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-b52df14e34ec2fb2" data-check-id="comparison-task-b52df14e34ec2fb2" />Обновлять все четыре приложения: свежие CVE закрываются патчами.</label></li>
 </ul>
 <h3 id="p1">P1</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />Проверить связанные устройства во всех мессенджерах.</label></li>
-<li><label><input type="checkbox" />Отключить превью уведомлений на уровне ОС.</label></li>
-<li><label><input type="checkbox" />Для Telegram — секретные чаты для чувствительного, с пониманием ограничений.</label></li>
-<li><label><input type="checkbox" />Не пересылать старые HTML-экспорты Telegram, созданные до 7.0.1.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-5e88d61675d641a2" data-check-id="comparison-task-5e88d61675d641a2" />Проверить связанные устройства во всех мессенджерах.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-3466ecb56d7b18de" data-check-id="comparison-task-3466ecb56d7b18de" />Отключить превью уведомлений на уровне ОС.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-622896e16bd92f74" data-check-id="comparison-task-622896e16bd92f74" />Для Telegram — секретные чаты для чувствительного, с пониманием ограничений.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-b9dc43b44c4e1cd7" data-check-id="comparison-task-b9dc43b44c4e1cd7" />Не пересылать старые HTML-экспорты Telegram, созданные до 7.0.1.</label></li>
 </ul>
 <h3 id="p2">P2</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />Разные номера для разных контуров: личное, работа, регистрации.</label></li>
-<li><label><input type="checkbox" />Раз в квартал сверять настройки приватности после обновлений.</label></li>
-<li><label><input type="checkbox" />Помнить, что метаданные не защищены ни в одном из четырёх.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-8228f3b3cc5b04f1" data-check-id="comparison-task-8228f3b3cc5b04f1" />Разные номера для разных контуров: личное, работа, регистрации.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-76023be8d44f18fa" data-check-id="comparison-task-76023be8d44f18fa" />Раз в квартал сверять настройки приватности после обновлений.</label></li>
+<li><label><input type="checkbox" id="check-comparison-task-02964fc0b8515c44" data-check-id="comparison-task-02964fc0b8515c44" />Помнить, что метаданные не защищены ни в одном из четырёх.</label></li>
 </ul>
 <h2 id="в-россии">В России</h2>
 <p>Доступность не равна безопасности. Signal заблокирован с августа 2024 года, WhatsApp — с февраля 2026, Telegram блокировался массово с марта 2026; MAX предустановлен с 1 сентября 2025 года. Блокировка канала не делает оставшийся канал приватнее — она меняет только то, кто им пользуется.</p>
@@ -535,7 +536,7 @@
 </ul>
 
     </article>
-    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="styleguide.html"><span class="dir">Назад</span>Элементы</a><a class="next" href="whatsapp.html"><span class="dir">Дальше</span>WhatsApp</a></nav>
+    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="updates.html"><span class="dir">Назад</span>Обновления</a><a class="next" href="whatsapp.html"><span class="dir">Дальше</span>WhatsApp</a></nav>
     <footer class="foot">
       Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
       <a href="about.html">Как устроен проект и откуда факты</a>.
@@ -565,13 +566,14 @@
 
 <div class="search-modal" id="searchModal" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
-    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту">
-    <div id="searchResults" class="search-results" role="listbox" aria-live="polite" aria-label="Результаты поиска"></div>
-    <div class="search-hint">Esc — закрыть · Enter — перейти · ↑↓ — выбор</div>
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300845"></script>
-<script src="assets/app.js?v=2611300845"></script>
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
 </body>
 </html>

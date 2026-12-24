@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How-to: действия по задаче — Личная безопасность и мессенджеры</title>
+<meta name="description" content="Короткие защитные маршруты с проверяемым результатом. Для каждого указаны границы применимости, риски, признаки остановки и первичные источники. Все ссылки — обычные HTML-ссылки; JavaScript не нужен.">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
+<script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
+<link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
+    <div class="profile-switch">
+      <div class="nav-title">Профиль риска</div>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
+      </div>
+      <div class="profile-hint" aria-live="polite"></div>
+    </div>
+    <div class="profile-switch theme-switch">
+      <div class="nav-title">Тема</div>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
+      </div>
+      <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
+    </div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
+<div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
+<div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
+<div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html" class="active" aria-current="page">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
+<div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
+  </aside>
+
+  <main id="main" class="content">
+    <article>
+      <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>How-to</span><span class="sep">/</span><span class="here">How-to: действия по задаче</span></div>
+      <h1>How-to: действия по задаче</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
+      <blockquote>
+<p>Короткие защитные маршруты с проверяемым результатом. Для каждого указаны границы применимости, риски, признаки остановки и первичные источники. Все ссылки — обычные HTML-ссылки; JavaScript не нужен.</p>
+</blockquote>
+<h2 id="читателю-и-владельцу-своего-устройства">Читателю и владельцу своего устройства</h2>
+<table tabindex="0" aria-label="Читателю и владельцу своего устройства">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Задача</th>
+<th scope="col">Когда выбирать</th>
+<th scope="col">Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="howto-sessions.html">Проверить связанные устройства и завершить неизвестные сеансы</a></td>
+<td>Вы видите незнакомое устройство, подозреваете угон или просто проводите ревизию WhatsApp, Telegram или Signal</td>
+<td>Список сессий сверен, неизвестные завершены, следующий шаг восстановления выбран</td>
+</tr>
+<tr class="even">
+<td><a href="howto-artifacts.html">Сохранить минимум артефактов до очистки подозрительного устройства</a></td>
+<td>Устройство ведёт себя подозрительно, есть уведомление о компрометации или важно не потерять следы до обращения за помощью</td>
+<td>Зафиксированы минимально необходимые наблюдения; очистка не уничтожила важный контекст</td>
+</tr>
+<tr class="odd">
+<td><a href="howto-baseline.html">Собрать и сравнить базовую линию своего компьютера</a></td>
+<td>Нужен локальный ориентир для заметных изменений на своём Linux-компьютере; macOS/Windows — только с проверкой схемы своей платформы</td>
+<td>Два локальных read-only снимка и объяснимый список различий, без вывода «новое = вредоносное»</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Приоритет:</strong> если аккаунт уже используют от вашего имени, начните с <a href="incident-response.html">реагирования</a>, а не с полной диагностики устройства. Если есть непосредственная угроза человеку или рабочим данным, используйте безопасный канал связи и эскалацию владельцу системы или профильному специалисту.</p>
+<h2 id="специалисту-и-технически-подготовленному-читателю">Специалисту и технически подготовленному читателю</h2>
+<ul>
+<li><a href="howto-baseline.html#процедура">Как читать исходное состояние и сравнивать его без агента</a> — только <code>osqueryi</code>, без <code>osqueryd</code>, Scheduler и внешней отправки.</li>
+<li><a href="howto-artifacts.html#когда-остановиться-и-эскалировать">Границы сохранения артефактов</a> — когда любительский сбор уже портит доказательства или повышает риск.</li>
+<li><a href="resources.html">Пять отобранных ресурсов</a> — для какой защитной задачи каждый нужен, что стоит, какие данные собирает и чего не видит.</li>
+</ul>
+<p>How-to не заменяют canonical-страницы сервисов и платформ. Настройки и общие чек-листы хранятся там; здесь — порядок действий для конкретной задачи и критерии интерпретации результата. Мобильная форензика, правила обнаружения и командное реагирование не превращаются в обязательный домашний инструментарий.</p>
+
+    </article>
+    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="fam-parent.html"><span class="dir">Назад</span>Чек-лист для родителя</a><a class="next" href="howto-sessions.html"><span class="dir">Дальше</span>Связанные устройства</a></nav>
+    <footer class="foot">
+      Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
+      <a href="about.html">Как устроен проект и откуда факты</a>.
+      Проверяйте версии ОС — названия пунктов меняются между релизами.
+      Ленты: <a href="feed-updates.xml">обновления</a>, <a href="feed-digest.xml">сводка</a>.
+    </footer>
+  </main>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <div class="toc-title">На странице</div>
+    <a class="d2" href="#читателю-и-владельцу-своего-устройства">Читателю и владельцу своего устройства</a>
+<a class="d2" href="#специалисту-и-технически-подготовленному-читателю">Специалисту и технически подготовленному читателю</a>
+  </nav>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
+  </div>
+</div>
+
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
+</body>
+</html>

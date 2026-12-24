@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как собрать и сравнить базовую линию своего компьютера — Личная безопасность и мессенджеры</title>
+<meta name="description" content="Результат: на своём компьютере сохраняются локальные JSON-снимки версии ОС, основных параметров системы, автозапуска, слушающих портов и пакетов. Повторный снимок можно сравнить без облака и демона. Базовая линия — точка сравнения, а не сертификат «чистой системы»; новая или изменённая запись не равна вредоносной.">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
+<script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
+<link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
+    <div class="profile-switch">
+      <div class="nav-title">Профиль риска</div>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
+      </div>
+      <div class="profile-hint" aria-live="polite"></div>
+    </div>
+    <div class="profile-switch theme-switch">
+      <div class="nav-title">Тема</div>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
+      </div>
+      <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
+    </div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
+<div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
+<div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
+<div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html" class="active" aria-current="page">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
+<div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
+  </aside>
+
+  <main id="main" class="content">
+    <article>
+      <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>How-to</span><span class="sep">/</span><span class="here">Как собрать и сравнить базовую линию своего компьютера</span></div>
+      <h1>Как собрать и сравнить базовую линию своего компьютера</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
+      <blockquote>
+<p><strong>Результат:</strong> на своём компьютере сохраняются локальные JSON-снимки версии ОС, основных параметров системы, автозапуска, слушающих портов и пакетов. Повторный снимок можно сравнить без облака и демона. <strong>Базовая линия — точка сравнения, а не сертификат «чистой системы»; новая или изменённая запись не равна вредоносной.</strong></p>
+</blockquote>
+<p><strong>Статус проверки 24.12.2026:</strong> официальный пакет <strong>osquery 5.24.1</strong> для Linux x86_64 был распакован во временный каталог без установки службы. На Debian 13/x86_64 реально выполнены запросы ниже, повторный сбор JSON и сравнение наборов строк. Реальные результаты не публикуются. Для macOS и Windows проверена только платформенная документация; живого воспроизведения не было. У 5.24.1 нет флага <code>osqueryi --readonly</code>: read-only здесь означает только разовые <code>SELECT</code> без намеренного изменения конфигурации ОС.</p>
+<h2 id="аудитория-угроза-и-приоритет">Аудитория, угроза и приоритет</h2>
+<p>Для технически подготовленного владельца своего компьютера, которому нужен наблюдаемый ориентир изменений. Это не поиск эксплойтов и не доказательство компрометации.</p>
+<p><strong>Приоритет P2</strong> для профилактики после получения заведомо рабочей конфигурации и до добровольных изменений; <strong>P1</strong> для сохранения состояния по согласованию со специалистом. При активном инциденте сначала <a href="howto-artifacts.html">сохраните минимум артефактов и оцените остановку</a>, а не начинайте длительный самостоятельный сбор.</p>
+<table tabindex="0" aria-label="Аудитория, угроза и приоритет">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Применимость</th>
+<th scope="col">Навыки</th>
+<th scope="col">Время</th>
+<th scope="col">Цена</th>
+<th scope="col">Права</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Живо проверено: Debian 13 x86_64, osquery 5.24.1; другие ОС требуют сверки своей <a href="https://osquery.readthedocs.io/en/stable/">схемы таблиц</a></td>
+<td>Терминал, базовый SQL, локальные JSON и Python 3 для сравнения</td>
+<td>20–40 минут на первый сбор и разбор различий</td>
+<td>0 ₽; без облака и внешнего API</td>
+<td>Обычный пользователь; <code>sudo</code>/Administrator не нужен для проверенного пути. Часть строк на другой системе может быть недоступна без повышенных прав — не «чинить» это автоматически</td>
+</tr>
+</tbody>
+</table>
+<h2 id="подготовка-и-риски-для-данных">Подготовка и риски для данных</h2>
+<ol type="1">
+<li>Используйте только свой компьютер и официальный <a href="https://github.com/osquery/osquery/releases/tag/5.24.1">пакет стабильного релиза</a>. Не запускайте случайные <code>.conf</code>/packs: пакеты могут содержать расписания, действия и данные сверх этой задачи.</li>
+<li>Снимок включает имя хоста, сетевые адреса, пути и сведения о ПО. Храните его локально; не отправляйте в публичные сервисы и не добавляйте в репозиторий. Команды ниже не отправляют данные наружу; запись выполняет только shell в указанный файл.</li>
+<li>Запускайте <strong><code>osqueryi</code></strong>, не <code>osqueryd</code>: daemon, удалённая конфигурация, scheduler и extensions не нужны. Пустой результат или ошибка таблицы — ограничение среды, не доказательство отсутствия объекта.</li>
+<li>Первый снимок на уже подозрительной машине следует назвать <code>reference</code>, а не <code>clean</code>. Делать полный дамп файлов, памяти или пользовательских документов для этой базовой линии не нужно.</li>
+</ol>
+<h2 id="процедура">Процедура</h2>
+<h3 id="проверьте-версию-и-сохраните-её-отдельно">1. Проверьте версию и сохраните её отдельно</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">osqueryi</span> <span class="at">--version</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">osqueryi</span> <span class="at">--json</span> <span class="st">&#39;SELECT version FROM osquery_info;&#39;</span></span></code></pre></div>
+<p>Сверьте обе строки. Руководство не переносите на другую версию без повторной проверки схемы. Официальная справка описывает <code>osqueryi</code> как shell для разовой разведки текущего состояния; shell не требует работающего <code>osqueryd</code>.</p>
+<h3 id="соберите-первый-локальный-снимок">2. Соберите первый локальный снимок</h3>
+<p>В примере используется дата UTC и каталог с доступом только текущему пользователю. Сохранение в файлы — единственная намеренная запись этих команд.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">umask</span> 077</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">STAMP</span><span class="op">=</span><span class="va">$(</span><span class="fu">date</span> <span class="at">-u</span> +%Y%m%dT%H%M%SZ<span class="va">)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">OUT</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/security-baseline/</span><span class="va">$STAMP</span><span class="st">&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$OUT</span><span class="st">&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">osqueryi</span> <span class="at">--json</span> <span class="st">&#39;SELECT name, major, minor, patch, build FROM os_version;&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$OUT</span><span class="st">/os-version.json&quot;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">osqueryi</span> <span class="at">--json</span> <span class="st">&#39;SELECT hostname, cpu_type, physical_memory FROM system_info;&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$OUT</span><span class="st">/system-info.json&quot;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ex">osqueryi</span> <span class="at">--json</span> <span class="st">&#39;SELECT name, path, args, status FROM startup_items ORDER BY name, path;&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$OUT</span><span class="st">/startup-items.json&quot;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">osqueryi</span> <span class="at">--json</span> <span class="st">&#39;SELECT address, port, protocol, pid FROM listening_ports ORDER BY address, port, protocol, pid;&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$OUT</span><span class="st">/listening-ports.json&quot;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ex">osqueryi</span> <span class="at">--json</span> <span class="st">&#39;SELECT name, version, source, size FROM deb_packages ORDER BY name, version;&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$OUT</span><span class="st">/deb-packages.json&quot;</span></span></code></pre></div>
+<p>Последняя команда проверена на Debian. На RPM-системе используйте таблицу <code>rpm_packages</code> только после просмотра <code>.schema rpm_packages</code> в <code>osqueryi</code>; на macOS/Windows выберите документированную таблицу пакетов своей платформы. Не смешивайте в одном сравнении несопоставимые схемы.</p>
+<p>Проверьте, что каждый файл — валидный JSON, и зафиксируйте контекст вне снимка: дата, версия osquery, добровольно выполненные установки/обновления, ограничения прав. Не редактируйте строки «для красоты».</p>
+<h3 id="повторите-сбор-при-осмысленном-поводе">3. Повторите сбор при осмысленном поводе</h3>
+<p>Повторите команды в новый каталог после планового обновления, установки программы или через выбранный интервал. Не делайте процессы и PID единственным эталоном: они закономерно меняются между запусками. Порты также следует читать с именем и подписью процесса отдельно, без вывода «незнакомый порт = атака».</p>
+<p>Сравнение ниже работает с массивами JSON-объектов, игнорирует их порядок и выводит только локальные добавления/удаления. Подставьте свои два каталога:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">OLD</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/security-baseline/20270101T000000Z&quot;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="va">NEW</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/security-baseline/20270201T000000Z&quot;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="st">&quot;</span><span class="va">$OLD</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$NEW</span><span class="st">&quot;</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st">import collections</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="st">import json</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="st">import pathlib</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="st">import sys</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="st">old_dir, new_dir = map(pathlib.Path, sys.argv[1:])</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="st">def rows(path):</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="st">    return collections.Counter(</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="st">        json.dumps(row, sort_keys=True, ensure_ascii=False)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="st">        for row in json.loads(path.read_text(encoding=&quot;utf-8&quot;))</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="st">    )</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="st">def report(label, items):</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="st">    print(f&quot;{label}: {sum(items.values())}&quot;)</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="st">    for encoded, count in sorted(items.items()):</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="st">        value = json.loads(encoded)</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="st">        print(f&quot;  {count} × {value}&quot;)</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="st">for new_path in sorted(new_dir.glob(&quot;*.json&quot;)):</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="st">    old_path = old_dir / new_path.name</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="st">    if not old_path.exists():</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="st">        print(f&quot;{new_path.name}: нет старого файла — сравнение неполное&quot;)</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="st">        continue</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="st">    before, after = rows(old_path), rows(new_path)</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="st">    print(f&quot;\n{new_path.name}&quot;)</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="st">    report(&quot;Добавлено&quot;, after - before)</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="st">    report(&quot;Удалено&quot;, before - after)</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<p>Для синтетической тренировки можно собрать только <code>os-version.json</code>, скопировать каталог, изменить одно тестовое число в копии и проверить, что сравнение покажет добавленную и удалённую строки. Не используйте реальные снимки для публикации теста.</p>
+<h3 id="объясните-изменения-по-контексту">4. Объясните изменения по контексту</h3>
+<p>Для каждой группы различий найдите связанное событие: обновление ОС, пакетный менеджер, установленное вами приложение, смена устройства или системная служба. Сопоставьте время, источник установки и цифровую подпись там, где платформа её предоставляет. Не удаляйте файл по пути из JSON и не завершайте процесс только на основании различия.</p>
+<h2 id="как-читать-результат">Как читать результат</h2>
+<table tabindex="0" aria-label="Как читать результат">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Исход</th>
+<th scope="col">Признаки</th>
+<th scope="col">Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Нормальный</td>
+<td>Различий нет или каждое объясняется вашим задокументированным изменением и ожидаемой версией пакета</td>
+<td>Сохраните пояснение и новую согласованную линию. Отсутствие различий не доказывает отсутствие компрометации: snapshot охватывает немного таблиц и момент времени</td>
+</tr>
+<tr class="even">
+<td>Подозрительный</td>
+<td>Несколько связанных изменений без ваших действий; новый автозапуск сопровождается незнакомым портом/пакетом или другим событием</td>
+<td>Не очищайте автоматически. Сохраните контекст по <a href="howto-artifacts.html">маршруту артефактов</a> и эскалируйте при активном риске</td>
+</tr>
+<tr class="odd">
+<td>Неопределённый</td>
+<td>Одно новое имя, другой PID, пустая таблица, ошибка доступа, неизвестная подпись или разные версии osquery/схемы</td>
+<td>Проверьте условия сбора и документацию пакета/ОС; повторите с теми же правами и версией. Не присваивайте статус «вредоносно» или «чисто»</td>
+</tr>
+</tbody>
+</table>
+<h2 id="безопасное-восстановление-и-эскалация">Безопасное восстановление и эскалация</h2>
+<p>Сбор не меняет настройки ОС намеренно; удалите только временный osquery, если он был распакован для разового теста, и не запускайте <code>osqueryd</code>. Ошибочно удалённый JSON можно создать заново, но это <strong>новый</strong>, а не восстановленный исторический снимок. Если после сбора возникло подозрение на компрометацию, не устанавливайте дополнительные «чистильщики» и не повышайте права: перейдите к <a href="incident-response.html">реагированию</a>. Необъяснимые изменения на рабочем устройстве передаются его владельцу/ИБ-команде.</p>
+<h2 id="артефакты-хранение-и-удаление">Артефакты: хранение и удаление</h2>
+<p>Оставляйте минимальную последовательность снимков, которая нужна для выбранной задачи, с версией osquery и пояснениями изменений. Ограничьте доступ и не синхронизируйте каталог в общее облако. Старые снимки без открытых вопросов и требований расследования удаляйте по заранее выбранному сроку. При активном инциденте не удаляйте доказательства до решения ответственного. Реальные baseline-файлы не включаются в Security Wiki.</p>
+<h2 id="canonical-следующее-действие">Canonical следующее действие</h2>
+<p>Общие принципы периодичности и ограничения — <a href="monitoring.html">Мониторинг</a>. Платформенные настройки и действия выполняются на <a href="linux.html">Linux</a>, <a href="macos.html">macOS</a> или <a href="windows.html">Windows</a>; этот How-to владеет только процедурой локального сравнения. Подробнее о границах инструмента — <a href="resources.html#osquery">osquery в отобранных ресурсах</a>.</p>
+<h2 id="первичные-источники">Первичные источники</h2>
+<ul>
+<li>osquery: <a href="https://osquery.readthedocs.io/en/stable/introduction/using-osqueryi/">документация <code>osqueryi</code></a> (<code>provenance/sources.json</code>: <code>osquery-shell-docs</code>).</li>
+<li>osquery: <a href="https://github.com/osquery/osquery/releases/tag/5.24.1">стабильный релиз 5.24.1 и официальные пакеты</a> (<code>osquery-release-5-24-1</code>).</li>
+<li>osquery: <a href="https://github.com/osquery/osquery/blob/5.24.1/LICENSE">Apache-2.0 OR GPL-2.0-only</a> (<code>osquery-license-5-24-1</code>).</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="howto-artifacts.html"><span class="dir">Назад</span>Сохранение артефактов</a><a class="next" href="resources.html"><span class="dir">Дальше</span>Проверенные ресурсы</a></nav>
+    <footer class="foot">
+      Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
+      <a href="about.html">Как устроен проект и откуда факты</a>.
+      Проверяйте версии ОС — названия пунктов меняются между релизами.
+      Ленты: <a href="feed-updates.xml">обновления</a>, <a href="feed-digest.xml">сводка</a>.
+    </footer>
+  </main>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <div class="toc-title">На странице</div>
+    <a class="d2" href="#аудитория-угроза-и-приоритет">Аудитория, угроза и приоритет</a>
+<a class="d2" href="#подготовка-и-риски-для-данных">Подготовка и риски для данных</a>
+<a class="d2" href="#процедура">Процедура</a>
+<a class="d3" href="#проверьте-версию-и-сохраните-её-отдельно">1. Проверьте версию и сохраните её отдельно</a>
+<a class="d3" href="#соберите-первый-локальный-снимок">2. Соберите первый локальный снимок</a>
+<a class="d3" href="#повторите-сбор-при-осмысленном-поводе">3. Повторите сбор при осмысленном поводе</a>
+<a class="d3" href="#объясните-изменения-по-контексту">4. Объясните изменения по контексту</a>
+<a class="d2" href="#как-читать-результат">Как читать результат</a>
+<a class="d2" href="#безопасное-восстановление-и-эскалация">Безопасное восстановление и эскалация</a>
+<a class="d2" href="#артефакты-хранение-и-удаление">Артефакты: хранение и удаление</a>
+<a class="d2" href="#canonical-следующее-действие">Canonical следующее действие</a>
+<a class="d2" href="#первичные-источники">Первичные источники</a>
+  </nav>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
+  </div>
+</div>
+
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
+</body>
+</html>

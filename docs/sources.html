@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300845">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300845" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -28,34 +28,35 @@
 </header>
 
 <div class="shell">
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
     <div class="profile-switch">
       <div class="nav-title">Профиль риска</div>
-      <div class="seg" role="radiogroup" aria-label="Профиль риска">
-        <button type="button" data-profile="basic" aria-pressed="true">Обычный</button>
-        <button type="button" data-profile="elevated" aria-pressed="false">Повыш.</button>
-        <button type="button" data-profile="targeted" aria-pressed="false">Целевой</button>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
       </div>
       <div class="profile-hint" aria-live="polite"></div>
     </div>
     <div class="profile-switch theme-switch">
       <div class="nav-title">Тема</div>
-      <div class="seg" role="radiogroup" aria-label="Тема оформления">
-        <button type="button" data-theme-btn="01" aria-pressed="true" title="Тема 01, Ctrl+Alt+1">01</button>
-        <button type="button" data-theme-btn="02" aria-pressed="false" title="Тема 02, Ctrl+Alt+2">02</button>
-        <button type="button" data-theme-btn="03" aria-pressed="false" title="Тема 03, Ctrl+Alt+3">03</button>
-        <button type="button" data-theme-btn="04" aria-pressed="false" title="Тема 04, Ctrl+Alt+4">04</button>
-        <button type="button" data-theme-btn="05" aria-pressed="false" title="Тема 05, Ctrl+Alt+5">05</button>
-        <button type="button" data-theme-btn="06" aria-pressed="false" title="Тема 06, Ctrl+Alt+6">06</button>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
       </div>
       <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
     </div>
-    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html" class="active" aria-current="page">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a><a href="styleguide.html">Элементы</a></div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html" class="active" aria-current="page">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
 <div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
 <div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
 <div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
 <div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
-    <div class="sidebar-foot">Версия 0.4 · 23.11.2026</div>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
   </aside>
 
   <main id="main" class="content">
@@ -71,18 +72,18 @@
 </div>
 
 <h2 id="сводка">Сводка</h2>
-<p>Источников в манифесте: <b>14</b>. Успешная проверка за последние 7 дней: <b>5 из 14</b>. Манифест обновлён 30.11.2026.</p>
+<p>Источников в манифесте: <b>32</b>. Успешная проверка за последние 7 дней: <b>16 из 32</b>. Манифест обновлён 24.12.2026.</p>
 
 <h2 id="источники">Источники</h2>
 <table tabindex="0" aria-label="Источники">
 <thead><tr><th scope="col">Источник</th><th scope="col">Опубликован</th><th scope="col">Проверен</th><th scope="col">Статус</th></tr></thead>
 <tbody>
-<tr><td><a href="https://habr.com/ru/articles/938518/">Технический разбор Max: что внутри APK</a><br>Хабр</td><td>19.08.2025</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://rks.global/research/max/">Тестирование слежки в MAX на Android и iPhone</a><br>RKS Global</td><td>26.09.2025</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://xakep.ru/2025/10/20/max-leak">Минцифры и разработчики Max назвали ложью информацию об утечке данных пользователей мессенджера</a><br>Xakep</td><td>20.10.2025</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://habr.com/ru/articles/1006666/">Месседжер MAX следит за пользователями VPN? Реверс инжиниринг говорит — да</a><br>Хабр</td><td>05.03.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://xakep.ru/2026/03/06/max-reverse/">Разработчики мессенджера Max заявляют, что он не отслеживает использование VPN</a><br>Xakep</td><td>06.03.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://habr.com/ru/articles/1036222/">15 вещей, которые вы бы не хотели знать о мессенджере MAX: тайная запись звука с микрофона в звонках и много чего еще</a><br>Хабр</td><td>18.05.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.anti-malware.ru/news/2026-05-18-111332/50054">МАКС на прослушке? Реверсер заявил о тайной записи звука во время звонков</a><br>Anti-Malware.ru</td><td>18.05.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://interseclab.org/research/max">The Max Messenger: An Analysis of Russia’s State-Mandated Messaging Application</a><br>InterSecLab</td><td>22.10.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://interseclab.org/wp-content/uploads/2026/10/The-Max-Messenger_October2026_RU.pdf">Мессенджер Max: анализ российского мессенджера, насаждаемого государством (PDF, рус.)</a><br>InterSecLab</td><td>22.10.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA Known Exploited Vulnerabilities Catalog (JSON)</a><br>CISA</td><td>30.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://support.apple.com/en-us/149715">About the security content of iOS 27.2.1 and iPadOS 27.2.1</a><br>Apple</td><td>09.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.securitylab.ru/news/584823.php">Telegram забил тревогу. Владельцев iPhone призывают срочно обновить iOS</a><br>SecurityLab</td><td>27.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.rbc.ru/technology_and_media/28/11/2026/6b0a19cf9cc234c71f8a31b8">Telegram предупредил владельцев iPhone об угрозе массового взлома</a><br>РБК</td><td>28.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://signal.org/security">Signal Security Acknowledgments</a><br>Signal</td><td>30.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr>
+<tr><td><a href="https://habr.com/ru/articles/938518/">Технический разбор Max: что внутри APK</a><br>Хабр</td><td>19.08.2025</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://rks.global/research/max/">Тестирование слежки в MAX на Android и iPhone</a><br>RKS Global</td><td>26.09.2025</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://xakep.ru/2025/10/20/max-leak">Минцифры и разработчики Max назвали ложью информацию об утечке данных пользователей мессенджера</a><br>Xakep</td><td>20.10.2025</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://habr.com/ru/articles/1006666/">Месседжер MAX следит за пользователями VPN? Реверс инжиниринг говорит — да</a><br>Хабр</td><td>05.03.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://xakep.ru/2026/03/06/max-reverse/">Разработчики мессенджера Max заявляют, что он не отслеживает использование VPN</a><br>Xakep</td><td>06.03.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://habr.com/ru/articles/1036222/">15 вещей, которые вы бы не хотели знать о мессенджере MAX: тайная запись звука с микрофона в звонках и много чего еще</a><br>Хабр</td><td>18.05.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.anti-malware.ru/news/2026-05-18-111332/50054">МАКС на прослушке? Реверсер заявил о тайной записи звука во время звонков</a><br>Anti-Malware.ru</td><td>18.05.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://interseclab.org/research/max">The Max Messenger: An Analysis of Russia’s State-Mandated Messaging Application</a><br>InterSecLab</td><td>22.10.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://interseclab.org/wp-content/uploads/2026/10/The-Max-Messenger_October2026_RU.pdf">Мессенджер Max: анализ российского мессенджера, насаждаемого государством (PDF, рус.)</a><br>InterSecLab</td><td>22.10.2026</td><td>21.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json">CISA Known Exploited Vulnerabilities Catalog (JSON)</a><br>CISA</td><td>30.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://support.apple.com/en-us/149715">About the security content of iOS 27.2.1 and iPadOS 27.2.1</a><br>Apple</td><td>09.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.securitylab.ru/news/584823.php">Telegram забил тревогу. Владельцев iPhone призывают срочно обновить iOS</a><br>SecurityLab</td><td>27.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.rbc.ru/technology_and_media/28/11/2026/6b0a19cf9cc234c71f8a31b8">Telegram предупредил владельцев iPhone об угрозе массового взлома</a><br>РБК</td><td>28.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://signal.org/security">Signal Security Acknowledgments</a><br>Signal</td><td>30.11.2026</td><td>30.11.2026</td><td>200 — ок</td></tr><tr><td><a href="https://faq.whatsapp.com/378279804439436">About linked devices</a><br>WhatsApp</td><td>24.12.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://faq.whatsapp.com/1131652977717250">How to recover a compromised account</a><br>WhatsApp</td><td>24.12.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://telegram.org/faq#your-account">Telegram FAQ — Your account / active sessions</a><br>Telegram</td><td>24.12.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://support.signal.org/hc/en-us/articles/360007321111-Unlinking-devices">Unlinking devices</a><br>Signal</td><td>24.12.2026</td><td>—</td><td>ошибка 403</td></tr><tr><td><a href="https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN">Signal PIN</a><br>Signal</td><td>24.12.2026</td><td>—</td><td>ошибка 403</td></tr><tr><td><a href="https://csrc.nist.gov/pubs/sp/800/86/final">SP 800-86: Guide to Integrating Forensic Techniques into Incident Response</a><br>NIST</td><td>01.08.2006</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.ncsc.gov.uk/collection/incident-management">Incident management</a><br>UK National Cyber Security Centre</td><td>24.12.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions">Terms &amp; conditions</a><br>UK National Cyber Security Centre</td><td>13.04.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://www.cisecurity.org/controls/v8-1">CIS Critical Security Controls Version 8.1</a><br>Center for Internet Security</td><td>24.06.2024</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://github.com/mvt-project/mvt/releases/tag/v2026.12.17">MVT v2026.12.17</a><br>MVT Project / GitHub</td><td>17.12.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://mvt-docs.readthedocs.io/">Mobile Verification Toolkit Documentation</a><br>MVT Project / Read the Docs</td><td>24.12.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://github.com/mvt-project/mvt/blob/v2026.12.17/LICENSE">MVT License 1.1</a><br>MVT Project / GitHub</td><td>17.12.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://github.com/SigmaHQ/sigma/releases/tag/r2026-07-01">Sigma Release r2026-07-01</a><br>SigmaHQ / GitHub</td><td>09.07.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://sigmahq.io/docs/">Sigma Detection Format Documentation</a><br>SigmaHQ</td><td>24.12.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://github.com/SigmaHQ/sigma/blob/r2026-07-01/LICENSE">Sigma repository licenses</a><br>SigmaHQ / GitHub</td><td>09.07.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://osquery.readthedocs.io/en/stable/introduction/using-osqueryi/">osqueryi (shell)</a><br>osquery / Read the Docs</td><td>24.12.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://github.com/osquery/osquery/releases/tag/5.24.1">osquery 5.24.1</a><br>osquery / GitHub</td><td>29.10.2026</td><td>24.12.2026</td><td>200 — ок</td></tr><tr><td><a href="https://github.com/osquery/osquery/blob/5.24.1/LICENSE">osquery LICENSE — Apache-2.0 OR GPL-2.0-only</a><br>osquery / GitHub</td><td>29.10.2026</td><td>24.12.2026</td><td>200 — ок</td></tr>
 </tbody>
 </table>
 
 <h2 id="что-требует-внимания">Что требует внимания</h2>
-<p>Сейчас всё в порядке: все источники отвечают, проверки свежие.</p>
+<ul><li>Последняя попытка не удалась: Unlinking devices, Signal PIN.</li><li>Без успешной проверки дольше 90 дней: Unlinking devices, Signal PIN.</li></ul>
 
 <h2 id="как-это-устроено">Как это устроено</h2>
 <p>Правила фиксации — в <a href="https://github.com/metapeka/radar/blob/master/provenance/README.md">provenance/README.md</a>, манифест — в <a href="https://github.com/metapeka/radar/blob/master/provenance/sources.json">sources.json</a>. Хеш фиксирует, что именно мы видели; он не доказывает авторство источника.</p>
@@ -108,13 +109,14 @@
 
 <div class="search-modal" id="searchModal" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
-    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту">
-    <div id="searchResults" class="search-results" role="listbox" aria-live="polite" aria-label="Результаты поиска"></div>
-    <div class="search-hint">Esc — закрыть · Enter — перейти · ↑↓ — выбор</div>
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300845"></script>
-<script src="assets/app.js?v=2611300845"></script>
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
 </body>
 </html>

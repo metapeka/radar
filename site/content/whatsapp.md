@@ -68,7 +68,7 @@
 
 ## Чек-лист
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/whatsapp.html) <!--services:whatsapp-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/whatsapp.html) <!--services:whatsapp-->
 
 ## Мифы
 

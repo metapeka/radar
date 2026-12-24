@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как проверить связанные устройства и завершить неизвестные сеансы — Личная безопасность и мессенджеры</title>
+<meta name="description" content="Результат: вы сверяете активные клиентские сессии в WhatsApp, Telegram и Signal, завершаете только те, которые не можете признать своими, и фиксируете, требуется ли восстановление аккаунта. Это сокращает доступ через связанное устройство, но не устраняет скомпрометированный телефон, пароль, SIM, коды восстановления или уже скопированные данные .">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
+<script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
+<link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
+    <div class="profile-switch">
+      <div class="nav-title">Профиль риска</div>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
+      </div>
+      <div class="profile-hint" aria-live="polite"></div>
+    </div>
+    <div class="profile-switch theme-switch">
+      <div class="nav-title">Тема</div>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
+      </div>
+      <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
+    </div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
+<div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
+<div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
+<div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html" class="active" aria-current="page">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
+<div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
+  </aside>
+
+  <main id="main" class="content">
+    <article>
+      <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>How-to</span><span class="sep">/</span><span class="here">Как проверить связанные устройства и завершить неизвестные сеансы</span></div>
+      <h1>Как проверить связанные устройства и завершить неизвестные сеансы</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
+      <blockquote>
+<p><strong>Результат:</strong> вы сверяете активные клиентские сессии в WhatsApp, Telegram и Signal, завершаете только те, которые не можете признать своими, и фиксируете, требуется ли восстановление аккаунта. Это сокращает доступ через связанное устройство, <strong>но не устраняет скомпрометированный телефон, пароль, SIM, коды восстановления или уже скопированные данные</strong>.</p>
+</blockquote>
+<p><strong>Статус проверки 24.12.2026:</strong> пути меню и ограничения сверены с официальной документацией. Живого воспроизведения на телефонах не было; версии мобильных приложений не заявляются как протестированные. Названия пунктов могут отличаться по клиенту и языку.</p>
+<h2 id="аудитория-угроза-и-приоритет">Аудитория, угроза и приоритет</h2>
+<p>Для владельца собственного аккаунта, который видит незнакомый вход, недавно сканировал подозрительный QR-код, терял телефон или проводит плановую ревизию. Основная угроза — отдельная авторизованная сессия, а не «взлом шифрования».</p>
+<p><strong>Приоритет P0</strong>, если незнакомая сессия активна, от вашего имени уже пишут или доступ к основному устройству утрачен. Для плановой ревизии — P1.</p>
+<table tabindex="0" aria-label="Аудитория, угроза и приоритет">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Применимость</th>
+<th scope="col">Навыки</th>
+<th scope="col">Время</th>
+<th scope="col">Цена</th>
+<th scope="col">Права</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Актуальные официальные клиенты WhatsApp, Telegram, Signal; основной телефон под вашим контролем</td>
+<td>Уверенная навигация по настройкам; SQL и терминал не нужны</td>
+<td>15–25 минут на один–три аккаунта, при восстановлении дольше</td>
+<td>0 ₽; нужен обычный доступ к сервису</td>
+<td>Только ваш аккаунт; разблокированный основной телефон и доступ к способу входа</td>
+</tr>
+</tbody>
+</table>
+<h2 id="подготовка-и-риски-для-данных">Подготовка и риски для данных</h2>
+<ul>
+<li>Убедитесь, что используете официальное приложение и собственный основной телефон. Не начинайте с телефона, который считаете заражённым: для смены способов входа возьмите заведомо доверенное устройство.</li>
+<li>Запишите дату и незнакомые характеристики устройства <strong>до завершения</strong>: название клиента, примерное место и последнее время активности, если сервис их показывает. Не публикуйте скриншоты с номером телефона, именами контактов или перепиской.</li>
+<li>Не распознанное устройство бывает своим: другой браузер, переустановленный Desktop, старый ноутбук или неточная геолокация по IP. Если сомневаетесь, завершение сессии обратимо повторным входом, но синхронизация и локальная история на другом клиенте могут отличаться.</li>
+<li>Не удаляйте аккаунт или приложение «для выхода везде». Это не универсальное восстановление и может затруднить доступ к локальной истории.</li>
+</ul>
+<h2 id="процедура">Процедура</h2>
+<h3 id="зафиксируйте-исходное-состояние">1. Зафиксируйте исходное состояние</h3>
+<p>В безопасной заметке запишите сервис, время проверки и число устройств. Если незнакомая сессия уже используется для мошенничества, предупредите контакты через независимый канал и перейдите к <a href="incident-response.html">плейбуку угона</a>.</p>
+<h3 id="пройдите-canonical-маршрут-нужного-сервиса">2. Пройдите canonical-маршрут нужного сервиса</h3>
+<p>Ниже только маршрут к списку и завершению, а не копия полного чек-листа настроек.</p>
+<table tabindex="0" aria-label="2. Пройдите canonical-маршрут нужного сервиса">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Сервис</th>
+<th scope="col">Проверка по официальной документации</th>
+<th scope="col">Полная страница проекта</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WhatsApp</td>
+<td>На основном телефоне откройте <strong>Settings → Linked devices</strong>, выберите распознанное как чужое устройство и подтвердите <strong>Log out</strong>. <a href="https://faq.whatsapp.com/378279804439436">Официальная инструкция</a>.</td>
+<td><a href="whatsapp.html">WhatsApp</a></td>
+</tr>
+<tr class="even">
+<td>Telegram</td>
+<td>Откройте <strong>Settings → Devices</strong>; в некоторых клиентах путь <strong>Privacy &amp; Security → Active Sessions</strong>. Выберите чужой сеанс и завершите его; не используйте массовое «завершить все», если это выкидывает вас из единственного доступного клиента. <a href="https://telegram.org/faq#your-account">Telegram FAQ</a>.</td>
+<td><a href="telegram.html">Telegram</a></td>
+</tr>
+<tr class="odd">
+<td>Signal</td>
+<td>На основном телефоне откройте профиль/настройки → <strong>Linked devices</strong>, выберите клиент и подтвердите <strong>Unlink</strong>. <a href="https://support.signal.org/hc/en-us/articles/360007321111-Unlinking-devices">Официальная инструкция</a>.</td>
+<td><a href="signal.html">Signal</a></td>
+</tr>
+</tbody>
+</table>
+<p>Повторите проверку списка после завершения. Не вводите в «поддержке» коды SMS, PIN, recovery key или QR для «отвязки атакующего»: эти секреты не нужны для действий выше.</p>
+<h3 id="разделите-завершение-сессии-и-восстановление-аккаунта">3. Разделите завершение сессии и восстановление аккаунта</h3>
+<ul>
+<li>Если остались только ваши устройства и признаков захвата входа нет, выполните соответствующий защитный чек-лист по ссылке из таблицы.</li>
+<li>Если вход уже захвачен или незнакомое устройство быстро появляется снова, прекратите повторные попытки и восстанавливайте доступ по официальному сценарию. Для WhatsApp это повторная регистрация номера; при неизвестном PIN двухшаговой проверки официальная справка предусматривает ожидание до 7 дней. Это не обещание мгновенного восстановления.</li>
+<li>В Signal registration lock с утраченным PIN тоже может привести к блокировке до 7 дней; Signal не должен «сбросить PIN по просьбе в чате». Сверяйтесь с <a href="https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN">официальной справкой о PIN</a>.</li>
+<li>При признаках SIM-swap свяжитесь с оператором по независимо найденному номеру. При сохраняющемся доступе после завершения всех чужих клиентов рассматривайте компрометацию основного устройства или других способов восстановления, а не только список сессий.</li>
+</ul>
+<h2 id="как-читать-результат">Как читать результат</h2>
+<table tabindex="0" aria-label="Как читать результат">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Исход</th>
+<th scope="col">Признаки</th>
+<th scope="col">Следующее действие</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Нормальный</td>
+<td>Каждое устройство вы можете сопоставить со своим клиентом; после проверки список не меняется; других признаков угона нет</td>
+<td>Запишите дату ревизии и продолжите canonical-чек-лист сервиса. Это не доказательство отсутствия прошлого доступа или копий данных</td>
+</tr>
+<tr class="even">
+<td>Подозрительный</td>
+<td>Есть подтверждённо чужой клиент, новый вход без ваших действий, повторное появление отвязанного устройства или сообщения от вашего имени</td>
+<td>Завершите доступный чужой сеанс, сохраните минимальные метаданные и перейдите к восстановлению/реагированию; проверяйте устройство и каналы восстановления</td>
+</tr>
+<tr class="odd">
+<td>Неопределённый</td>
+<td>Название или время ничего не напоминает, но могут быть старым клиентом; список недоступен; IP/геолокация противоречивы</td>
+<td>Не делайте вывод о взломе по одному признаку. Сопоставьте с переустановками и своими устройствами; при невозможности распознать завершите только этот сеанс и наблюдайте</td>
+</tr>
+</tbody>
+</table>
+<h2 id="безопасное-восстановление-и-эскалация">Безопасное восстановление и эскалация</h2>
+<p>Если по ошибке завершили свой сеанс, войдите или свяжите это устройство заново только после проверки официального клиента. Не восстанавливайте одновременно все старые сессии «на всякий случай». Если вернуть основной аккаунт нельзя, появляются незнакомые клиенты, затронуты рабочие данные или есть риск для человека, эскалируйте официальной поддержке, владельцу системы или специалисту по реагированию. Не передавайте посреднику коды и полные архивы переписок.</p>
+<h2 id="артефакты-хранение-и-удаление">Артефакты: хранение и удаление</h2>
+<p>Оставьте только дату, сервис, тип/название неизвестного клиента и хронологию действий. Храните заметку локально с ограниченным доступом, отдельно от общей папки со скриншотами. После закрытия инцидента удалите ненужные скриншоты и копии; сначала убедитесь, что владелец расследования или специалист не просил сохранить их дольше. Не публикуйте идентификаторы устройств и личные данные в issue.</p>
+<h2 id="canonical-следующее-действие">Canonical следующее действие</h2>
+<p>Вернитесь на <a href="whatsapp.html">WhatsApp</a>, <a href="telegram.html">Telegram</a> или <a href="signal.html">Signal</a> и выполните защитный чек-лист именно этого сервиса. При активной компрометации основной маршрут — <a href="incident-response.html">Реагирование</a>.</p>
+<h2 id="первичные-источники">Первичные источники</h2>
+<ul>
+<li>WhatsApp: <a href="https://faq.whatsapp.com/378279804439436">About linked devices</a> (<code>provenance/sources.json</code>: <code>whatsapp-linked-devices</code>).</li>
+<li>WhatsApp: <a href="https://faq.whatsapp.com/1131652977717250">How to recover a compromised account</a> (<code>whatsapp-account-recovery</code>).</li>
+<li>Telegram: <a href="https://telegram.org/faq#your-account">FAQ — активные сеансы</a> (<code>telegram-faq-sessions</code>).</li>
+<li>Signal: <a href="https://support.signal.org/hc/en-us/articles/360007321111-Unlinking-devices">Unlinking devices</a> (<code>signal-unlink-devices</code>; автоматический снимок получил 403, документация сверена через официальный индекс).</li>
+<li>Signal: <a href="https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN">Signal PIN</a> (<code>signal-pin</code>; автоматический снимок получил 403, документация сверена через официальный индекс).</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="howto.html"><span class="dir">Назад</span>Обзор задач</a><a class="next" href="howto-artifacts.html"><span class="dir">Дальше</span>Сохранение артефактов</a></nav>
+    <footer class="foot">
+      Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
+      <a href="about.html">Как устроен проект и откуда факты</a>.
+      Проверяйте версии ОС — названия пунктов меняются между релизами.
+      Ленты: <a href="feed-updates.xml">обновления</a>, <a href="feed-digest.xml">сводка</a>.
+    </footer>
+  </main>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <div class="toc-title">На странице</div>
+    <a class="d2" href="#аудитория-угроза-и-приоритет">Аудитория, угроза и приоритет</a>
+<a class="d2" href="#подготовка-и-риски-для-данных">Подготовка и риски для данных</a>
+<a class="d2" href="#процедура">Процедура</a>
+<a class="d3" href="#зафиксируйте-исходное-состояние">1. Зафиксируйте исходное состояние</a>
+<a class="d3" href="#пройдите-canonical-маршрут-нужного-сервиса">2. Пройдите canonical-маршрут нужного сервиса</a>
+<a class="d3" href="#разделите-завершение-сессии-и-восстановление-аккаунта">3. Разделите завершение сессии и восстановление аккаунта</a>
+<a class="d2" href="#как-читать-результат">Как читать результат</a>
+<a class="d2" href="#безопасное-восстановление-и-эскалация">Безопасное восстановление и эскалация</a>
+<a class="d2" href="#артефакты-хранение-и-удаление">Артефакты: хранение и удаление</a>
+<a class="d2" href="#canonical-следующее-действие">Canonical следующее действие</a>
+<a class="d2" href="#первичные-источники">Первичные источники</a>
+  </nav>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
+  </div>
+</div>
+
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
+</body>
+</html>

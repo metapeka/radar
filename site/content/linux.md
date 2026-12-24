@@ -87,7 +87,7 @@
 
 ## Чек-лист
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/linux.html) <!--services:linux-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/linux.html) <!--services:linux-->
 
 ## Источники
 

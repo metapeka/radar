@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как сохранить минимум артефактов до очистки подозрительного устройства — Личная безопасность и мессенджеры</title>
+<meta name="description" content="Результат: до удаления файлов, сброса или переустановки сохраняются хронология, минимально необходимые технические наблюдения и понятный маршрут эскалации. Это не полноценная форензика и не универсальная очистка: самостоятельный сбор не должен увеличивать ущерб, выдавать посторонним личные данные или создавать ложную уверенность.">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
+<script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
+<link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
+<link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
+    <div class="profile-switch">
+      <div class="nav-title">Профиль риска</div>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
+      </div>
+      <div class="profile-hint" aria-live="polite"></div>
+    </div>
+    <div class="profile-switch theme-switch">
+      <div class="nav-title">Тема</div>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
+      </div>
+      <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
+    </div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
+<div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
+<div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
+<div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html" class="active" aria-current="page">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
+<div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
+  </aside>
+
+  <main id="main" class="content">
+    <article>
+      <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>How-to</span><span class="sep">/</span><span class="here">Как сохранить минимум артефактов до очистки подозрительного устройства</span></div>
+      <h1>Как сохранить минимум артефактов до очистки подозрительного устройства</h1><p class="verified"><time datetime="2026-12-24">проверено 24.12.2026</time></p>
+      <blockquote>
+<p><strong>Результат:</strong> до удаления файлов, сброса или переустановки сохраняются хронология, минимально необходимые технические наблюдения и понятный маршрут эскалации. Это не полноценная форензика и не универсальная очистка: самостоятельный сбор не должен увеличивать ущерб, выдавать посторонним личные данные или создавать ложную уверенность.</p>
+</blockquote>
+<p><strong>Статус проверки 24.12.2026:</strong> руководство основано на NIST SP 800-86 и коллекции UK NCSC по управлению инцидентами. Живой инцидент и сбор с устройств не воспроизводились. NIST-документ задаёт принципы работы с доказательствами, но стар; конкретную современную процедуру для iOS/Android/ОС должен выбрать профильный специалист.</p>
+<h2 id="аудитория-угроза-и-приоритет">Аудитория, угроза и приоритет</h2>
+<p>Для владельца собственного устройства и человека, который первым обнаружил возможный инцидент. Сценарий: неизвестная программа или профиль, уведомление о компрометации, незнакомые действия в аккаунтах. Угрозы — потеря важного контекста при поспешной очистке, продолжающийся доступ атакующего и вторичная утечка собранных данных.</p>
+<p><strong>Приоритет P0</strong> при активном мошенничестве, доступе к рабочим сведениям или угрозе человеку; <strong>P1</strong> при единичном необъяснённом артефакте без активного вреда.</p>
+<table tabindex="0" aria-label="Аудитория, угроза и приоритет">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Применимость</th>
+<th scope="col">Навыки</th>
+<th scope="col">Время</th>
+<th scope="col">Цена</th>
+<th scope="col">Права</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ваш личный телефон или компьютер; на управляемом устройстве — только согласованные владельцем действия</td>
+<td>Записывать наблюдения и следовать пункту остановки; форензик-навыки не предполагаются</td>
+<td>10–20 минут на первичную фиксацию, без разбора</td>
+<td>0 ₽ на этом этапе; специалист может стоить отдельно</td>
+<td>Не повышать права и не обходить блокировки; не затрагивать чужие устройства и данные</td>
+</tr>
+</tbody>
+</table>
+<h2 id="подготовка-и-риски-для-данных">Подготовка и риски для данных</h2>
+<ul>
+<li>Выберите <strong>доверенное другое устройство</strong> для связи и заметок, если основное может быть скомпрометировано. Не отправляйте собранные файлы в публичные сканеры, мессенджер «специалисту» без согласования или неизвестное облако.</li>
+<li>Сведения об аккаунтах, сетях, именах файлов, контактах и синхронизированных сообщениях могут быть чувствительными и принадлежать третьим лицам. Собирайте минимум для конкретного вопроса; скриншоты переписки и полные резервные копии по умолчанию не нужны.</li>
+<li>Определите хранилище до начала: локальный зашифрованный том или согласованное хранилище владельца расследования. Не подключайте неизвестный USB-носитель к подозрительному компьютеру и не создавайте публичную ссылку.</li>
+<li>Отделите первичную фиксацию от анализа. Поиск по всем дискам, ручной запуск подозрительного файла, «чистящие» утилиты, root/jailbreak и установка набора форензик-инструментов на исследуемое устройство здесь не входят.</li>
+</ul>
+<h2 id="процедура">Процедура</h2>
+<h3 id="зафиксируйте-наблюдение-не-улучшая-картину">1. Зафиксируйте наблюдение, не улучшая картину</h3>
+<p>Запишите дату и часовой пояс, кто обнаружил, какое устройство затронуто (без серийного номера в общих заметках), что именно произошло и когда впервые замечено. Сохраните исходную формулировку уведомления или одного симптома. Не присваивайте пока ярлык «вирус» или «взлом».</p>
+<p>Если это рабочее или управляемое устройство, следующий шаг — сообщить ответственному по согласованному каналу и ждать его процедуры. Не копируйте корпоративные журналы в личное хранилище.</p>
+<h3 id="уменьшите-продолжающийся-ущерб-с-учётом-задачи-сохранения">2. Уменьшите продолжающийся ущерб с учётом задачи сохранения</h3>
+<ul>
+<li>При активных нежелательных действиях изолируйте устройство от сети, если это не мешает критической безопасности и не противоречит инструкции владельца. Отключение сети не отзывает уже выданные облачные сессии.</li>
+<li><strong>Не выключайте питание автоматически.</strong> Выключение может уничтожить энергозависимые следы, а продолжительная работа — изменить накопители. Выбор зависит от угрозы и процедуры; при высоком риске изолируйте и эскалируйте.</li>
+<li>Не удаляйте приложение, профиль, файлы, журналы и не запускайте очистку до решения ответственного. Не взаимодействуйте с предполагаемым атакующим и не пробуйте «вернуть доступ» через неизвестного посредника.</li>
+</ul>
+<h3 id="сохраните-минимальный-набор">3. Сохраните минимальный набор</h3>
+<p>Обычному владельцу достаточно:</p>
+<ul>
+<li>хронологии: наблюдение → изоляция → кому передано → какие действия выполнены;</li>
+<li>точного экранного сообщения или пути настройки, где замечен артефакт, без захвата посторонней переписки;</li>
+<li>названий и версий ОС и приложения, связанных с наблюдением;</li>
+<li>названия, локального пути и видимой даты подозрительного объекта, <strong>без его запуска</strong>;</li>
+<li>списка уже выполненных действий: входов, завершений сессий, удалений, перезагрузок и обновлений.</li>
+</ul>
+<p>Для компьютера отдельно можно сохранить локальный <a href="howto-baseline.html">read-only базовый снимок</a>, если это не задерживает эскалацию и устройство позволяет безопасно работать. Для мобильной форензики MVT или полного образа привлекайте специалиста: согласие владельца, поддерживаемая версия и защищённое хранение обязательны. «Ничего не найдено» таким инструментом не исключает компрометацию.</p>
+<h3 id="упакуйте-передачу-а-не-всё-устройство">4. Упакуйте передачу, а не «всё устройство»</h3>
+<p>Сделайте перечень переданных элементов, их назначение, дату и получателя. По возможности зафиксируйте SHA-256 файлов на доверенном рабочем месте, не меняя исходники. Передавайте только согласованный набор по согласованному защищённому каналу; оригиналы храните неизменными и отдельно от рабочих копий.</p>
+<h2 id="когда-остановиться-и-эскалировать">Когда остановиться и эскалировать</h2>
+<p>Остановите самостоятельный сбор, если:</p>
+<ul>
+<li>устройство продолжает совершать действия, есть финансовый риск или угроза человеку;</li>
+<li>требуется полный образ, резервная копия с чувствительными данными, разблокировка, root/jailbreak или повышение привилегий;</li>
+<li>затронуты данные третьих лиц, работодателя, источников или несовершеннолетних;</li>
+<li>нужна юридически значимая цепочка хранения, сохранность которой любительские шаги могут нарушить;</li>
+<li>вы не понимаете, что делает команда или куда она отправляет результат.</li>
+</ul>
+<p>Эскалация: владелец/ИБ-команда управляемого устройства → квалифицированный специалист по реагированию или форензике → официальная поддержка/оператор/банк в их зоне. При непосредственной опасности используйте местные экстренные службы. Референс процесса для организации — <a href="https://www.ncsc.gov.uk/collection/incident-management">UK NCSC Incident management</a>, а не «разбор в чате».</p>
+<h2 id="как-читать-результат">Как читать результат</h2>
+<table tabindex="0" aria-label="Как читать результат">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Исход</th>
+<th scope="col">Что он значит</th>
+<th scope="col">Следующее действие</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Нормальный</td>
+<td>Наблюдение имеет объяснимую причину, а минимальный набор сохранён</td>
+<td>Зафиксируйте объяснение и источник проверки. Отсутствие других видимых следов не является доказательством чистого устройства</td>
+</tr>
+<tr class="even">
+<td>Подозрительный</td>
+<td>Есть связанные по времени неизвестные изменения, действия от вашего имени или достоверное предупреждение</td>
+<td>Изолируйте при необходимости, прекратите очистку и передайте сохранённый минимум ответственному; восстановление аккаунтов ведите с доверенного устройства</td>
+</tr>
+<tr class="odd">
+<td>Неопределённый</td>
+<td>Один симптом не объяснён, данных мало или они противоречивы</td>
+<td>Не удаляйте объект только из-за незнакомого имени. Расширяйте контекст точечно или эскалируйте; не выдавайте неопределённость за «все чисто»</td>
+</tr>
+</tbody>
+</table>
+<h2 id="безопасное-восстановление-и-эскалация">Безопасное восстановление и эскалация</h2>
+<p>Если артефакт признан штатным, оставьте запись почему и вернитесь к обычному мониторингу; не считайте сохранённый снимок «чистым эталоном» автоматически. Если компрометация подтверждена, решение об очистке, восстановлении из проверенной копии или переустановке выбирается по модели угроз и данным. Универсальной последовательности очистки нет. Завершение сеансов и смена паролей выполняются отдельно и с учётом возможного доступа атакующего к самому устройству.</p>
+<h2 id="артефакты-хранение-и-удаление">Артефакты: хранение и удаление</h2>
+<p>Назначьте владельца хранения, круг доступа, срок и причину хранения. Оригиналы — только чтение, рабочие копии — отдельно, журнал доступа — при командном расследовании. Не выкладывайте реальные инцидентные данные в репозиторий проекта или issue. Когда обязательства и потребность расследования закончились, удалите ненужные копии по процедуре владельца и зафиксируйте удаление; не стирайте материалы, если есть законное требование сохранить их.</p>
+<h2 id="canonical-следующее-действие">Canonical следующее действие</h2>
+<p>Основной маршрут — <a href="incident-response.html">Реагирование</a>. Проверки настроек выполняйте затем на canonical-странице своей платформы: <a href="windows.html">Windows</a>, <a href="macos.html">macOS</a>, <a href="linux.html">Linux</a>, <a href="android.html">Android</a> или <a href="ios.html">iOS</a>. Ресурс <a href="resources.html#mvt-project">MVT</a> предназначен специалисту, а не как следующая обязательная самодиагностика.</p>
+<h2 id="первичные-источники">Первичные источники</h2>
+<ul>
+<li>NIST: <a href="https://csrc.nist.gov/pubs/sp/800/86/final">SP 800-86 — Guide to Integrating Forensic Techniques into Incident Response</a> (<code>provenance/sources.json</code>: <code>nist-sp-800-86</code>).</li>
+<li>UK NCSC: <a href="https://www.ncsc.gov.uk/collection/incident-management">Incident management</a> (<code>ncsc-incident-management</code>).</li>
+<li>MVT Project: <a href="https://mvt-docs.readthedocs.io/">официальная документация</a> и <a href="https://github.com/mvt-project/mvt/blob/v2026.12.17/LICENSE">условия MVT License 1.1</a> (<code>mvt-docs</code>, <code>mvt-license-v2026-12-17</code>).</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="howto-sessions.html"><span class="dir">Назад</span>Связанные устройства</a><a class="next" href="howto-baseline.html"><span class="dir">Дальше</span>Базовая линия ПК</a></nav>
+    <footer class="foot">
+      Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
+      <a href="about.html">Как устроен проект и откуда факты</a>.
+      Проверяйте версии ОС — названия пунктов меняются между релизами.
+      Ленты: <a href="feed-updates.xml">обновления</a>, <a href="feed-digest.xml">сводка</a>.
+    </footer>
+  </main>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <div class="toc-title">На странице</div>
+    <a class="d2" href="#аудитория-угроза-и-приоритет">Аудитория, угроза и приоритет</a>
+<a class="d2" href="#подготовка-и-риски-для-данных">Подготовка и риски для данных</a>
+<a class="d2" href="#процедура">Процедура</a>
+<a class="d3" href="#зафиксируйте-наблюдение-не-улучшая-картину">1. Зафиксируйте наблюдение, не улучшая картину</a>
+<a class="d3" href="#уменьшите-продолжающийся-ущерб-с-учётом-задачи-сохранения">2. Уменьшите продолжающийся ущерб с учётом задачи сохранения</a>
+<a class="d3" href="#сохраните-минимальный-набор">3. Сохраните минимальный набор</a>
+<a class="d3" href="#упакуйте-передачу-а-не-всё-устройство">4. Упакуйте передачу, а не «всё устройство»</a>
+<a class="d2" href="#когда-остановиться-и-эскалировать">Когда остановиться и эскалировать</a>
+<a class="d2" href="#как-читать-результат">Как читать результат</a>
+<a class="d2" href="#безопасное-восстановление-и-эскалация">Безопасное восстановление и эскалация</a>
+<a class="d2" href="#артефакты-хранение-и-удаление">Артефакты: хранение и удаление</a>
+<a class="d2" href="#canonical-следующее-действие">Canonical следующее действие</a>
+<a class="d2" href="#первичные-источники">Первичные источники</a>
+  </nav>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
+  </div>
+</div>
+
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
+</body>
+</html>

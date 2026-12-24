@@ -33,7 +33,7 @@
 
 ## Чек-лист
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/telegram.html) <!--services:telegram-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/telegram.html) <!--services:telegram-->
 
 ## Локальные данные
 

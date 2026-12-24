@@ -1176,7 +1176,7 @@ td code, th code { word-break: break-word; }
       <p class="eyebrow">роадмап</p>
       <h1>ROADMAP</h1>
       <p class="hero__lead"><blockquote>
-<p>Куда движется проект и что считается готовым. Обновлять при смене приоритетов.</p>
+<p>Куда движется проект и что считается готовым. Обновлять при смене приоритетов. Статусы отражают рабочую ветку на 24.12.2026 и не означают merge, запуск GitHub Actions или публикацию.</p>
 </blockquote></p>
       <div class="hero__meta">
         <span>Источник: <code>ROADMAP.md</code></span>
@@ -1187,213 +1187,268 @@ td code, th code { word-break: break-word; }
     <div class="layout">
       <aside class="nav nav--wrap" aria-label="Этапы">
         <div class="nav__title">Этапы</div>
-        <a class="nav__item nav__item--done" href="#p-0" data-status="done">
-        <span class="nav__num">0</span>
-        <span class="nav__name">База доверия</span>
-        <span class="nav__mark">[x]</span>
-      </a>
-<a class="nav__item nav__item--done" href="#p-1" data-status="done">
+        <a class="nav__item nav__item--partial" href="#p-1" data-status="partial">
         <span class="nav__num">1</span>
-        <span class="nav__name">Каталог сервисов</span>
-        <span class="nav__mark">[x]</span>
+        <span class="nav__name">Чистая и правдивая база</span>
+        <span class="nav__mark">[~]</span>
       </a>
 <a class="nav__item nav__item--partial" href="#p-2" data-status="partial">
         <span class="nav__num">2</span>
-        <span class="nav__name">Личные инструменты</span>
+        <span class="nav__name">Пилот How-to и пять ресурсов</span>
         <span class="nav__mark">[~]</span>
       </a>
-<a class="nav__item nav__item--partial" href="#p-3" data-status="partial">
+<a class="nav__item nav__item--planned" href="#p-3" data-status="planned">
         <span class="nav__num">3</span>
-        <span class="nav__name">Утечки</span>
+        <span class="nav__name">Schema v2: доверие как свойство данных</span>
+        <span class="nav__mark">[ ]</span>
+      </a>
+<a class="nav__item nav__item--partial" href="#p-4" data-status="partial">
+        <span class="nav__num">4</span>
+        <span class="nav__name">Задачевая навигация и сдержанный инженерный дизайн</span>
         <span class="nav__mark">[~]</span>
       </a>
-<a class="nav__item nav__item--planned" href="#p-4" data-status="planned">
-        <span class="nav__num">4</span>
-        <span class="nav__name">Распространение</span>
+<a class="nav__item nav__item--planned" href="#p-5" data-status="planned">
+        <span class="nav__num">5</span>
+        <span class="nav__name">Персональные сценарии после готовности данных</span>
         <span class="nav__mark">[ ]</span>
       </a>
         <div class="nav__title">Документы</div><a class="nav__link" href="#x-0">Рамки</a>
 <a class="nav__link" href="#x-1">Три оси</a>
-<a class="nav__link" href="#x-2">Метрики</a>
-<a class="nav__link" href="#x-3">Решения, которые нужны</a>
-<a class="nav__link" href="#x-4">Следующий шаг</a>
-<a class="nav__link" href="#x-5">См. также</a>
+<a class="nav__link" href="#x-2">Итоги прежнего плана</a>
+<a class="nav__link" href="#x-3">Принятые и открытые решения</a>
+<a class="nav__link" href="#x-4">Контрольные ориентиры</a>
+<a class="nav__link" href="#x-5">Следующий шаг</a>
+<a class="nav__link" href="#x-6">См. также</a>
       </aside>
 
       <main id="main">
         <section class="stats" aria-label="Сводка">
   <div class="stat"><b>5</b><span>этапов</span></div>
-  <div class="stat"><b>2</b><span>сделано</span></div>
-  <div class="stat"><b>2</b><span>частично</span></div>
-  <div class="stat"><b>1</b><span>план</span></div>
-  <div class="stat"><b>13<i>/23</i></b><span>пунктов</span></div>
+  <div class="stat"><b>0</b><span>сделано</span></div>
+  <div class="stat"><b>3</b><span>частично</span></div>
+  <div class="stat"><b>2</b><span>план</span></div>
+  <div class="stat"><b>15<i>/30</i></b><span>пунктов</span></div>
   <div class="stat"><b>0</b><span>снято</span></div>
 </section>
 <div class="legend"><b>Легенда:</b> [x] сделано · [~] частично · [ ] не сделано · [—] снято</div>
-        <article class="iteration iteration--done" id="p-0" data-status="done" data-search="0 база доверия читатель видит, когда страница проверена и какие источники живы.">
-  <header class="iteration__head">
-    <span class="iteration__num">0</span>
-    <div class="iteration__titles">
-      <h2>База доверия</h2>
-      <p class="iteration__hypo">читатель видит, когда страница проверена и какие источники живы.</p>
-    </div>
-    <span class="badge badge--done">[x] сделано</span>
-  </header>
-  <div class="iteration__meta">
-    <span><b>Пункты</b> 6/6</span>
-    <span><b>Источник</b> ROADMAP.md</span>
-  </div>
-  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Готовность этапа">
-    <span style="width:100%"></span>
-  </div>
-  <div class="prose"><ul class="task-list">
-<li><label><input type="checkbox" checked="" />Дата «проверено» на каждой странице.</label></li>
-<li><label><input type="checkbox" checked="" />Страница «Здоровье источников»: последняя успешная проверка, статус, что сломалось.</label></li>
-<li><label><input type="checkbox" checked="" />RSS/Atom для сводки и обновлений.</label></li>
-<li><label><input type="checkbox" checked="" />CI-проверка внутренних и внешних ссылок.</label></li>
-<li><label><input type="checkbox" checked="" />Issue-шаблон «Новый источник».</label></li>
-<li><label><input type="checkbox" checked="" />LICENSE: текст CC BY-SA 4.0, код MIT (решение мейнтейнера).</label></li>
-</ul>
-<p><strong>Готово, когда:</strong> у каждой страницы есть дата проверки, битых ссылок нет, статус источников виден публично.</p>
-<p><strong>Зависимости:</strong> нет. Это первый шаг.</p>
-</div>
-</article>
-<article class="iteration iteration--done" id="p-1" data-status="done" data-search="1 каталог сервисов добавлять сервисы данными, а не копипастой страниц.">
+        <article class="iteration iteration--partial" id="p-1" data-status="partial" data-search="1 чистая и правдивая база реализация core и docs интегрирована и проверена локально в рабочей ветке; запуск github actions остаётся проверкой после коммита.">
   <header class="iteration__head">
     <span class="iteration__num">1</span>
     <div class="iteration__titles">
-      <h2>Каталог сервисов</h2>
-      <p class="iteration__hypo">добавлять сервисы данными, а не копипастой страниц.</p>
+      <h2>Чистая и правдивая база</h2>
+      <p class="iteration__hypo">Реализация Core и Docs интегрирована и проверена локально в рабочей ветке; запуск GitHub Actions остаётся проверкой после коммита.</p>
     </div>
-    <span class="badge badge--done">[x] сделано</span>
+    <span class="badge badge--partial">[~] частично</span>
   </header>
   <div class="iteration__meta">
-    <span><b>Пункты</b> 5/5</span>
+    <span><b>Пункты</b> 9/10</span>
     <span><b>Источник</b> ROADMAP.md</span>
   </div>
-  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Готовность этапа">
-    <span style="width:100%"></span>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-label="Готовность этапа">
+    <span style="width:90%"></span>
   </div>
-  <div class="prose"><ul class="task-list">
-<li><label><input type="checkbox" checked="" /><code>site/data/services.json</code>: сервис, платформа, пункты, приоритет, версия, источник, дата проверки.</label></li>
-<li><label><input type="checkbox" checked="" />Генератор таблиц и страниц из JSON.</label></li>
-<li><label><input type="checkbox" checked="" />10–15 сервисов: мессенджеры, почта, браузеры, менеджеры паролей, роутеры.</label></li>
-<li><label><input type="checkbox" checked="" />Миграция существующих страниц без потери текста.</label></li>
-<li><label><input type="checkbox" checked="" />Проверка: одна запись JSON → одна строка таблицы и один блок чек-листа.</label></li>
+  <div class="prose"><p><strong>Цель:</strong> устранить технические и редакционные дефекты доверия до расширения содержания.</p>
+<p>Реализация Core и Docs интегрирована и проверена локально в рабочей ветке; запуск GitHub Actions остаётся проверкой после коммита.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" />Даты проверки страниц, публичное «Здоровье источников» и Atom-ленты.</label></li>
+<li><label><input type="checkbox" checked="" />CI-проверка внутренних и внешних ссылок готового <code>docs/</code>.</label></li>
+<li><label><input type="checkbox" checked="" />Каталог из 15 сервисов и 156 действий с генерацией таблиц и чек-листов из <code>services.json</code>.</label></li>
+<li><label><input type="checkbox" checked="" />Лицензии CC BY-SA 4.0 для текстов и MIT для кода; <code>CITATION.cff</code> и шаблоны Issues.</label></li>
+<li><label><input type="checkbox" checked="" />Постоянные ID пунктов чек-листов, чтобы перестановка не переносила сохранённые отметки на другое действие.</label></li>
+<li><label><input type="checkbox" checked="" />Доступное мобильное меню и семантически согласованные поиск и переключатели.</label></li>
+<li><label><input type="checkbox" checked="" />Поиск по всем разделам страницы, включая содержимое после прежнего ограничения индекса.</label></li>
+<li><label><input type="checkbox" checked="" />Чистая воспроизводимая сборка и включение существующих проверок в CI.</label></li>
+<li><label><input type="checkbox" checked="" />Исправление битых ссылок и синхронизация README, ROADMAP, CONTRIBUTING и DESIGN.</label></li>
+<li><label><input type="checkbox" />Прогнать новый workflow в GitHub Actions после коммита; локально чистая сборка, 14 регрессий, verified, themes, внутренние ссылки и Chromium smoke проходят.</label></li>
 </ul>
-<p><strong>Готово, когда:</strong> новый сервис добавляется правкой JSON и ревью, без новой вёрстки.</p>
-<p><strong>Зависимости:</strong> этап 0, чтобы у записей была дата проверки.</p>
-<p><strong>Можно сейчас:</strong> да. Внешних сервисов не нужно, вся работа внутри сборки.</p>
-<p><strong>Порядок:</strong> схема и валидатор → генератор → миграция по одной странице (первой — WhatsApp) → остальные. Пункты переносятся дословно, diff сверяется: миграция не должна терять текст.</p>
-<p><strong>Сделано:</strong> схема, генератор и каталог; 15 сервисов, 156 пунктов — 4 мессенджера, 5 платформ, 3 менеджера паролей, почта, браузер, роутер. Этап закрыт.</p>
+<p><strong>Готово, когда:</strong> нет битых внутренних ссылок; перестановка пунктов не меняет смысл сохранённых отметок; чистая сборка не даёт diff; сборка и проверки verified, themes и links проходят в CI; документы не противоречат реализации.</p>
 </div>
 </article>
-<article class="iteration iteration--partial" id="p-2" data-status="partial" data-search="2 личные инструменты не «читайте 100 пунктов», а «вот ваши 10».">
+<article class="iteration iteration--partial" id="p-2" data-status="partial" data-search="2 пилот how-to и пять ресурсов ">
   <header class="iteration__head">
     <span class="iteration__num">2</span>
     <div class="iteration__titles">
-      <h2>Личные инструменты</h2>
-      <p class="iteration__hypo">не «читайте 100 пунктов», а «вот ваши 10».</p>
+      <h2>Пилот How-to и пять ресурсов</h2>
     </div>
     <span class="badge badge--partial">[~] частично</span>
   </header>
   <div class="iteration__meta">
-    <span><b>Пункты</b> 1/4</span>
+    <span><b>Пункты</b> 5/6</span>
     <span><b>Источник</b> ROADMAP.md</span>
   </div>
-  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" aria-label="Готовность этапа">
-    <span style="width:25%"></span>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="83" aria-label="Готовность этапа">
+    <span style="width:83%"></span>
   </div>
-  <div class="prose"><ul class="task-list">
-<li><label><input type="checkbox" checked="" />Раздел «Семья»: телефон за 15 минут, определение устройства, пуши и обман, чек-лист для родителя. Страницы статические, из уже проверенных материалов.</label></li>
-<li><label><input type="checkbox" />Опросник: роль, профиль риска, платформы → персональный чек-лист.</label></li>
-<li><label><input type="checkbox" />Мастер инцидента: угон аккаунта, изъятие устройства, утечка, доксинг.</label></li>
-<li><label><input type="checkbox" />Всё считается в браузере; никаких аккаунтов и отправки данных.</label></li>
+  <div class="prose"><p><strong>Цель:</strong> добавить воспроизводимую практическую ценность, не превращая проект в общий каталог инструментов.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" />Есть исходные материалы по анализу приложений, стенду, мониторингу и реагированию, на которых можно строить процедуры.</label></li>
+<li><label><input type="checkbox" checked="" />Обзор <code>howto.md</code> и три руководства: связанные устройства и неизвестные сеансы; сохранение артефактов до очистки; базовая линия своего компьютера.</label></li>
+<li><label><input type="checkbox" checked="" />Пять карточек первичных ресурсов: CIS Controls v8.1, MVT, Sigma, osquery и UK NCSC Incident management.</label></li>
+<li><label><input type="checkbox" checked="" />Редакционный шаблон и правила включения ресурсов: результат, аудитория, версия, права, цена, риски, ложные срабатывания, источники и ограничения.</label></li>
+<li><label><input type="checkbox" checked="" />Понятное разделение маршрутов «читателю» и «специалисту».</label></li>
+<li><label><input type="checkbox" />Живое воспроизведение мобильных маршрутов и review процедуры артефактов профильным специалистом. Сейчас эти страницы прямо помечены как documentation-only; osquery 5.24.1 воспроизведён на Debian 13/x86_64.</label></li>
 </ul>
-<p><strong>Готово, когда:</strong> инструменты работают без JS-бэкенда, не логируют ввод и объясняют каждый пункт.</p>
-<p><strong>Зависимости:</strong> этап 1, чтобы чек-листы были данными.</p>
-<p><strong>Можно сейчас:</strong> да, после этапа 1.</p>
-<p><strong>Блокер:</strong> решён — бюджет JS поднят до 25 КБ (DESIGN §8), <code>app.js</code> 15,9 КБ укладывается с запасом. При добавлении инструментов следить за размером.</p>
+<p><strong>Готово, когда:</strong> каждое руководство проверено на названной версии; указаны результат, цена, риски, ложные срабатывания и источники; всё работает без JavaScript и внешних API; реальных персональных артефактов нет. Пять ресурсов не представлены как безусловные рекомендации к установке.</p>
 </div>
 </article>
-<article class="iteration iteration--partial" id="p-3" data-status="partial" data-search="3 утечки помочь проверить себя, не становясь хранилищем чужих данных.">
+<article class="iteration iteration--planned" id="p-3" data-status="planned" data-search="3 schema v2: доверие как свойство данных ">
   <header class="iteration__head">
     <span class="iteration__num">3</span>
     <div class="iteration__titles">
-      <h2>Утечки</h2>
-      <p class="iteration__hypo">помочь проверить себя, не становясь хранилищем чужих данных.</p>
-    </div>
-    <span class="badge badge--partial">[~] частично</span>
-  </header>
-  <div class="iteration__meta">
-    <span><b>Пункты</b> 1/3</span>
-    <span><b>Источник</b> ROADMAP.md</span>
-  </div>
-  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" aria-label="Готовность этапа">
-    <span style="width:33%"></span>
-  </div>
-  <div class="prose"><ul class="task-list">
-<li><label><input type="checkbox" checked="" />Страница «Проверка утечек»: HIBP, Pwned Passwords, Mozilla Monitor, Password Checkup — ссылками, без форм и запросов.</label></li>
-<li><label><input type="checkbox" />Политика: не хранить пароли, не публиковать дампы, не перепродавать доступ.</label></li>
-<li><label><input type="checkbox" />Юридическая проверка текста про чужие данные (152-ФЗ).</label></li>
-</ul>
-<p><strong>Готово, когда:</strong> читатель может проверить себя по ссылкам, а сайт ничего не собирает и не отправляет.</p>
-<p><strong>Зависимости:</strong> нет.</p>
-<p><strong>Решено:</strong> отправка данных из инструментов не делается — ни виджет, ни CLI с внешним API. Это подрывает доверие: гарантий, что сторонний сервис или репозиторий не сохранит ввод, у статического сайта нет. Проверки — только ссылками.</p>
-<p><strong>Не планируется:</strong> мониторинг домена — требует сервера и обработки чужих данных.</p>
-</div>
-</article>
-<article class="iteration iteration--planned" id="p-4" data-status="planned" data-search="4 распространение ">
-  <header class="iteration__head">
-    <span class="iteration__num">4</span>
-    <div class="iteration__titles">
-      <h2>Распространение</h2>
-      
+      <h2>Schema v2: доверие как свойство данных</h2>
     </div>
     <span class="badge badge--planned">[ ] план</span>
   </header>
   <div class="iteration__meta">
-    <span><b>Пункты</b> 0/5</span>
+    <span><b>Пункты</b> 0/4</span>
     <span><b>Источник</b> ROADMAP.md</span>
   </div>
   <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Готовность этапа">
     <span style="width:0%"></span>
   </div>
-  <div class="prose"><ul class="task-list">
-<li><label><input type="checkbox" />Английская версия ключевых страниц.</label></li>
-<li><label><input type="checkbox" />Партнёрства: Access Now, CPJ, Front Line Defenders, локальные НКО.</label></li>
-<li><label><input type="checkbox" />Публичные JSON-датасеты: сравнение мессенджеров, CVE, чек-листы.</label></li>
-<li><label><input type="checkbox" />CITATION.cff и правила переиспользования.</label></li>
-<li><label><input type="checkbox" />Регулярный обзор раз в квартал.</label></li>
+  <div class="prose"><p><strong>Цель:</strong> сделать каталог проверяемым и подготовить данные, необходимые для персонализации.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Добавить к уже существующим стабильным ID угрозу, профиль, цену действия, версию/условия, уверенность и источники.</label></li>
+<li><label><input type="checkbox" />Сначала расширить до Schema v2 127 пунктов девяти основных сервисов, затем остальные записи, не теряя текст и не меняя постоянные ID.</label></li>
+<li><label><input type="checkbox" />Проверять даты, обязательные поля и сам <code>services.json</code> валидатором.</label></li>
+<li><label><input type="checkbox" />Публиковать предупреждения о риске потери данных для всех профилей.</label></li>
 </ul>
-<p><strong>Готово, когда:</strong> материалы можно цитировать и переиспользовать по понятной лицензии, есть внешние читатели и партнёры.</p>
-<p><strong>Дёшево сейчас:</strong> <code>CITATION.cff</code> и публичные JSON-датасеты — данные уже есть, нужны схема и стабильные URL.</p>
-<p><strong>Дорого:</strong> английская версия — около 25 страниц, плюс переключатель языка и <code>hreflang</code> в сборке. Начинать с ключевых страниц.</p>
-<p><strong>Не код:</strong> партнёрства и квартальный обзор. Обзор уже поддержан <code>tools/check_verified.py</code> — он показывает просроченные даты.</p>
+<p><strong>Готово, когда:</strong> валидатор отклоняет неполные записи; каждый пункт P0 имеет источник, версию/условия, цену и дату; миграция не теряет текст. Публичная JSON-схема появляется после стабилизации модели, а не до неё.</p>
+<p><strong>Зависимость:</strong> интеграция первой волны. Расширение записей до Schema v2 — отдельный следующий этап; уже реализованные постоянные ID и перенос состояния в localStorage сохраняются.</p>
+</div>
+</article>
+<article class="iteration iteration--partial" id="p-4" data-status="partial" data-search="4 задачевая навигация и сдержанный инженерный дизайн ">
+  <header class="iteration__head">
+    <span class="iteration__num">4</span>
+    <div class="iteration__titles">
+      <h2>Задачевая навигация и сдержанный инженерный дизайн</h2>
+    </div>
+    <span class="badge badge--partial">[~] частично</span>
+  </header>
+  <div class="iteration__meta">
+    <span><b>Пункты</b> 1/6</span>
+    <span><b>Источник</b> ROADMAP.md</span>
+  </div>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17" aria-label="Готовность этапа">
+    <span style="width:17%"></span>
+  </div>
+  <div class="prose"><p><strong>Цель:</strong> помочь выбрать маршрут по задаче, сохранив статическую архитектуру и существующие URL.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Три основных входа: «Защититься», «Разобраться в рисках», «Реагировать».</label></li>
+<li><label><input type="checkbox" checked="" />Отдельная группа How-to в сайдбаре и карточки на главной — реализовано в первой волне.</label></li>
+<li><label><input type="checkbox" />Уточнить общую задачевую навигацию и выделить материалы лаборатории без перегрузки сайдбара.</label></li>
+<li><label><input type="checkbox" />Убрать настройки тем с первого места навигации и связать единый roadmap с дизайном вики.</label></li>
+<li><label><input type="checkbox" />Взять существующую тему «Хай-тек» (<code>tokens-05.css</code>) основой визуального направления, не добавляя седьмую тему.</label></li>
+<li><label><input type="checkbox" />Проверить контраст, touch-цели, печать, reduced motion и ширины 320/768/desktop.</label></li>
+</ul>
+<p><strong>Готово, когда:</strong> основные сценарии доступны с главной за один переход; старые URL сохранены; проверки доступности пройдены; новых зависимостей нет. Главная остаётся рабочим радаром действий, а не маркетинговым hero.</p>
+<p><strong>Зависимость:</strong> интеграция первой волны; визуальный редизайн всех шести тем одновременно не планируется.</p>
+</div>
+</article>
+<article class="iteration iteration--planned" id="p-5" data-status="planned" data-search="5 персональные сценарии после готовности данных ">
+  <header class="iteration__head">
+    <span class="iteration__num">5</span>
+    <div class="iteration__titles">
+      <h2>Персональные сценарии после готовности данных</h2>
+    </div>
+    <span class="badge badge--planned">[ ] план</span>
+  </header>
+  <div class="iteration__meta">
+    <span><b>Пункты</b> 0/4</span>
+    <span><b>Источник</b> ROADMAP.md</span>
+  </div>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Готовность этапа">
+    <span style="width:0%"></span>
+  </div>
+  <div class="prose"><p><strong>Цель:</strong> вместо общего каталога давать объяснимый набор действий без передачи ответов пользователя.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Опросник: роль, профиль риска и устройства → персональный чек-лист.</label></li>
+<li><label><input type="checkbox" />Мастер инцидента — только после расширения и проверки плейбуков.</label></li>
+<li><label><input type="checkbox" />Детерминированные тестовые наборы и объяснение причины каждого рекомендованного пункта.</label></li>
+<li><label><input type="checkbox" />Обычные чек-листы остаются доступны без JavaScript; внешних запросов и передачи ответов нет.</label></li>
+</ul>
+<p><strong>Готово, когда:</strong> результаты детерминированы, каждый пункт объясняет причину, сайт ничего не отправляет, а отказ JavaScript не закрывает базовые материалы.</p>
+<p><strong>Зависимость:</strong> этап 3 до начала опросника; расширенные и проверенные плейбуки до мастера инцидента.</p>
 </div>
 </article>
         <section id="x-0" class="panel">
         <h2 class="panel__title">Рамки</h2>
         <div class="prose"><ul>
+<li>Основная аудитория — обычные русскоязычные читатели. Материалы для специалистов должны быть явно отделены от базовых защитных маршрутов.</li>
 <li>Статический сайт на GitHub Pages, без сервера, аккаунтов и аналитики.</li>
 <li>Каждое утверждение — с источником, датой и уровнем уверенности.</li>
 <li>Автоматика собирает черновики; публикует человек после проверки.</li>
 <li>Материал защитный: без инструкций по атакам и без чужих персональных данных.</li>
+<li>Статичность, офлайн-чтение, печать и отсутствие передачи пользовательских данных сохраняются на всех этапах.</li>
 </ul>
 </div>
       </section>
 <section id="x-1" class="panel">
         <h2 class="panel__title">Три оси</h2>
         <div class="prose"><ol type="1">
-<li><strong>Источники</strong> — что мониторим.</li>
-<li><strong>Покрытие</strong> — какие сервисы и платформы описываем.</li>
-<li><strong>Пользователь</strong> — что он может сделать сам: чек-лист, сценарий, проверка.</li>
+<li><strong>Источники</strong> — что мониторим и как подтверждаем.</li>
+<li><strong>Покрытие</strong> — какие сервисы, платформы и задачи описываем.</li>
+<li><strong>Пользователь</strong> — что читатель может сделать сам: чек-лист, сценарий, проверка.</li>
 </ol>
 </div>
       </section>
 <section id="x-2" class="panel">
-        <h2 class="panel__title">Метрики</h2>
-        <div class="prose"><div class="table-scroll"><table>
+        <h2 class="panel__title">Итоги прежнего плана</h2>
+        <div class="prose"><p>Эти записи сохраняют историю этапов 0–4 прежней редакции. Новые пять этапов выше задают порядок дальнейшей работы, а не переписывают уже достигнутое.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Прежний этап</th>
+<th>Подтверждённый итог</th>
+<th>Что остаётся или куда перенесено</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0. База доверия</td>
+<td>Даты проверки, «Здоровье источников», Atom, проверка ссылок в CI, Issue «Новый источник», лицензии</td>
+<td>Технические дефекты доверия и чистая сборка — этап 1</td>
+</tr>
+<tr class="even">
+<td>1. Каталог сервисов</td>
+<td>Схема, генератор, миграция без потери текста; 15 сервисов и 156 пунктов</td>
+<td>Расширенная модель данных — этап 3</td>
+</tr>
+<tr class="odd">
+<td>2. Личные инструменты</td>
+<td>Статический раздел «Семья» готов</td>
+<td>Опросник и мастер инцидента не реализованы и перенесены на этап 5</td>
+</tr>
+<tr class="even">
+<td>3. Утечки</td>
+<td>Страница HIBP, Pwned Passwords, Mozilla Monitor и Password Checkup работает ссылками, без форм и запросов</td>
+<td>Политика работы с чужими данными и юридическая проверка по 152-ФЗ остаются открытыми</td>
+</tr>
+<tr class="odd">
+<td>4. Распространение</td>
+<td><code>CITATION.cff</code> и правила переиспользования готовы</td>
+<td>Английская версия, партнёрства и регулярный квартальный обзор не отмечены как выполненные; публичные JSON — после стабильной схемы</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+      </section>
+<section id="x-3" class="panel">
+        <h2 class="panel__title">Принятые и открытые решения</h2>
+        <div class="prose"><ol type="1">
+<li><strong>Аудитория — решено:</strong> обычный русскоязычный читатель первичен; журналисты, активисты и специалисты получают отдельно обозначенные материалы, а не другой основной маршрут.</li>
+<li><strong>Лицензия — решено:</strong> тексты CC BY-SA 4.0, код MIT.</li>
+<li><strong>Внешний API в клиентских инструментах, включая HIBP, — решено:</strong> нет. Инструменты ничего не отправляют; проверки утечек выполняются только ссылками. Это решение больше не является блокером следующих этапов.</li>
+<li><strong>Бюджет JavaScript — решено:</strong> предел 25 КиБ. При добавлении инструментов размер проверяется заново.</li>
+<li><strong>Юридическая рамка для утечек — открыто:</strong> нужна проверка текста о чужих данных и политики, запрещающей хранить пароли, публиковать дампы и перепродавать доступ.</li>
+<li><strong>Мониторинг домена — не планируется:</strong> он требует сервера и обработки чужих данных.</li>
+</ol>
+</div>
+      </section>
+<section id="x-4" class="panel">
+        <h2 class="panel__title">Контрольные ориентиры</h2>
+        <div class="prose"><p>Это цели для проверки, а не заявление об уже достигнутых значениях.</p>
+<div class="table-scroll"><table>
 <thead>
 <tr class="header">
 <th>Метрика</th>
@@ -1425,29 +1480,18 @@ td code, th code { word-break: break-word; }
 </table></div>
 </div>
       </section>
-<section id="x-3" class="panel">
-        <h2 class="panel__title">Решения, которые нужны</h2>
-        <div class="prose"><ol type="1">
-<li>Главная аудитория: обычный пользователь или журналист/активист.</li>
-<li><del>Лицензия и правила переиспользования.</del> Решено: тексты CC BY-SA 4.0, код MIT.</li>
-<li><del>Допустим ли внешний API в клиентских инструментах (HIBP) и как это маркировать.</del> Решено: нет. Инструменты ничего не отправляют; проверки — только ссылками.</li>
-<li>Юридическая рамка для утечек.</li>
-<li><del>Бюджет JS: поднять предел или разнести скрипты.</del> Решено: предел 25 КБ.</li>
-</ol>
-</div>
-      </section>
-<section id="x-4" class="panel">
-        <h2 class="panel__title">Следующий шаг</h2>
-        <div class="prose"><p>Этап 2: опросник и мастер инцидента. Перед началом нужно решение №3 — про внешний API HIBP. Бюджет JS поднят до 25 КБ, места хватает.</p>
-</div>
-      </section>
 <section id="x-5" class="panel">
+        <h2 class="panel__title">Следующий шаг</h2>
+        <div class="prose"><p>Проверить workflow в GitHub Actions после коммита и завершить живые проверки, оставленные в этапе 2. Затем начать вторую волну: Schema v2 и задачевую навигацию с сдержанным визуальным уточнением. Реализация первой волны в рабочей ветке не означает merge или публикацию.</p>
+</div>
+      </section>
+<section id="x-6" class="panel">
         <h2 class="panel__title">См. также</h2>
         <div class="prose"><ul>
-<li><a href="GOAL.md">GOAL.md</a> — зачем проект и критерий готовности страницы.</li>
-<li><a href="VISION.md">VISION.md</a> — долгосрочная картина.</li>
-<li><a href="DESIGN.md">DESIGN.md</a> — правила оформления.</li>
-<li><a href="CONTRIBUTING.md">CONTRIBUTING.md</a> — как участвовать.</li>
+<li><a href="https://github.com/metapeka/radar/blob/master/GOAL.md">GOAL.md</a> — зачем проект и критерий готовности страницы.</li>
+<li><a href="https://github.com/metapeka/radar/blob/master/VISION.md">VISION.md</a> — долгосрочная картина.</li>
+<li><a href="https://github.com/metapeka/radar/blob/master/DESIGN.md">DESIGN.md</a> — правила оформления.</li>
+<li><a href="https://github.com/metapeka/radar/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> — как участвовать.</li>
 </ul>
 </div>
       </section>
@@ -1504,6 +1548,16 @@ td code, th code { word-break: break-word; }
       const open = folds.some((fold) => !fold.open);
       folds.forEach((fold) => { fold.open = open; });
       expand.textContent = open ? "Свернуть журналы" : "Раскрыть журналы";
+    });
+
+    let printFolds = [];
+    window.addEventListener("beforeprint", () => {
+      printFolds = [...document.querySelectorAll("details.fold")].filter((fold) => !fold.open);
+      printFolds.forEach((fold) => { fold.open = true; });
+    });
+    window.addEventListener("afterprint", () => {
+      printFolds.forEach((fold) => { fold.open = false; });
+      printFolds = [];
     });
 
     const observer = new IntersectionObserver((entries) => {

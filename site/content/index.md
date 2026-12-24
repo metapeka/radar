@@ -13,6 +13,8 @@
   <a class="card" href="digest.html"><b>Сводка</b><span>Что изменилось за неделю и что делать</span></a>
   <a class="card" href="comparison.html"><b>Сравнение</b><span>Кто читает, что отдаёт, свежие CVE</span></a>
   <a class="card" href="incident-response.html"><b>Реагирование</b><span>Что делать в первые 30 минут</span></a>
+  <a class="card" href="howto.html"><b>How-to</b><span>Сеансы, артефакты и базовая линия своего компьютера</span></a>
+  <a class="card" href="resources.html"><b>Проверенные ресурсы</b><span>Пять инструментов и руководств с версиями и ограничениями</span></a>
 </div>
 
 <!--changelog-->

@@ -137,6 +137,12 @@ https://metapeka.github.io/radar/<slug>.html
 <li><a href="app-analysis.html">Анализ приложений</a> · <a href="lab-bench.html">Стенд</a><br><small>что клиент отправляет на самом деле</small></li>
 </ul>
 </div>
+<div>
+<h3>How-to</h3>
+<ul>
+<li><a href="howto.html">Обзор задач</a><br><small>как выбрать защитный маршрут</small></li>
+<li><a href="howto-sessions.html">Связанные устройства</a> · <a href="howto-artifacts.html">Сохранение артефактов</a><br><small>сеансы и действия до очистки</small></li>
+<li><a href="howto-baseline.html">Базовая линия ПК</a> · <a href="resources.html">Проверенные ресурсы</a><br><small>локальное сравнение и пять отобранных источников</small></li>
 </div>
 
 ## См. также

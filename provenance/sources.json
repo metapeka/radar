@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-24",
   "note": "Публичный манифест источников. Полные снапшоты лежат в provenance/.private/ и не коммитятся. Хеш фиксирует, что именно мы видели; он не доказывает авторство источника.",
   "sources": [
     {
@@ -322,6 +322,420 @@
           "bytes": 15290,
           "sha256": "ff656c49ad9798493799f9fcffd86159cd25f1187d6590932bb17a42e994684f",
           "path": "provenance/.private/signal-security-2026-11-30-20261130T022439Z.html"
+        }
+      ]
+    },
+    {
+      "id": "whatsapp-linked-devices",
+      "url": "https://faq.whatsapp.com/378279804439436",
+      "title": "About linked devices",
+      "author": null,
+      "publisher": "WhatsApp",
+      "published": "2026-12-24",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Просмотр и завершение связанного устройства на основном телефоне; документ обновляется, дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:28:45Z",
+          "status": 200,
+          "content_type": "text/html; charset=\"utf-8\"",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 1524828,
+          "sha256": "1adff7d3e5b50115c9e17faccf5d82702d5e3fb76a774159514db3de056e7da7",
+          "path": "provenance/.private/whatsapp-linked-devices-20261224T012845Z.html"
+        }
+      ]
+    },
+    {
+      "id": "whatsapp-account-recovery",
+      "url": "https://faq.whatsapp.com/1131652977717250",
+      "title": "How to recover a compromised account",
+      "author": null,
+      "publisher": "WhatsApp",
+      "published": "2026-12-24",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Повторная регистрация номера и оговорка об ожидании при неизвестном PIN двухшаговой проверки; дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:28:47Z",
+          "status": 200,
+          "content_type": "text/html; charset=\"utf-8\"",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 1460597,
+          "sha256": "67a44a4f9527762a03f67bc40e39720eed96c47e07725730ddc68e81e8a1ea83",
+          "path": "provenance/.private/whatsapp-account-recovery-20261224T012847Z.html"
+        }
+      ]
+    },
+    {
+      "id": "telegram-faq-sessions",
+      "url": "https://telegram.org/faq#your-account",
+      "title": "Telegram FAQ — Your account / active sessions",
+      "author": null,
+      "publisher": "Telegram",
+      "published": "2026-12-24",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Разделы об активных сеансах и завершении сессий; дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:28:49Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 171383,
+          "sha256": "dce5c62b07fce12ae6ba69d6280d52156e6176e72cc54bee055f69260e65a6a2",
+          "path": "provenance/.private/telegram-faq-sessions-20261224T012849Z.html"
+        }
+      ]
+    },
+    {
+      "id": "signal-unlink-devices",
+      "url": "https://support.signal.org/hc/en-us/articles/360007321111-Unlinking-devices",
+      "title": "Unlinking devices",
+      "author": null,
+      "publisher": "Signal",
+      "published": "2026-12-24",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Путь Settings → Linked devices → выбор клиента → Unlink; дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:28:50Z",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 5576,
+          "sha256": "2f36e0328e8db9ab9d78fcdc6173b4b62475f245ce7cf1995834ac317422fe12",
+          "path": "provenance/.private/signal-unlink-devices-20261224T012850Z.html"
+        }
+      ]
+    },
+    {
+      "id": "signal-pin",
+      "url": "https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN",
+      "title": "Signal PIN",
+      "author": null,
+      "publisher": "Signal",
+      "published": "2026-12-24",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Registration lock и ограничения восстановления при утрате PIN; дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:28:51Z",
+          "status": 403,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 5545,
+          "sha256": "34a28bb6392c134d1fb3b466a0c650d077508c210976aadff11b3f4c2495ed45",
+          "path": "provenance/.private/signal-pin-20261224T012851Z.html"
+        }
+      ]
+    },
+    {
+      "id": "nist-sp-800-86",
+      "url": "https://csrc.nist.gov/pubs/sp/800/86/final",
+      "title": "SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
+      "author": "Karen Kent, Suzanne Chevalier, Tim Grance, Hung Dang",
+      "publisher": "NIST",
+      "published": "2006-08-01",
+      "kind": "standard",
+      "lang": "en",
+      "note": "Методические основы сохранения и обработки цифровых доказательств; для современной платформенной процедуры нужен профильный специалист.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:28:53Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 45957,
+          "sha256": "5385f4135736e16cbad75ba4f941e811c690cbc70565351467c2ad73c6c2d8d1",
+          "path": "provenance/.private/nist-sp-800-86-20261224T012853Z.html"
+        }
+      ]
+    },
+    {
+      "id": "ncsc-incident-management",
+      "url": "https://www.ncsc.gov.uk/collection/incident-management",
+      "title": "Incident management",
+      "author": null,
+      "publisher": "UK National Cyber Security Centre",
+      "published": "2026-12-24",
+      "kind": "guidance-collection",
+      "lang": "en",
+      "note": "Подготовка, управление и развитие способности реагирования; дата — дата сверки постоянно обновляемой коллекции.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:28:55Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": "Mon, 21 Dec 2026 10:20:02 GMT",
+          "bytes": 235063,
+          "sha256": "9d5429c435290a21559d60f3506b1146bcf008461d80c8ab56c5c58d6e7dd0ba",
+          "path": "provenance/.private/ncsc-incident-management-20261224T012855Z.html"
+        }
+      ]
+    },
+    {
+      "id": "ncsc-website-terms",
+      "url": "https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions",
+      "title": "Terms & conditions",
+      "author": null,
+      "publisher": "UK National Cyber Security Centre",
+      "published": "2026-04-13",
+      "kind": "license-terms",
+      "lang": "en",
+      "note": "Crown copyright, повторное использование по Open Government Licence v3.0, исключения для сторонних материалов и логотипов.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:28:56Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": "Fri, 18 Dec 2026 09:45:18 GMT",
+          "bytes": 228312,
+          "sha256": "d77f15f4b08c0959569c1367f42ae2c6672e2d4acf7acf4f33d87ddf2cf272ac",
+          "path": "provenance/.private/ncsc-website-terms-20261224T012856Z.html"
+        }
+      ]
+    },
+    {
+      "id": "cis-controls-v8-1",
+      "url": "https://www.cisecurity.org/controls/v8-1",
+      "title": "CIS Critical Security Controls Version 8.1",
+      "author": null,
+      "publisher": "Center for Internet Security",
+      "published": "2024-06-24",
+      "kind": "standard",
+      "lang": "en",
+      "note": "Официальная страница v8.1: приоритизированные Controls и Safeguards; условия повторного использования требуют отдельной проверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:28:58Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 307138,
+          "sha256": "dd7a85dee9f088cff55ccf83f11286af328071104e7b0850eef56899a370e286",
+          "path": "provenance/.private/cis-controls-v8-1-20261224T012858Z.html"
+        }
+      ]
+    },
+    {
+      "id": "mvt-project-v2026-12-17",
+      "url": "https://github.com/mvt-project/mvt/releases/tag/v2026.12.17",
+      "title": "MVT v2026.12.17",
+      "author": "MVT Project",
+      "publisher": "MVT Project / GitHub",
+      "published": "2026-12-17",
+      "kind": "release",
+      "lang": "en",
+      "note": "Актуальный стабильный релиз на дату сверки; MVT предназначен для согласованного форензик-анализа Android и iOS.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:29:00Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"3320df3e49d00d1c28c47724fcd4d667\"",
+          "last_modified": null,
+          "bytes": 160307,
+          "sha256": "43d00ce3998204f9ba2df149f4a610b334e1f0465e1de400fc710828c612c730",
+          "path": "provenance/.private/mvt-project-v2026-12-17-20261224T012900Z.html"
+        }
+      ]
+    },
+    {
+      "id": "mvt-docs",
+      "url": "https://mvt-docs.readthedocs.io/",
+      "title": "Mobile Verification Toolkit Documentation",
+      "author": "MVT Project",
+      "publisher": "MVT Project / Read the Docs",
+      "published": "2026-12-24",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Официальные требования, установка и сценарии Android/iOS; дата — дата сверки документации.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:29:02Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"4737bef39eeec8df184e012f7d52d69b\"",
+          "last_modified": "Thu, 17 Apr 2025 13:17:50 GMT",
+          "bytes": 6833,
+          "sha256": "1aa2f21286429af238bc22c4e43822d9fce6c2a4b958eab77567c1dd9a30e968",
+          "path": "provenance/.private/mvt-docs-20261224T012902Z.html"
+        }
+      ]
+    },
+    {
+      "id": "mvt-license-v2026-12-17",
+      "url": "https://github.com/mvt-project/mvt/blob/v2026.12.17/LICENSE",
+      "title": "MVT License 1.1",
+      "author": "MVT Project",
+      "publisher": "MVT Project / GitHub",
+      "published": "2026-12-17",
+      "kind": "license",
+      "lang": "en",
+      "note": "Собственная MVT License 1.1, а не generic MIT/Apache: перераспространение и производные требуют чтения полных условий.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:29:04Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"4663aec8b35438f239c435f2340d0204\"",
+          "last_modified": null,
+          "bytes": 338824,
+          "sha256": "992aa81f658a25fca48a807b9e6c98e8c88d10769883dd5424d47ff37dec5c32",
+          "path": "provenance/.private/mvt-license-v2026-12-17-20261224T012904Z.html"
+        }
+      ]
+    },
+    {
+      "id": "sigma-release-r2026-07-01",
+      "url": "https://github.com/SigmaHQ/sigma/releases/tag/r2026-07-01",
+      "title": "Sigma Release r2026-07-01",
+      "author": "SigmaHQ",
+      "publisher": "SigmaHQ / GitHub",
+      "published": "2026-07-09",
+      "kind": "release",
+      "lang": "en",
+      "note": "Последний tagged release набора правил на дату сверки; это не готовая SIEM и не самостоятельный сборщик журналов.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:29:05Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"0bd83ed84258e74798c74f150a4917b3\"",
+          "last_modified": null,
+          "bytes": 191525,
+          "sha256": "defef2ad7dd47281ff8bc3974043be2dc875ea1b12b31445642c2a59a3c05047",
+          "path": "provenance/.private/sigma-release-r2026-07-01-20261224T012905Z.html"
+        }
+      ]
+    },
+    {
+      "id": "sigma-docs",
+      "url": "https://sigmahq.io/docs/",
+      "title": "Sigma Detection Format Documentation",
+      "author": "SigmaHQ",
+      "publisher": "SigmaHQ",
+      "published": "2026-12-24",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Формат правил, pipelines и backends; дата — дата сверки документации.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:29:07Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "\"6b2237f7-b884\"",
+          "last_modified": "Wed, 16 Dec 2026 07:04:23 GMT",
+          "bytes": 47236,
+          "sha256": "ac7436f945c2e836e6735726edcd01e380faa14b185065e016297dc1ccbf469f",
+          "path": "provenance/.private/sigma-docs-20261224T012907Z.html"
+        }
+      ]
+    },
+    {
+      "id": "sigma-license-r2026-07-01",
+      "url": "https://github.com/SigmaHQ/sigma/blob/r2026-07-01/LICENSE",
+      "title": "Sigma repository licenses",
+      "author": "SigmaHQ",
+      "publisher": "SigmaHQ / GitHub",
+      "published": "2026-07-09",
+      "kind": "license",
+      "lang": "en",
+      "note": "Правила — Detection Rule License 1.1; спецификация и логотип указаны отдельно как public domain.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:29:09Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"fed93ae30048ff87012ae1862068e6ab\"",
+          "last_modified": null,
+          "bytes": 174529,
+          "sha256": "114cd9c8a49969de64b7b85dc063ecf012f5ccfb4033dea1cb9642e91ce1f397",
+          "path": "provenance/.private/sigma-license-r2026-07-01-20261224T012909Z.html"
+        }
+      ]
+    },
+    {
+      "id": "osquery-shell-docs",
+      "url": "https://osquery.readthedocs.io/en/stable/introduction/using-osqueryi/",
+      "title": "osqueryi (shell)",
+      "author": "osquery contributors",
+      "publisher": "osquery / Read the Docs",
+      "published": "2026-12-24",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Разовые интерактивные запросы и отделение shell от osqueryd; дата — дата сверки документации.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:29:10Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"72398f293070b49e7619b218492f2972\"",
+          "last_modified": "Wed, 08 May 2024 00:13:58 GMT",
+          "bytes": 15417,
+          "sha256": "0b8c977379b9a23ec43fa3172907525ce3d95a5bc5d1d69543d34d06400c1c2f",
+          "path": "provenance/.private/osquery-shell-docs-20261224T012910Z.html"
+        }
+      ]
+    },
+    {
+      "id": "osquery-release-5-24-1",
+      "url": "https://github.com/osquery/osquery/releases/tag/5.24.1",
+      "title": "osquery 5.24.1",
+      "author": "osquery contributors",
+      "publisher": "osquery / GitHub",
+      "published": "2026-10-29",
+      "kind": "release",
+      "lang": "en",
+      "note": "Актуальный стабильный релиз и официальные пакеты Linux/macOS/Windows на дату сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:29:12Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"4a7e514a5ba1840fff5543d80c5049dc\"",
+          "last_modified": null,
+          "bytes": 155278,
+          "sha256": "bc00accdca0a14f9783b19f3ec205f8f1bf22017888b86fe62136e84f83cf4f4",
+          "path": "provenance/.private/osquery-release-5-24-1-20261224T012912Z.html"
+        }
+      ]
+    },
+    {
+      "id": "osquery-license-5-24-1",
+      "url": "https://github.com/osquery/osquery/blob/5.24.1/LICENSE",
+      "title": "osquery LICENSE — Apache-2.0 OR GPL-2.0-only",
+      "author": "osquery contributors",
+      "publisher": "osquery / GitHub",
+      "published": "2026-10-29",
+      "kind": "license",
+      "lang": "en",
+      "note": "Пользователь выбирает Apache-2.0 или GPL-2.0-only; нужно соблюдать условия выбранной лицензии.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-24T01:29:13Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"8e7f29f51be997e15038554fd4e658f0\"",
+          "last_modified": null,
+          "bytes": 173606,
+          "sha256": "011086048dbb7259130662f5c2f57cca52ba83ca8736ed501ea0a428c1401194",
+          "path": "provenance/.private/osquery-license-5-24-1-20261224T012913Z.html"
         }
       ]
     }

@@ -81,7 +81,7 @@ mvt-ios check-backup --iocs malware.stix2 ./decrypted
 
 ## Чек-лист
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/ios.html) <!--services:ios-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/ios.html) <!--services:ios-->
 
 ## Мессенджеры на iOS
 

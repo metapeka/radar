@@ -5,9 +5,10 @@ import hashlib
 import html
 import json
 import re
+import shutil
 import subprocess
 import pathlib
-import time
+from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -17,14 +18,16 @@ NAV = [
     ("Начало", [("index", "Радар"), ("services", "Каталог сервисов"), ("about", "О проекте"),
                 ("threat-model", "Модель угроз"),
                 ("methodology", "Методика"), ("sources", "Здоровье источников"),
-                ("charts", "Данные"), ("digest", "Сводка"), ("updates", "Обновления"),
-                ("styleguide", "Элементы")]),
+                ("charts", "Данные"), ("digest", "Сводка"), ("updates", "Обновления")]),
     ("Мессенджеры", [("comparison", "Сравнение"), ("whatsapp", "WhatsApp"), ("telegram", "Telegram"),
                      ("signal", "Signal"), ("max", "MAX"), ("max-research", "MAX: разбор")]),
     ("Платформы", [("macos", "macOS"), ("windows", "Windows"), ("linux", "Linux"),
                    ("ios", "iOS"), ("android", "Android")]),
     ("Семья", [("fam-phone", "Телефон за 15 минут"), ("fam-detect", "Какой у меня телефон"),
                ("push", "Пуши и обман"), ("fam-parent", "Чек-лист для родителя")]),
+    ("How-to", [("howto", "Обзор задач"), ("howto-sessions", "Связанные устройства"),
+                ("howto-artifacts", "Сохранение артефактов"), ("howto-baseline", "Базовая линия ПК"),
+                ("resources", "Проверенные ресурсы")]),
     ("Практика", [("network", "Сеть и периметр"), ("monitoring", "Мониторинг"),
                   ("passwords", "Менеджеры паролей"), ("breaches", "Проверка утечек"),
                   ("mail", "Почта"),
@@ -35,6 +38,8 @@ NAV = [
 ]
 
 FLAT = [(slug, label, group) for group, pages in NAV for slug, label in pages]
+AUTHOR_PAGES = [("styleguide", "Элементы", "Для редакторов")]
+PAGES = FLAT + AUTHOR_PAGES
 
 CALL_NOTES = {"note": "Контекст", "warning": "Важно", "ok": "Проверено", "myth": "Миф"}
 MESSENGERS = {"WhatsApp", "Telegram", "Signal", "MAX"}
@@ -62,6 +67,99 @@ def plain(md: str) -> str:
     s = re.sub(r"[#>*_|]", " ", s)
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def annotate_checkboxes(md: str, slug: str) -> str:
+    """Даёт обычным task list ID по тексту; сервисы уже имеют явный ID."""
+    task = re.compile(r"^(\s*[-*+]\s+\[[ xX]\]\s+)")
+    out = []
+    for line in md.splitlines():
+        match = task.match(line)
+        if match and "<!--check-id:" not in line:
+            label = plain(line[match.end():])
+            digest = hashlib.sha256(label.encode("utf-8")).hexdigest()[:16]
+            line = match.group(1) + f"<!--check-id:{slug}-task-{digest}-->" + line[match.end():]
+        out.append(line)
+    return "\n".join(out) + ("\n" if md.endswith("\n") else "")
+
+
+def render_check_id(match: re.Match) -> str:
+    action_id = match.group(1)
+    return f'<input type="checkbox" id="check-{action_id}" data-check-id="{action_id}" />'
+
+
+def render_checkbox_ids(body_html: str) -> str:
+    """Переносит комментарии-маркеры из pandoc на сами input."""
+    body_html = re.sub(
+        r'<input type="checkbox"\s*/>\s*<!--check-id:([a-z0-9-]+)-->',
+        render_check_id, body_html,
+    )
+    if "<!--check-id:" in body_html:
+        raise SystemExit("не удалось перенести ID на checkbox")
+    return body_html
+
+
+def page_description(md: str) -> str:
+    """Использует весь редакционный лид, не обрезая его по числу символов."""
+    sm = re.search(r"^>\s*(.+)$", md, flags=re.M)
+    return (plain(sm.group(1)) if sm else
+            "Защита личных данных и мессенджеров: практические чек-листы.")
+
+
+class TextExtractor(HTMLParser):
+    BLOCKS = {"p", "div", "li", "tr", "h1", "h2", "h3", "h4", "pre", "blockquote"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.BLOCKS:
+            self.parts.append(" ")
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+    def text(self) -> str:
+        return re.sub(r"\s+", " ", "".join(self.parts)).strip()
+
+
+def html_text(body_html: str) -> str:
+    parser = TextExtractor()
+    parser.feed(body_html)
+    return parser.text()
+
+
+def search_records(slug: str, title: str, group: str, body_html: str) -> list:
+    """Полный HTML-текст страницы и каждый h2/h3 как отдельная deep-link запись."""
+    full_text = html_text(body_html)
+    heading = re.compile(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', flags=re.S)
+    matches = list(heading.finditer(body_html))
+    records = [{"u": f"{slug}.html", "t": title, "g": group,
+                "h": [strip_tags(m.group(3)) for m in matches], "x": full_text,
+                "kind": "page"}]
+    for idx, match in enumerate(matches):
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(body_html)
+        section_text = html_text(body_html[match.start():end])
+        records.append({"u": f"{slug}.html#{match.group(2)}",
+                        "t": strip_tags(match.group(3)), "g": f"{group} · {title}",
+                        "h": [title], "x": section_text, "kind": "section"})
+    return records
+
+
+def cache_version() -> str:
+    """Детерминированный cache-buster: не зависит от времени сборки."""
+    digest = hashlib.sha256()
+    files = [SITE / "template.html", SOURCES]
+    for folder, pattern in ((SITE / "assets", "*"), (SITE / "content", "*.md"),
+                            (SITE / "data", "*.json")):
+        files.extend(p for p in folder.glob(pattern) if p.is_file())
+    for path in sorted(files, key=lambda p: str(p.relative_to(ROOT))):
+        digest.update(str(path.relative_to(ROOT)).encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()[:12]
 
 
 def transform(body: str) -> str:
@@ -243,11 +341,11 @@ def verified_badge(iso: str) -> str:
 
 def report_verified(verified: dict) -> None:
     today = datetime.date.today()
-    missing = [slug for slug, _, _ in FLAT if slug not in verified and slug not in GENERATED]
-    extra = sorted(set(verified) - set(slug for slug, _, _ in FLAT))
+    missing = [slug for slug, _, _ in PAGES if slug not in verified and slug not in GENERATED]
+    extra = sorted(set(verified) - set(slug for slug, _, _ in PAGES))
     stale = sorted(s for s, iso in verified.items()
                    if (today - datetime.date.fromisoformat(iso)).days > 90)
-    print(f"проверено: {len(verified)} из {len(FLAT) - len(GENERATED)} страниц")
+    print(f"проверено: {len(verified)} из {len(PAGES) - len(GENERATED)} страниц")
     if missing:
         print("  без даты:", ", ".join(missing))
     if extra:
@@ -259,6 +357,7 @@ def report_verified(verified: dict) -> None:
 SOURCES = ROOT / "provenance" / "sources.json"
 SERVICES = SITE / "data" / "services.json"
 GENERATED = {"sources", "services"}
+STATIC_OUTPUT = {"roadmap-board.html"}  # standalone legacy page, not produced by this builder
 KINDS = {"messenger": "мессенджер", "platform": "платформа",
          "password-manager": "менеджер паролей", "mail": "почта",
          "browser": "браузер", "router": "роутер"}
@@ -505,6 +604,7 @@ def render_feeds() -> None:
 def load_services() -> dict:
     data = json.loads(SERVICES.read_text())
     services = {}
+    action_ids = set()
     for s in data["services"]:
         slug = s.get("slug", "")
         if not slug or slug in services:
@@ -518,6 +618,13 @@ def load_services() -> dict:
         if s.get("heading_level", 3) not in {3, 4}:
             raise SystemExit(f"{SERVICES}: {slug}: heading_level должен быть 3 или 4")
         for it in s["items"]:
+            action_id = it.get("id", "")
+            if (not isinstance(action_id, str)
+                    or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", action_id)):
+                raise SystemExit(f"{SERVICES}: {slug}: неверный id пункта {action_id!r}")
+            if action_id in action_ids:
+                raise SystemExit(f"{SERVICES}: повторный id пункта {action_id!r}")
+            action_ids.add(action_id)
             if it.get("priority") not in {"P0", "P1", "P2"}:
                 raise SystemExit(f"{SERVICES}: {slug}: неверный priority {it.get('priority')!r}")
             if not str(it.get("group", "")).startswith(it["priority"]):
@@ -536,7 +643,7 @@ def checklist_md(service: dict) -> str:
             group = item["group"]
             anchor = f" {{#{service['slug']}-{item['priority'].lower()}}}" if level > 3 else ""
             out.append(f"\n{'#' * level} {group}{anchor}\n")
-        out.append(f"- [ ] {item['text']}")
+        out.append(f"- [ ] <!--check-id:{item['id']}-->{item['text']}")
     return "\n".join(out) + "\n"
 
 
@@ -609,13 +716,41 @@ def validate_profiles() -> None:
         print("профили: разметка корректна")
 
 
-def main() -> None:
+def clean_output() -> None:
+    """Удаляет результаты этой сборки, сохраняя явно перечисленные standalone-файлы."""
+    if not OUT.exists():
+        return
+    for page in OUT.glob("*.html"):
+        if page.name not in STATIC_OUTPUT:
+            page.unlink()
+    assets = OUT / "assets"
+    if assets.exists():
+        shutil.rmtree(assets)
+    for name in ("feed-updates.xml", "feed-digest.xml", ".nojekyll"):
+        (OUT / name).unlink(missing_ok=True)
+
+
+def repair_static_output() -> None:
+    """Repository-only Markdown links do not exist on GitHub Pages."""
+    board = OUT / "roadmap-board.html"
+    if not board.exists():
+        return
+    source = board.read_text(encoding="utf-8")
+    for name in ("GOAL.md", "VISION.md", "DESIGN.md", "CONTRIBUTING.md"):
+        source = source.replace(f'href="{name}"',
+                                f'href="https://github.com/metapeka/radar/blob/master/{name}"')
+    board.write_text(source, encoding="utf-8")
+
+
+def main(clean: bool = False) -> None:
+    if clean:
+        clean_output()
     validate_profiles()
     verified = load_verified()
     report_verified(verified)
     services = load_services()
     report_services(services)
-    ver = time.strftime("%y%m%d%H%M")
+    ver = cache_version()
     template = (SITE / "template.html").read_text().replace("<!--VER-->", ver)
     OUT.mkdir(exist_ok=True)
     (OUT / "assets").mkdir(exist_ok=True)
@@ -626,7 +761,7 @@ def main() -> None:
     render_charts()
 
     index = []
-    for idx, (slug, label, group) in enumerate(FLAT):
+    for idx, (slug, label, group) in enumerate(PAGES):
         if slug == "sources":
             title, desc, body_html = sources_page()
             body_md = ""
@@ -652,12 +787,10 @@ def main() -> None:
                            .replace("<!--week-->", week_block())
                            .replace("<!--changelog-->", changelog_block()))
 
-            desc = "Защита личных данных и мессенджеров: практические чек-листы."
-            sm = re.search(r"^>\s*(.+)$", body_md, flags=re.M)
-            if sm:
-                desc = plain(sm.group(1))[:180]
+            desc = page_description(body_md)
 
-            body_html = transform(pandoc(body_md))
+            body_md = annotate_checkboxes(body_md, slug)
+            body_html = render_checkbox_ids(transform(pandoc(body_md)))
         page = (template
                 .replace("<!--TITLE-->", html.escape(title))
                 .replace("<!--DESC-->", html.escape(desc, quote=True))
@@ -667,16 +800,14 @@ def main() -> None:
                 .replace("<!--VERIFIED-->", verified_badge(verified[slug]) if slug in verified else "")
                 .replace("<!--CONTENT-->", body_html)
                 .replace("<!--TOC-->", build_toc(body_html))
-                .replace("<!--PAGER-->", build_pager(idx)))
+                .replace("<!--PAGER-->", build_pager(idx) if idx < len(FLAT) else ""))
         (OUT / f"{slug}.html").write_text(page, encoding="utf-8")
 
-        heads = [strip_tags(t) for _, _, t in
-                 re.findall(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', body_html, flags=re.S)]
-        index.append({"u": f"{slug}.html", "t": title, "g": group,
-                      "h": heads,
-                      "x": (plain(body_md) if body_md else strip_tags(body_html))[:2000]})
+        if slug not in {page for page, _, _ in AUTHOR_PAGES}:
+            index.extend(search_records(slug, title, group, body_html))
 
     render_feeds()
+    repair_static_output()
 
     (OUT / "assets" / "search-index.js").write_text(
         "window.SEARCH_INDEX = " + json.dumps(index, ensure_ascii=False, separators=(",", ":")) + ";\n",
@@ -698,8 +829,14 @@ def main() -> None:
         encoding="utf-8")
 
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"собрано страниц: {len(FLAT)} → {OUT}")
+    print(f"собрано страниц: {len(PAGES)} → {OUT}")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--clean", action="store_true",
+                        help="удалить прежние результаты генератора перед сборкой")
+    args = parser.parse_args()
+    main(clean=args.clean)

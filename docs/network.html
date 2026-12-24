@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
 <script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
-<link rel="stylesheet" href="assets/style.css?v=2611300845">
-<link rel="stylesheet" href="assets/tokens-01.css?v=2611300845" data-theme-link="1">
+<link rel="stylesheet" href="assets/style.css?v=3b6d4eaef369">
+<link rel="stylesheet" href="assets/tokens-01.css?v=3b6d4eaef369" data-theme-link="1">
 <link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
 <link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
@@ -28,34 +28,35 @@
 </header>
 
 <div class="shell">
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
     <div class="profile-switch">
       <div class="nav-title">Профиль риска</div>
-      <div class="seg" role="radiogroup" aria-label="Профиль риска">
-        <button type="button" data-profile="basic" aria-pressed="true">Обычный</button>
-        <button type="button" data-profile="elevated" aria-pressed="false">Повыш.</button>
-        <button type="button" data-profile="targeted" aria-pressed="false">Целевой</button>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
       </div>
       <div class="profile-hint" aria-live="polite"></div>
     </div>
     <div class="profile-switch theme-switch">
       <div class="nav-title">Тема</div>
-      <div class="seg" role="radiogroup" aria-label="Тема оформления">
-        <button type="button" data-theme-btn="01" aria-pressed="true" title="Тема 01, Ctrl+Alt+1">01</button>
-        <button type="button" data-theme-btn="02" aria-pressed="false" title="Тема 02, Ctrl+Alt+2">02</button>
-        <button type="button" data-theme-btn="03" aria-pressed="false" title="Тема 03, Ctrl+Alt+3">03</button>
-        <button type="button" data-theme-btn="04" aria-pressed="false" title="Тема 04, Ctrl+Alt+4">04</button>
-        <button type="button" data-theme-btn="05" aria-pressed="false" title="Тема 05, Ctrl+Alt+5">05</button>
-        <button type="button" data-theme-btn="06" aria-pressed="false" title="Тема 06, Ctrl+Alt+6">06</button>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
       </div>
       <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
     </div>
-    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a><a href="styleguide.html">Элементы</a></div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
 <div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
 <div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
 <div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
 <div class="nav-group"><div class="nav-title">Практика</div><a href="network.html" class="active" aria-current="page">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div></nav>
-    <div class="sidebar-foot">Версия 0.4 · 23.11.2026</div>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
   </aside>
 
   <main id="main" class="content">
@@ -110,13 +111,13 @@
 <h2 id="роутер">Роутер</h2>
 <p>Это устройство, которое чаще всего настроено один раз и забыто на годы.</p>
 <ul class="task-list">
-<li><label><input type="checkbox" />Прошивка обновлена, автопроувepка включена.</label></li>
-<li><label><input type="checkbox" />Пароль администратора сменён (не заводской).</label></li>
-<li><label><input type="checkbox" />WPS отключён.</label></li>
-<li><label><input type="checkbox" />UPnP отключён, если не нужен.</label></li>
-<li><label><input type="checkbox" />Удалённое администрирование из интернета выключено.</label></li>
-<li><label><input type="checkbox" />Гостевая сеть для IoT и гостей.</label></li>
-<li><label><input type="checkbox" />Список подключённых устройств проверен.</label></li>
+<li><label><input type="checkbox" id="check-network-task-3cd0803ef1f57424" data-check-id="network-task-3cd0803ef1f57424" />Прошивка обновлена, автопроувepка включена.</label></li>
+<li><label><input type="checkbox" id="check-network-task-cfcf9cc428e13bff" data-check-id="network-task-cfcf9cc428e13bff" />Пароль администратора сменён (не заводской).</label></li>
+<li><label><input type="checkbox" id="check-network-task-ac5ffc6bdcce9af8" data-check-id="network-task-ac5ffc6bdcce9af8" />WPS отключён.</label></li>
+<li><label><input type="checkbox" id="check-network-task-57ac2a97eb962632" data-check-id="network-task-57ac2a97eb962632" />UPnP отключён, если не нужен.</label></li>
+<li><label><input type="checkbox" id="check-network-task-fd8ff4daa01ed952" data-check-id="network-task-fd8ff4daa01ed952" />Удалённое администрирование из интернета выключено.</label></li>
+<li><label><input type="checkbox" id="check-network-task-a6a90e364b9b1a51" data-check-id="network-task-a6a90e364b9b1a51" />Гостевая сеть для IoT и гостей.</label></li>
+<li><label><input type="checkbox" id="check-network-task-1fe8e09ae06af39e" data-check-id="network-task-1fe8e09ae06af39e" />Список подключённых устройств проверен.</label></li>
 </ul>
 <h2 id="dns">DNS</h2>
 <p>DNS видит, к каким доменам вы обращаетесь, — даже если трафик зашифрован. Варианты:</p>
@@ -190,20 +191,20 @@
 <h2 id="чек-лист">Чек-лист</h2>
 <h3 id="p0">P0</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />Роутер: прошивка, пароль администратора, WPS и UPnP выключены.</label></li>
-<li><label><input type="checkbox" />Домашняя сеть != сеть для IoT.</label></li>
-<li><label><input type="checkbox" />На публичном Wi-Fi — никаких входов в критичные сервисы без VPN.</label></li>
+<li><label><input type="checkbox" id="check-network-task-d52d9dc9254b06e8" data-check-id="network-task-d52d9dc9254b06e8" />Роутер: прошивка, пароль администратора, WPS и UPnP выключены.</label></li>
+<li><label><input type="checkbox" id="check-network-task-090d8ee21299ccdb" data-check-id="network-task-090d8ee21299ccdb" />Домашняя сеть != сеть для IoT.</label></li>
+<li><label><input type="checkbox" id="check-network-task-ae1d68a2d1a811f9" data-check-id="network-task-ae1d68a2d1a811f9" />На публичном Wi-Fi — никаких входов в критичные сервисы без VPN.</label></li>
 </ul>
 <h3 id="p1">P1</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />DoH/DoT в браузере и системе.</label></li>
-<li><label><input type="checkbox" />Проверка списка устройств в роутере раз в квартал.</label></li>
-<li><label><input type="checkbox" />Гостевая сеть для гостей.</label></li>
+<li><label><input type="checkbox" id="check-network-task-432017c06146fc75" data-check-id="network-task-432017c06146fc75" />DoH/DoT в браузере и системе.</label></li>
+<li><label><input type="checkbox" id="check-network-task-c9990763e84723f6" data-check-id="network-task-c9990763e84723f6" />Проверка списка устройств в роутере раз в квартал.</label></li>
+<li><label><input type="checkbox" id="check-network-task-315ad5fe7d23f8c9" data-check-id="network-task-315ad5fe7d23f8c9" />Гостевая сеть для гостей.</label></li>
 </ul>
 <h3 id="p2">P2</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" />Локальный DNS с фильтрацией (Pi-hole и аналоги).</label></li>
-<li><label><input type="checkbox" />Отдельный VLAN для IoT, если роутер умеет.</label></li>
+<li><label><input type="checkbox" id="check-network-task-14f0c75678adfba7" data-check-id="network-task-14f0c75678adfba7" />Локальный DNS с фильтрацией (Pi-hole и аналоги).</label></li>
+<li><label><input type="checkbox" id="check-network-task-e395ab9d6d017912" data-check-id="network-task-e395ab9d6d017912" />Отдельный VLAN для IoT, если роутер умеет.</label></li>
 </ul>
 <section id="что-добавить-при-повышенном-профиле" class="profile elevated">
 <h3>Что добавить при повышенном профиле</h3>
@@ -216,7 +217,7 @@
 </section>
 
     </article>
-    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="fam-parent.html"><span class="dir">Назад</span>Чек-лист для родителя</a><a class="next" href="monitoring.html"><span class="dir">Дальше</span>Мониторинг</a></nav>
+    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="resources.html"><span class="dir">Назад</span>Проверенные ресурсы</a><a class="next" href="monitoring.html"><span class="dir">Дальше</span>Мониторинг</a></nav>
     <footer class="foot">
       Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
       <a href="about.html">Как устроен проект и откуда факты</a>.
@@ -241,13 +242,14 @@
 
 <div class="search-modal" id="searchModal" hidden>
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
-    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту">
-    <div id="searchResults" class="search-results" role="listbox" aria-live="polite" aria-label="Результаты поиска"></div>
-    <div class="search-hint">Esc — закрыть · Enter — перейти · ↑↓ — выбор</div>
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
   </div>
 </div>
 
-<script src="assets/search-index.js?v=2611300845"></script>
-<script src="assets/app.js?v=2611300845"></script>
+<script src="assets/search-index.js?v=3b6d4eaef369"></script>
+<script src="assets/app.js?v=3b6d4eaef369"></script>
 </body>
 </html>

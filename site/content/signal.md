@@ -29,7 +29,7 @@
 
 ## Чек-лист
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/signal.html) <!--services:signal-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/signal.html) <!--services:signal-->
 
 ## Ограничения
 

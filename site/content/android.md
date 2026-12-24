@@ -51,7 +51,7 @@ mvt-android check-androidqf ./case-01
 
 ## Чек-лист
 
-[Чек-лист на сайте](https://metapeka.github.io/whatsapp-security-research/android.html) <!--services:android-->
+[Чек-лист на сайте](https://metapeka.github.io/radar/android.html) <!--services:android-->
 
 ## Мессенджеры на Android
 
