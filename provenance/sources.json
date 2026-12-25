@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "note": "Публичный манифест источников. Полные снапшоты лежат в provenance/.private/ и не коммитятся. Хеш фиксирует, что именно мы видели; он не доказывает авторство источника.",
   "sources": [
     {
@@ -1219,6 +1219,604 @@
           "bytes": 197728,
           "sha256": "1f8755aa196974d60150719d2b82d535874b8e46d5e5bb32e8f1f2c1e48828ca",
           "path": "provenance/.private/whatsapp-security-advisories-2026-12-24-20261224T134536Z.html"
+        }
+      ]
+    },
+    {
+      "id": "android-vpn-guide",
+      "url": "https://developer.android.com/develop/connectivity/vpn",
+      "title": "VPN | Connectivity | Android Developers",
+      "author": null,
+      "publisher": "Android Developers",
+      "published": "2026-12-25",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "VpnService: чтение исходящих пакетов, маршруты, DNS, always-on VPN; дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:35:56Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": "Wed, 23 Dec 2026 12:50:37 GMT",
+          "bytes": 310122,
+          "sha256": "f66af48b96c2b891afb4d33e08c1f1d133f968d7022ebd501e9e591fd9f1ca96",
+          "path": "provenance/.private/android-vpn-guide-20261225T193556Z.html"
+        }
+      ]
+    },
+    {
+      "id": "android-user-data-ids",
+      "url": "https://developer.android.com/identity/user-data-ids",
+      "title": "Best practices for unique identifiers | Identity | Android Developers",
+      "author": null,
+      "publisher": "Android Developers",
+      "published": "2026-12-25",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Правила Advertising ID, FID и GUID: не связывать после сброса, уважать отказ от персонализации; дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:35:57Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": "Thu, 24 Dec 2026 18:25:13 GMT",
+          "bytes": 325089,
+          "sha256": "d94cb3d229b813728f1cd98e163d88e9cba8e9e567ffc911dd534226ae4db936",
+          "path": "provenance/.private/android-user-data-ids-20261225T193557Z.html"
+        }
+      ]
+    },
+    {
+      "id": "apple-vpn-overview",
+      "url": "https://support.apple.com/guide/deployment/vpn-overview-depae3d361d0/web",
+      "title": "VPN overview for Apple device deployment",
+      "author": null,
+      "publisher": "Apple",
+      "published": "2025-11-04",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Протоколы IKEv2/L2TP/IPsec, VPN On Demand, per-app VPN и Always On; опубликовано 04.11.2025.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:00Z",
+          "status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "etag": "\"73c00bad8c3ac34d2a05b025359ba889--gzip\"",
+          "last_modified": "Wed, 16 Dec 2026 20:13:49 GMT",
+          "bytes": 397938,
+          "sha256": "ad96839c101552b23055bd7c232dd050cdf6e67cb912a86631839e3d4c28b066",
+          "path": "provenance/.private/apple-vpn-overview-20261225T193600Z.html"
+        }
+      ]
+    },
+    {
+      "id": "apple-nepackettunnelprovider",
+      "url": "https://developer.apple.com/documentation/networkextension/nepackettunnelprovider",
+      "title": "NEPacketTunnelProvider",
+      "author": null,
+      "publisher": "Apple Developer Documentation",
+      "published": "2026-12-25",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Класс пакетного туннеля Network Extension (iOS 9+, macOS 10.11+); дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:01Z",
+          "status": 200,
+          "content_type": "text/html",
+          "etag": "\"48e4-6622f845df900\"",
+          "last_modified": "Wed, 09 Dec 2026 08:48:04 GMT",
+          "bytes": 18660,
+          "sha256": "f5be21c89a8b7350155d3b0d394bcf3a3639aafc4073e2a3adf16ecc1f476a3d",
+          "path": "provenance/.private/apple-nepackettunnelprovider-20261225T193601Z.html"
+        }
+      ]
+    },
+    {
+      "id": "kernel-tuntap",
+      "url": "https://docs.kernel.org/networking/tuntap.html",
+      "title": "Universal TUN/TAP device driver",
+      "author": "Maxim Krasnyansky",
+      "publisher": "Linux kernel documentation",
+      "published": "2026-12-25",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Драйвер TUN/TAP: /dev/net/tun, пакеты между ядром и программой, CAP_NET_ADMIN; дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:02Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": "Sun, 20 Dec 2026 20:59:13 GMT",
+          "bytes": 21962,
+          "sha256": "3aec8c35bc1529a67586a7ad47b231578931953e2a7f043d8fb6bb978d494ee9",
+          "path": "provenance/.private/kernel-tuntap-20261225T193602Z.html"
+        }
+      ]
+    },
+    {
+      "id": "play-data-safety",
+      "url": "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en",
+      "title": "Provide information for Google Play's Data safety section",
+      "author": null,
+      "publisher": "Google Play Console Help",
+      "published": "2026-12-25",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Требования раздела «Безопасность данных»: сбор, передача, сторонние SDK, удаление; дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:04Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 1781063,
+          "sha256": "9f091b571262d5aa91ced12acf3a170a87dbabd0784777230d995f2cc0e862de",
+          "path": "provenance/.private/play-data-safety-20261225T193604Z.html"
+        }
+      ]
+    },
+    {
+      "id": "play-device-network-abuse",
+      "url": "https://support.google.com/googleplay/android-developer/answer/16559646?hl=en",
+      "title": "Device and Network Abuse",
+      "author": null,
+      "publisher": "Google Play Console Help",
+      "published": "2026-12-25",
+      "kind": "documentation",
+      "lang": "en",
+      "note": "Запрет несанкционированного доступа к устройству и сети и загрузки кода не из Google Play; дата — дата сверки.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:06Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 1703692,
+          "sha256": "90081607c6fca62cce01a3773b3715dd88f03eff0bfcc8ff4cc3c59dfc4e1296",
+          "path": "provenance/.private/play-device-network-abuse-20261225T193606Z.html"
+        }
+      ]
+    },
+    {
+      "id": "vpn-inspector-ndss-2022",
+      "url": "https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf",
+      "title": "VPNInspector: Systematic Investigation of the VPN Ecosystem",
+      "author": "Reethika Ramesh, Leonid Evdokimov, Diwen Xue, Roya Ensafi",
+      "publisher": "NDSS Symposium 2022",
+      "published": "2022-04-04",
+      "kind": "report-pdf",
+      "lang": "en",
+      "note": "80 настольных VPN: 26 утечек при сбое туннеля, 8 DNS-утечек, 5 IPv6, 10 в безопасной настройке, 6 с kill switch; 29 на публичном DNS.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:08Z",
+          "status": 200,
+          "content_type": "application/pdf",
+          "etag": "\"213a12-62e7e15fee710\"",
+          "last_modified": "Wed, 19 Feb 2025 12:42:10 GMT",
+          "bytes": 2177554,
+          "sha256": "1253f971491deb3bec751f7303c6b4e563ec4a5114fe2684c909b2ae0ec32910",
+          "path": "provenance/.private/vpn-inspector-ndss-2022-20261225T193608Z.pdf"
+        }
+      ]
+    },
+    {
+      "id": "comparitech-ufo-vpn-2020",
+      "url": "https://www.comparitech.com/blog/vpn-privacy/ufo-vpn-data-exposure/",
+      "title": "“Zero logs” VPN exposes millions of logs including user passwords, claims data is anonymous",
+      "author": "Paul Bischoff",
+      "publisher": "Comparitech",
+      "published": "2020-07-21",
+      "kind": "article",
+      "lang": "en",
+      "note": "UFO VPN: 894 ГБ в открытом Elasticsearch, пароли открытым текстом, IP, время, геометки; обновление 21.07.2020.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:10Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 380339,
+          "sha256": "b20f45119aa3ba3b262c28a49406943194f217daa89528922a7a0561e795535c",
+          "path": "provenance/.private/comparitech-ufo-vpn-2020-20261225T193610Z.html"
+        }
+      ]
+    },
+    {
+      "id": "eset-seven-vpn-leak-2020",
+      "url": "https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/seven-vpn-services-leaked-data-20million-users-report/",
+      "title": "Seven VPN services leaked data of over 20 million users, says report",
+      "author": "Amer Owaida",
+      "publisher": "ESET / WeLiveSecurity",
+      "published": "2020-07-20",
+      "kind": "article",
+      "lang": "en",
+      "note": "vpnMentor: семь сервисов (UFO VPN и др.) на общем сервере, 1,2 ТБ, до 20 млн пользователей; обновление 23.12.2025.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:11Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": "W/\"6b117b86-c1ec\"",
+          "last_modified": "Thu, 03 Dec 2026 14:24:06 GMT",
+          "bytes": 49644,
+          "sha256": "369f9c6ce22977aaee1b74837363bd0c4ff149159855c7988b4530cb7df67e69",
+          "path": "provenance/.private/eset-seven-vpn-leak-2020-20261225T193611Z.html"
+        }
+      ]
+    },
+    {
+      "id": "hibp-supervpn-geckovpn",
+      "url": "https://haveibeenpwned.com/Breach/SuperVPNGeckoVPN",
+      "title": "SuperVPN & GeckoVPN data breach",
+      "author": null,
+      "publisher": "Have I Been Pwned",
+      "published": "2021-02-28",
+      "kind": "dataset",
+      "lang": "en",
+      "note": "Февраль 2021: 20,3 млн адресов; почты, страна, время входа, модель устройства, IMSI, серийный номер; в HIBP с 28.02.2021.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:12Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 33888,
+          "sha256": "43245352c12eb19be25b0bef6442d353083480f4baaf2b0e4c9043967626c1ca",
+          "path": "provenance/.private/hibp-supervpn-geckovpn-20261225T193612Z.html"
+        }
+      ]
+    },
+    {
+      "id": "kaspersky-supervpn-leak-2021",
+      "url": "https://www.kaspersky.com/blog/supervpn-geckovpn-chatvopn-leak/39029/",
+      "title": "User data leaked by SuperVPN, GeckoVPN and ChatVPN",
+      "author": "Alexey Ferapontov",
+      "publisher": "Kaspersky official blog",
+      "published": "2021-03-16",
+      "kind": "article",
+      "lang": "en",
+      "note": "Базы трёх сервисов (21 млн человек по CyberNews) на хакерском форуме; заводские логины и пароли серверов.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:12Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 133668,
+          "sha256": "3eb9b469bf069d42932cc6929861f81b157882328a4a8f3c709b95b98596a139",
+          "path": "provenance/.private/kaspersky-supervpn-leak-2021-20261225T193612Z.html"
+        }
+      ]
+    },
+    {
+      "id": "heise-911s5-2024",
+      "url": "https://www.heise.de/en/news/Largest-botnet-ever-911-S5-Suspect-arrested-9740951.html",
+      "title": "“Largest botnet ever” 911 S5: Suspect arrested",
+      "author": "Daniel AJ Sokolov",
+      "publisher": "heise online",
+      "published": "2024-05-30",
+      "kind": "news",
+      "lang": "en",
+      "note": "911 S5: 19 млн IP, ~150 серверов, почти 200 стран, 2014–2022; активы на ~30 млн долларов изъяты.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:15Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": "Fri, 25 Dec 2026 19:36:14 GMT",
+          "bytes": 207960,
+          "sha256": "8ab2303e82eaa02619c437114f880c1d440bbbd6450b1a8a0fa5e4c2a1a27a9a",
+          "path": "provenance/.private/heise-911s5-2024-20261225T193615Z.html"
+        }
+      ]
+    },
+    {
+      "id": "kaspersky-free-vpn-botnet-2024",
+      "url": "https://www.kaspersky.com/blog/what-is-wrong-with-free-vpn-services/51721/",
+      "title": "Hidden dangers of free VPN services",
+      "author": "Alanna Titterington",
+      "publisher": "Kaspersky official blog",
+      "published": "2024-07-17",
+      "kind": "article",
+      "lang": "en",
+      "note": "Бесплатные VPN как приманка: 911 S5 (MaskVPN и др.), ProxyLib/LumiApps и 18 приложений, всплывавших в APKPure.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:15Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 147484,
+          "sha256": "e0fd3bfb3da5a778fa858338bd4d0896d8b1aedf83c77eac29ff5e77497fd893",
+          "path": "provenance/.private/kaspersky-free-vpn-botnet-2024-20261225T193615Z.html"
+        }
+      ]
+    },
+    {
+      "id": "securityweek-proxylib-2024",
+      "url": "https://www.securityweek.com/vpn-apps-on-google-play-turn-android-devices-into-proxies/",
+      "title": "VPN Apps on Google Play Turn Android Devices Into Proxies",
+      "author": "Ionut Arghire",
+      "publisher": "SecurityWeek",
+      "published": "2024-03-27",
+      "kind": "news",
+      "lang": "en",
+      "note": "Human Security: не менее 28 VPN-приложений в Google Play с Golang-библиотекой ProxyLib и связью с Asocks.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:35Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": "Wed, 27 Mar 2024 09:19:25 GMT",
+          "bytes": 158170,
+          "sha256": "0028ed9f7a1d025beffbe6a82b86fa6fe3b5d82cad6f41010987b307ab2278b3",
+          "path": "provenance/.private/securityweek-proxylib-2024-20261225T193635Z.html"
+        }
+      ]
+    },
+    {
+      "id": "kaspersky-vpn-surge-2024",
+      "url": "https://www.kaspersky.com/about/press-releases/kaspersky-warns-of-a-surge-in-potentially-malicious-apps-posing-as-vpns",
+      "title": "Kaspersky warns of a surge in potentially malicious apps posing as VPNs",
+      "author": null,
+      "publisher": "Kaspersky",
+      "published": "2024-11-20",
+      "kind": "release",
+      "lang": "en",
+      "note": "III квартал 2024: число пользователей, встретивших поддельные «бесплатные VPN», выросло в 2,5 раза к II кварталу.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:36Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"1eoujcfluj8bd6\"",
+          "last_modified": null,
+          "bytes": 388525,
+          "sha256": "14f0b326a8bc5b4136d97f315d092b9ac6ea67ce807b1627b6e667d17cbb4e7f",
+          "path": "provenance/.private/kaspersky-vpn-surge-2024-20261225T193636Z.html"
+        }
+      ]
+    },
+    {
+      "id": "doj-lin-affidavit-2017",
+      "url": "https://www.justice.gov/archives/opa/press-release/file/1001841/dl",
+      "title": "Affidavit of Special Agent Jeffrey Williams in support of a criminal complaint (United States v. Ryan S. Lin, 17-MJ-4251-DHH)",
+      "author": "Jeffrey Williams (FBI)",
+      "publisher": "U.S. Department of Justice",
+      "published": "2017-10-03",
+      "kind": "report-pdf",
+      "lang": "en",
+      "note": "Под присягой 03.10.2017: записи PureVPN и WANSecurity связали аккаунты; PureVPN установил два исходных IP клиента.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:38:45Z",
+          "status": 200,
+          "content_type": "application/pdf",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 482161,
+          "sha256": "978d79f9924770ff9831f306d52060a68cdac0d0b01ac24e5ecdbb375e85d129",
+          "path": "provenance/.private/doj-lin-affidavit-2017-20261225T193845Z.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bleeping-purevpn-logs-2017",
+      "url": "https://www.bleepingcomputer.com/news/security/cyberstalking-suspect-arrested-after-vpn-providers-shared-logs-with-the-fbi/",
+      "title": "Cyberstalking Suspect Arrested After VPN Providers Shared Logs With the FBI",
+      "author": "Catalin Cimpanu",
+      "publisher": "BleepingComputer",
+      "published": "2017-10-07",
+      "kind": "news",
+      "lang": "en",
+      "note": "Дело Райана Лина: логи PureVPN и WANSecurity связали почтовые аккаунты и Rover; PureVPN рекламировал отсутствие логов.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:39Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": "W/\"708f99a9c736e5a4e120250f97abdfe1-gzip\"",
+          "last_modified": "Mon, 09 Oct 2017 10:25:36 GMT",
+          "bytes": 111605,
+          "sha256": "2d0c24b28496261a0fabc258dfcbe07d9494999df28b35ba3ab33e5ae69e1e91",
+          "path": "provenance/.private/bleeping-purevpn-logs-2017-20261225T193639Z.html"
+        }
+      ]
+    },
+    {
+      "id": "torrentfreak-ipvanish-2018",
+      "url": "https://torrentfreak.com/ipvanish-no-logging-vpn-led-homeland-security-to-comcast-user-180505/",
+      "title": "IPVanish “No-Logging” VPN Led Homeland Security to Comcast User",
+      "author": "Andy Maxwell",
+      "publisher": "TorrentFreak",
+      "published": "2018-06-05",
+      "kind": "news",
+      "lang": "en",
+      "note": "Документы 2016 года: Highwinds после второй повестки выдала имя, почту, подписку, реальный IP и время подключений к IRC.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:40Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": "Wed, 16 Dec 2026 21:17:27 GMT",
+          "bytes": 58430,
+          "sha256": "dbbfc2ad6c4ce68ca3ae4314737376db5e525cf2574d46fc3e7442822b019800",
+          "path": "provenance/.private/torrentfreak-ipvanish-2018-20261225T193640Z.html"
+        }
+      ]
+    },
+    {
+      "id": "zdnet-nordvpn-breach-2019",
+      "url": "https://www.zdnet.com/article/nordvpn-confirms-data-center-breach/",
+      "title": "NordVPN confirms data center breach",
+      "author": "Natalie Gagliordi",
+      "publisher": "ZDNET",
+      "published": "2019-10-21",
+      "kind": "news",
+      "lang": "en",
+      "note": "Подтверждение взлома сервера в Финляндии в марте 2018 через небезопасную удалённую систему управления дата-центра.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:41Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 217820,
+          "sha256": "01e15762d565eaf4c3dcffc1314e567b934a75f73630477812faa769f27e736a",
+          "path": "provenance/.private/zdnet-nordvpn-breach-2019-20261225T193641Z.html"
+        }
+      ]
+    },
+    {
+      "id": "ars-nordvpn-keys-2019",
+      "url": "https://arstechnica.com/information-technology/2019/10/hackers-steal-secret-crypto-keys-for-nordvpn-heres-what-we-know-so-far/",
+      "title": "Hackers steal secret crypto keys for NordVPN. Here’s what we know so far",
+      "author": "Dan Goodin",
+      "publisher": "Ars Technica",
+      "published": "2019-10-21",
+      "kind": "article",
+      "lang": "en",
+      "note": "Root-доступ, три приватных ключа: TLS-сертификат nordvpn.com и приватный CA; ключ действовал до октября 2018.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:43Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 163706,
+          "sha256": "8f462d211b8ecb51e52e1e491acace862cf2ae42cdd3d1aa83469754d4f1c50b",
+          "path": "provenance/.private/ars-nordvpn-keys-2019-20261225T193643Z.html"
+        }
+      ]
+    },
+    {
+      "id": "hibp-splitvpn",
+      "url": "https://haveibeenpwned.com/Breach/SplitVPN",
+      "title": "SplitVPN data breach",
+      "author": null,
+      "publisher": "Have I Been Pwned",
+      "published": "2026-08-01",
+      "kind": "dataset",
+      "lang": "en",
+      "note": "Июль 2026: 865,3 тыс. почт, IP, страна, частичные данные карт, устройство; в HIBP с 01.08.2026.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:44Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 31654,
+          "sha256": "33baaf9b2628093637cdc0e20628ae64822c11a20a992709fcf01914d30d2553",
+          "path": "provenance/.private/hibp-splitvpn-20261225T193644Z.html"
+        }
+      ]
+    },
+    {
+      "id": "bitdefender-splitvpn-2026",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/splitvpn-breach-58-million-connection-logs",
+      "title": "SplitVPN breach reveals 58 million hidden connection logs",
+      "author": "Vlad Constantinescu",
+      "publisher": "Bitdefender",
+      "published": "2026-07-30",
+      "kind": "article",
+      "lang": "en",
+      "note": "17 ГБ SQL: 23,4 млн пользователей, 13,6 млн устройств, 2,6 млн платежей, ~58 млн записей о подключениях.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:45Z",
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "etag": "W/\"fe78-cWmN1j3sVdz+FLsE7zdIZME9BAk\"",
+          "last_modified": null,
+          "bytes": 65295,
+          "sha256": "382eaab18a4031414877093110bb6be3ee3bbc3472bb153672f1cc6469ccf5f8",
+          "path": "provenance/.private/bitdefender-splitvpn-2026-20261225T193645Z.html"
+        }
+      ]
+    },
+    {
+      "id": "kaspersky-hola-2015",
+      "url": "https://www.kaspersky.com/blog/misadventures-with-hola-service-or-a-lot-of-strings-attached/4048/",
+      "title": "Misadventures with Hola service, or A lot of strings attached",
+      "author": "Yuri Ilyin",
+      "publisher": "Kaspersky official blog",
+      "published": "2015-06-09",
+      "kind": "article",
+      "lang": "en",
+      "note": "Hola: Luminati продаёт доступ к сети пользователей до $20/ГБ; уязвимости и сообщение о DDoS.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:46Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 140789,
+          "sha256": "9fe6e83a8d101bed969c9295891a6776729a01e7235525e426367a159bdec342",
+          "path": "provenance/.private/kaspersky-hola-2015-20261225T193646Z.html"
+        }
+      ]
+    },
+    {
+      "id": "zdnet-hola-2018",
+      "url": "https://www.zdnet.com/article/researchers-slam-hola-vpn-over-absent-encryption-user-ip-leaks/",
+      "title": "Researchers slam Hola VPN over absent encryption, user IP leaks",
+      "author": "Charlie Osborne",
+      "publisher": "ZDNET",
+      "published": "2018-12-18",
+      "kind": "news",
+      "lang": "en",
+      "note": "Trend Micro: Hola — незашифрованный веб-прокси, ~1000 выходных узлов, бесплатные пользователи — пиры Luminati.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:36:47Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": null,
+          "last_modified": null,
+          "bytes": 230396,
+          "sha256": "89ab39b99065a4d2897c17cfea5b55dfee256e13926b4ef968405c0e6ff01cef",
+          "path": "provenance/.private/zdnet-hola-2018-20261225T193647Z.html"
+        }
+      ]
+    },
+    {
+      "id": "ftc-avast-2024",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it",
+      "title": "FTC Finalizes Order with Avast Banning it from Selling or Licensing Web Browsing Data for Advertising and Requiring it to Pay $16.5 Million",
+      "author": "Federal Trade Commission",
+      "publisher": "FTC",
+      "published": "2024-06-27",
+      "kind": "release",
+      "lang": "en",
+      "note": "Avast/Jumpshot: продажа данных о веб-просмотре >100 третьим сторонам; $16,5 млн, запрет, удаление данных, согласие.",
+      "snapshots": [
+        {
+          "retrieved": "2026-12-25T19:38:22Z",
+          "status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "etag": "W/\"1798227475\"",
+          "last_modified": "Fri, 25 Dec 2026 19:37:55 GMT",
+          "bytes": 998905,
+          "sha256": "334e7748c0f6caaa247d133c982eb4628367cce0a254e04e3c49eb5321f7a0da",
+          "path": "provenance/.private/ftc-avast-2024-20261225T193822Z.html"
         }
       ]
     }

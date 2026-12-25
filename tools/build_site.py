@@ -35,6 +35,8 @@ NAV = [
                   ("app-analysis", "Анализ приложений"), ("lab-bench", "Стенд для анализа"),
                   ("incident-response", "Реагирование"), ("diagnostics-ai", "Диагностика с AI"),
                   ("iphone-lab", "iPhone как стенд")]),
+    ("VPN", [("vpn", "VPN: риски и безопасность"), ("vpn-apps", "Что может VPN-приложение"),
+             ("vpn-incidents", "Инциденты с VPN")]),
 ]
 
 FLAT = [(slug, label, group) for group, pages in NAV for slug, label in pages]

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инциденты с VPN-сервисами — Личная безопасность и мессенджеры</title>
+<meta name="description" content="Разобранные случаи, когда VPN-сервис или VPN-приложение причинили вред пользователям: утечки «безлоговых» баз, журналы по запросу властей, взлом инфраструктуры, бесплатные VPN в роли ботнета и чужие прокси. Только проверенные факты, с датами, ссылками и уровнем уверенности.">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
+<script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
+<link rel="stylesheet" href="assets/style.css?v=be6ac2f6d1b5">
+<link rel="stylesheet" href="assets/tokens-01.css?v=be6ac2f6d1b5" data-theme-link="1">
+<link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
+<link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
+    <div class="profile-switch">
+      <div class="nav-title">Профиль риска</div>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
+      </div>
+      <div class="profile-hint" aria-live="polite"></div>
+    </div>
+    <div class="profile-switch theme-switch">
+      <div class="nav-title">Тема</div>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
+      </div>
+      <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
+    </div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
+<div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
+<div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
+<div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
+<div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div>
+<div class="nav-group"><div class="nav-title">VPN</div><a href="vpn.html">VPN: риски и безопасность</a><a href="vpn-apps.html">Что может VPN-приложение</a><a href="vpn-incidents.html" class="active" aria-current="page">Инциденты с VPN</a></div></nav>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
+  </aside>
+
+  <main id="main" class="content">
+    <article>
+      <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>VPN</span><span class="sep">/</span><span class="here">Инциденты с VPN-сервисами</span></div>
+      <h1>Инциденты с VPN-сервисами</h1><p class="verified"><time datetime="2026-12-25">проверено 25.12.2026</time></p>
+      <blockquote>
+<p>Разобранные случаи, когда VPN-сервис или VPN-приложение причинили вред пользователям: утечки «безлоговых» баз, журналы по запросу властей, взлом инфраструктуры, бесплатные VPN в роли ботнета и чужие прокси. Только проверенные факты, с датами, ссылками и уровнем уверенности.</p>
+</blockquote>
+<div class="callout note"><span class="callout-title">Контекст</span>
+<p><strong>Как читать.</strong> Статусы: <strong>Подтверждено</strong> — два независимых источника или документация вендора/регулятора; <strong>Один источник</strong> — одна публикация; <strong>Оценка</strong> — наш вывод из фактов. Даты — дата события или первой публикации. Это разбор для читателя, а не рейтинг сервисов: мы не рекомендуем конкретные VPN. Факты сверены 25.12.2026.</p>
+</div>
+<h2 id="коротко">Коротко</h2>
+<ul>
+<li><strong>«No logs» — заявление в политике, а не факт.</strong> В 2017 году записи PureVPN помогли ФБР установить подозреваемого в преследовании, хотя сервис обещал не вести журналы; в 2018 году судебные документы показали, что IPVanish выдавал данные подписчика.</li>
+<li><strong>У «бесплатных» VPN данные утекали с незащищённых серверов.</strong> UFO VPN (2020, 894 ГБ без пароля), SuperVPN/GeckoVPN/ChatVPN (2021, около 20–21 млн записей), SplitVPN (2026, утечка базы и, по данным Bitdefender, ~58 млн записей о подключениях).</li>
+<li><strong>Бесплатный VPN бывал частью ботнета.</strong> 911 S5 (около 19 млн IP-адресов) строился на приложениях MaskVPN, DewVPN, PaladinVPN, ProxyGate, ShieldVPN и ShineVPN.</li>
+<li><strong>VPN-приложение из магазина — не гарантия.</strong> В 2024 году в Google Play нашли VPN-приложения, превращавшие телефон в чужую прокси-точку (библиотека ProxyLib и SDK LumiApps).</li>
+<li><strong>Взлом инфраструктуры</strong> NordVPN (2018, раскрыт в 2019) показал: кража ключей не расшифровывает весь трафик, но позволяет подделывать сайт и серверы провайдера.</li>
+<li>Общий вывод: вы доверяете весь трафик всему приложению и его владельцу. Выбирать нужно по поведению и документам, а не по слову «бесплатный» или «no logs» — критерии и правила есть в <a href="vpn.html">VPN: риски и безопасное использование</a> и <a href="vpn-apps.html">что может VPN-приложение</a>.</li>
+</ul>
+<h2 id="хронология">Хронология</h2>
+<table tabindex="0" aria-label="Хронология">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Когда</th>
+<th scope="col">Что случилось</th>
+<th scope="col">Уверенность</th>
+<th scope="col">Источник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2015, 2018</td>
+<td>Hola VPN: пользователи бесплатной версии становились выходными узлами сети Luminati, которая продавала доступ к их соединениям; в 2015-м — уязвимости и обвинения в продаже трафика, в 2018-м — отчёт Trend Micro об отсутствии шифрования и утечке IP</td>
+<td>Подтверждено (продажа доступа через Luminati); один источник (детали Trend Micro)</td>
+<td><a href="https://www.kaspersky.com/blog/misadventures-with-hola-service-or-a-lot-of-strings-attached/4048/">Kaspersky</a> (<code>kaspersky-hola-2015</code>), <a href="https://www.zdnet.com/article/researchers-slam-hola-vpn-over-absent-encryption-user-ip-leaks/">ZDNET</a> (<code>zdnet-hola-2018</code>)</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>PureVPN и WANSecurity предоставили ФБР записи о подключениях по делу о преследовании, хотя PureVPN заявлял об отсутствии логов</td>
+<td>Подтверждено</td>
+<td><a href="https://www.justice.gov/archives/opa/press-release/file/1001841/dl">Аффидавит Минюста США</a> (<code>doj-lin-affidavit-2017</code>), <a href="https://www.bleepingcomputer.com/news/security/cyberstalking-suspect-arrested-after-vpn-providers-shared-logs-with-the-fbi/">BleepingComputer</a> (<code>bleeping-purevpn-logs-2017</code>)</td>
+</tr>
+<tr>
+<td>2016–2018</td>
+<td>IPVanish (тогда Highwinds): по судебному запросу 2016 года выдал имя, почту, детали подписки, реальный IP подписчика и время его подключений к IRC-сети, несмотря на «no-logging»</td>
+<td>Один источник</td>
+<td><a href="https://torrentfreak.com/ipvanish-no-logging-vpn-led-homeland-security-to-comcast-user-180505/">TorrentFreak</a> (<code>torrentfreak-ipvanish-2018</code>)</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>NordVPN: взлом сервера в дата-центре в Финляндии, украдены приватные ключи; раскрыто только в октябре 2019 года</td>
+<td>Подтверждено</td>
+<td><a href="https://www.zdnet.com/article/nordvpn-confirms-data-center-breach/">ZDNET</a> (<code>zdnet-nordvpn-breach-2019</code>), <a href="https://arstechnica.com/information-technology/2019/10/hackers-steal-secret-crypto-keys-for-nordvpn-heres-what-we-know-so-far/">Ars Technica</a> (<code>ars-nordvpn-keys-2019</code>)</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>UFO VPN: 894 ГБ данных в открытом Elasticsearch почти три недели, включая пароли в открытом виде, IP, время и геометки</td>
+<td>Подтверждено</td>
+<td><a href="https://www.comparitech.com/blog/vpn-privacy/ufo-vpn-data-exposure/">Comparitech</a> (<code>comparitech-ufo-vpn-2020</code>), <a href="https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/seven-vpn-services-leaked-data-20million-users-report/">ESET / WeLiveSecurity</a> (<code>eset-seven-vpn-leak-2020</code>)</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>SuperVPN, GeckoVPN, ChatVPN: базы выставлены на продажу на хакерском форуме; почты, страна входа, время, модель, IMSI, серийный номер</td>
+<td>Подтверждено</td>
+<td><a href="https://haveibeenpwned.com/Breach/SuperVPNGeckoVPN">HIBP</a> (<code>hibp-supervpn-geckovpn</code>), <a href="https://www.kaspersky.com/blog/supervpn-geckovpn-chatvopn-leak/39029/">Kaspersky</a> (<code>kaspersky-supervpn-leak-2021</code>)</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>ProxyLib: не менее 28 VPN-приложений в Google Play превращали Android-устройства в жилые прокси; приложения удалены, позже появлялись в APKPure</td>
+<td>Подтверждено (кампания); один источник (детали Human Security)</td>
+<td><a href="https://www.securityweek.com/vpn-apps-on-google-play-turn-android-devices-into-proxies/">SecurityWeek</a> (<code>securityweek-proxylib-2024</code>), <a href="https://www.kaspersky.com/blog/what-is-wrong-with-free-vpn-services/51721/">Kaspersky</a> (<code>kaspersky-free-vpn-botnet-2024</code>)</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>911 S5: ботнет из около 19 млн IP-адресов работал с 2014 по 2022 год на бесплатных VPN-приложениях; подозреваемый арестован</td>
+<td>Подтверждено</td>
+<td><a href="https://www.heise.de/en/news/Largest-botnet-ever-911-S5-Suspect-arrested-9740951.html">heise</a> (<code>heise-911s5-2024</code>), <a href="https://www.kaspersky.com/blog/what-is-wrong-with-free-vpn-services/51721/">Kaspersky</a> (<code>kaspersky-free-vpn-botnet-2024</code>)</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Рост приложений, выдающих себя за бесплатные VPN: в III квартале 2024 года число встретивших их пользователей выросло в 2,5 раза к II кварталу</td>
+<td>Один источник</td>
+<td><a href="https://www.kaspersky.com/about/press-releases/kaspersky-warns-of-a-surge-in-potentially-malicious-apps-posing-as-vpns">Kaspersky</a> (<code>kaspersky-vpn-surge-2024</code>)</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>SplitVPN (бывший NotVPN): утечка базы о пользователях, устройствах, платежах и подключениях; 865 тыс. уникальных почт по данным HIBP</td>
+<td>Подтверждено (утечка); один источник (58 млн записей)</td>
+<td><a href="https://haveibeenpwned.com/Breach/SplitVPN">HIBP</a> (<code>hibp-splitvpn</code>), <a href="https://www.bitdefender.com/en-us/blog/hotforsecurity/splitvpn-breach-58-million-connection-logs">Bitdefender</a> (<code>bitdefender-splitvpn-2026</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="утечки-баз-и-журналов">Утечки баз и журналов</h2>
+<h3 id="ufo-vpn-2020">UFO VPN (2020)</h3>
+<p>В июле 2020 года исследователь Боб Дьяченко из Comparitech нашёл в открытом доступе кластер Elasticsearch без пароля: 894 ГБ данных, среди которых — пароли в открытом виде, токены сессий, IP-адреса устройств и VPN-серверов, время подключений, геометки, характеристики устройства и ОС, а также домены, с которых бесплатным пользователям вставлялась реклама в браузер. Сервер был доступен почти три недели: проиндексирован 27 июня, обнаружен 1 июля, закрыт 15 июля и снова открыт 20 июля с более свежими данными. Компания заявляла, что данные «анонимны» и утечки нет; исследователь с этим не согласился. <strong>Подтверждено</strong> — <a href="https://www.comparitech.com/blog/vpn-privacy/ufo-vpn-data-exposure/">Comparitech</a> и <a href="https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/seven-vpn-services-leaked-data-20million-users-report/">ESET / WeLiveSecurity</a>.</p>
+<p>ESET со ссылкой на vpnMentor описывала ту же историю шире: семь сервисов (UFO VPN, FAST VPN, FREE VPN, SUPER VPN, Flash VPN, Secure VPN, Rabbit VPN) оставили 1,2 ТБ данных на общем сервере, затронув потенциально до 20 млн пользователей; сервисы, вероятно, использовали общий код, сервер и получателя платежей. Это уже пример «белых марок» — разных названий под одним бэкендом (<strong>один источник</strong>, <a href="https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/seven-vpn-services-leaked-data-20million-users-report/">ESET</a>).</p>
+<p><strong>Чему учит:</strong> «не ведём логи» на сайте не мешает хранить пароли и журналы подключений; общий сервер у нескольких брендов означает общий риск для всех.</p>
+<h3 id="supervpn-geckovpn-chatvpn-2021">SuperVPN, GeckoVPN, ChatVPN (2021)</h3>
+<p>В феврале 2021 года утекли данные «бесплатных» VPN-сервисов. Have I Been Pwned внесла утечку 28 февраля 2021 года: больше 20 млн записей, затронуты 20,3 млн уникальных адресов; в данных — почты, страна входа, дата и время каждого входа, марка и модель устройства, IMSI и серийный номер. Часть записей из того же файла относилась к FlashVPN, что указывает на общую платформу (<strong>один источник</strong>, <a href="https://haveibeenpwned.com/Breach/SuperVPNGeckoVPN">HIBP</a>).</p>
+<p>Kaspersky 16 марта 2021 года, со ссылкой на CyberNews, писала о базах SuperVPN, GeckoVPN и ChatVPN (21 млн человек), выставленных на продажу на хакерском форуме: почты и пароли (в первых двух сервисах — хешированные, в ChatVPN — открытым текстом), полные имена, страна и платёжные данные; IP-адреса не утекали; продавец воспользовался ошибкой конфигурации серверов с заводскими логинами и паролями. HIBP подтверждает инцидент. <strong>Подтверждено</strong> — <a href="https://haveibeenpwned.com/Breach/SuperVPNGeckoVPN">HIBP</a> и <a href="https://www.kaspersky.com/blog/supervpn-geckovpn-chatvopn-leak/39029/">Kaspersky</a> (число записей источники приводят разное: 20,3 млн адресов у HIBP и 21 млн человек у CyberNews/Kaspersky).</p>
+<p><strong>Чему учит:</strong> заводские пароли на серверах и открытые бэкапы сводят «no logs» на нет; по утекшим данным видно устройство — модель, IMSI, серийный номер.</p>
+<h3 id="splitvpn-2026">SplitVPN (2026)</h3>
+<p>В июле 2026 года утекла база VPN-сервиса SplitVPN (ранее NotVPN), который, по описанию Bitdefender, был популярен в России и других странах для обхода ограничений. Have I Been Pwned: 865,3 тыс. уникальных адресов почты, IP-адреса, страна пользователя, частичные данные банковских карт (первые 6 и последние 4 цифры и срок действия), данные об устройстве; утечка внесена в HIBP 1 августа 2026 года. <strong>Подтверждено</strong> — <a href="https://haveibeenpwned.com/Breach/SplitVPN">HIBP</a>.</p>
+<p>Bitdefender 30 июля 2026 года описала 17-гигабайтовую SQL-базу, которую продавал злоумышленник: 23,4 млн записей о пользователях, 13,6 млн — об устройствах, 2,6 млн — о платежах и почти 58 млн записей о том, когда конкретное устройство подключалось к VPN-серверу (июнь 2025 — 21 июля 2026). Содержимое посещённых сайтов эти записи не раскрывают, но связывают устройство и аккаунт с конкретным сервером в конкретное время. На момент публикации SplitVPN утечку публично не подтверждал. <strong>Утечка — подтверждено</strong> (HIBP и Bitdefender), <strong>цифра 58 млн записей и детали базы — один источник</strong> (<a href="https://www.bitdefender.com/en-us/blog/hotforsecurity/splitvpn-breach-58-million-connection-logs">Bitdefender</a>).</p>
+<p><strong>Чему учит:</strong> «no logs» опровергается таблицей подключений; утечка почт и частичных данных карт — готовый материал для фишинга и мошенничества.</p>
+<h2 id="no-logs-против-суда">«No logs» против суда</h2>
+<h3 id="purevpn-и-wansecurity-2017">PureVPN и WANSecurity (2017)</h3>
+<p>В деле о киберсталкинге Райана Лина ФБР получило записи о подключениях от двух VPN-провайдеров — PureVPN и WANSecurity. Аффидавит агента ФБР (дело 17-MJ-4251-DHH, подписан 3 октября 2017 года) прямо описывает, как по записям PureVPN установили, что одни и те же почтовые аккаунты заходили с IP-адреса WANSecurity, а сервис PureVPN смог определить, что один клиент подключался с двух исходных адресов — домашнего и рабочего. BleepingComputer в статье от 7 октября 2017 года отметила, что PureVPN рекламировал отсутствие логов. <strong>Подтверждено</strong> — <a href="https://www.justice.gov/archives/opa/press-release/file/1001841/dl">аффидавит Минюста США</a> (<code>doj-lin-affidavit-2017</code>) и <a href="https://www.bleepingcomputer.com/news/security/cyberstalking-suspect-arrested-after-vpn-providers-shared-logs-with-the-fbi/">BleepingComputer</a> (<code>bleeping-purevpn-logs-2017</code>).</p>
+<p><strong>Чему учит:</strong> журналы подключений существуют и выдаются по законному запросу; «no logs» из политики не защищает от повестки.</p>
+<h3 id="ipvanish-2016-опубликовано-в-2018">IPVanish (2016, опубликовано в 2018)</h3>
+<p>TorrentFreak 5 июня 2018 года разобрал судебные документы 2016 года. 4 мая 2016 года агент Министерства внутренней безопасности США в ходе расследования завёл переписку в IRC с подозреваемым и получил его IP-адрес; тот вёл к Highwinds Network Group — компании, которой тогда принадлежал IPVanish, годами заявлявший о «строгом no-logging». 26 мая Highwinds подтвердила, что адрес принадлежит её VPN-сервису, и заявила: «мы не регистрируем никакой информации об использовании». После повторного обращения и второй повестки от 9 июня 2016 года компания 21 июня передала сведения, позволившие установить подозреваемого: имя, адрес почты, детали его VPN-подписки, реальный IP-адрес от Comcast, а также даты и время его подключения к IRC-сети и отключения от неё, совпавшие с моментами расследуемых сообщений. <strong>Один источник</strong> — <a href="https://torrentfreak.com/ipvanish-no-logging-vpn-led-homeland-security-to-comcast-user-180505/">TorrentFreak</a> (<code>torrentfreak-ipvanish-2018</code>); новый оператор IPVanish (StackPath) от комментариев о прежней команде отказался.</p>
+<p><strong>Чему учит:</strong> «no-logging» в рекламе не означает, что данных нет: компания сперва ответила отказом, но после повестки выдала и данные подписчика, и время сессий.</p>
+<h2 id="взлом-инфраструктуры">Взлом инфраструктуры</h2>
+<h3 id="nordvpn-2018-раскрыто-в-2019">NordVPN (2018, раскрыто в 2019)</h3>
+<p>В марте 2018 года атакующий получил доступ к серверу в дата-центре в Финляндии, арендованном NordVPN у сторонней компании; по словам NordVPN, он воспользовался небезопасной системой удалённого управления, которую дата-центр установил на сервер и о которой провайдеру VPN не сообщил. Компания подтвердила взлом только 21 октября 2019 года. По данным Ars Technica, журнал команд атакующего указывает на root-доступ; среди трёх утёкших приватных ключей один защищал HTTPS-сертификат сайта nordvpn.com (позволял имитировать сайт или проводить атаку «человек посередине» на посетителей), другой, судя по журналу, относился к собственному удостоверяющему центру NordVPN. NordVPN назвала ключ TLS «истёкшим», хотя, по Ars Technica, он был действителен до октября 2018 года — ещё семь месяцев после взлома; о двух других ключах компания в заявлении не упомянула. Компания заявила, что на сервере не было журналов активности пользователей, а ключи не позволяли расшифровать трафик других серверов. <strong>Подтверждено</strong> — <a href="https://www.zdnet.com/article/nordvpn-confirms-data-center-breach/">ZDNET</a> (<code>zdnet-nordvpn-breach-2019</code>) и <a href="https://arstechnica.com/information-technology/2019/10/hackers-steal-secret-crypto-keys-for-nordvpn-heres-what-we-know-so-far/">Ars Technica</a> (<code>ars-nordvpn-keys-2019</code>); <strong>утверждения компании об отсутствии журналов и о «безвредности» ключей независимо не подтверждены</strong>.</p>
+<p><strong>Чему учит:</strong> провайдер VPN — это инфраструктура, которую тоже взламывают; кража ключей важна не мгновенным взломом трафика, а подрывом доверия к сайту и серверам на месяцы вперёд.</p>
+<h2 id="бесплатные-vpn-как-чужая-прокси-точка">Бесплатные VPN как чужая прокси-точка</h2>
+<h3 id="hola-vpn-luminati-2015-2018">Hola VPN / Luminati (2015, 2018)</h3>
+<p>В 2015 году вокруг бесплатного Hola разгорелся скандал: исследователи нашли у Hola множество уязвимостей (раскрытие информации, чтение локальных файлов, удалённое выполнение кода), а также заявили, что компания продаёт доступ к соединениям пользователей через свою коммерческую сеть Luminati. Kaspersky 9 июня 2015 года описывала механику: Luminati продаёт доступ к сети Hola всем желающим — по данным Kaspersky, до 20 долларов за гигабайт; основатель Hola Офер Виленски это фактически подтвердил. Там же упоминается как минимум один случай использования возможностей Hola для DDoS-атаки (<strong>подтверждено</strong> — <a href="https://www.kaspersky.com/blog/misadventures-with-hola-service-or-a-lot-of-strings-attached/4048/">Kaspersky</a>).</p>
+<p>18 декабря 2018 года ZDNET пересказала отчёт Trend Micro (сам отчёт больше не доступен на сайте вендора): по мнению исследователей, Hola — не зашифрованный VPN, а «незашифрованный веб-прокси»; трафик идёт через примерно 1000 выходных узлов в дата-центрах, бесплатные пользователи становятся пирами сети Luminati, которая продаёт их пропускную способность третьим сторонам (цены — от 500 до 10 000 долларов в месяц). Trend Micro добавила Hola в категорию нежелательного ПО. Hola и Luminati назвали отчёт «безответственным» и заявили, что платная версия в peer-сети не участвует. <strong>Продажа доступа к соединениям через Luminati — подтверждено</strong> (<a href="https://www.kaspersky.com/blog/misadventures-with-hola-service-or-a-lot-of-strings-attached/4048/">Kaspersky</a> и <a href="https://www.zdnet.com/article/researchers-slam-hola-vpn-over-absent-encryption-user-ip-leaks/">ZDNET</a>); <strong>детали отчёта Trend Micro (отсутствие шифрования, ~1000 узлов, утечка IP) — один источник</strong> (ZDNET).</p>
+<p><strong>Чему учит:</strong> «бесплатно» может означать «вы отдаёте свой интернет-канал в аренду»; действия с вашего IP-адреса будут выглядеть как ваши.</p>
+<h3 id="s5-20142022-арест-в-мае-2024">911 S5 (2014–2022, арест в мае 2024)</h3>
+<p>Ботнет 911 S5, по данным ФБР, охватывал около 19 млн IP-адресов примерно в 190–200 странах, работал с 2014 по 2022 год и управлялся примерно 150 контрольными серверами. Организаторы использовали бесплатные VPN-приложения MaskVPN, DewVPN, PaladinVPN, ProxyGate, ShieldVPN и ShineVPN: установившие их устройства становились прокси-серверами для чужих клиентов, что не раскрывалось. Доход оценивался более чем в 99 млн долларов. В мае 2024 года ФБР и партнёры демонтировали инфраструктуру и арестовали подозреваемого (он считается невиновным до решения суда); по данным heise, активы около 30 млн долларов изъяты. <strong>Подтверждено</strong> — <a href="https://www.heise.de/en/news/Largest-botnet-ever-911-S5-Suspect-arrested-9740951.html">heise</a> (<code>heise-911s5-2024</code>) и <a href="https://www.kaspersky.com/blog/what-is-wrong-with-free-vpn-services/51721/">Kaspersky</a> (<code>kaspersky-free-vpn-botnet-2024</code>).</p>
+<p><strong>Чему учит:</strong> бесплатное VPN-приложение может быть приманкой, чтобы включить ваш компьютер или телефон в чужую сеть.</p>
+<h3 id="proxylib-asocks-и-lumiapps-2024">ProxyLib, Asocks и LumiApps (2024)</h3>
+<p>В марте 2024 года Human Security сообщила, что в Google Play нашли не менее 28 VPN-приложений с Golang-библиотекой (ProxyLib), которая превращала Android-устройство в узел сети жилых прокси; приложения связаны с продавцом жилых прокси Asocks и все удалены из магазина. Версия той же библиотеки нашлась в SDK LumiApps, который добавляет функциональность в любой APK. <strong>Кампания — подтверждено</strong> — <a href="https://www.securityweek.com/vpn-apps-on-google-play-turn-android-devices-into-proxies/">SecurityWeek</a> (<code>securityweek-proxylib-2024</code>) и <a href="https://www.kaspersky.com/blog/what-is-wrong-with-free-vpn-services/51721/">Kaspersky</a> (<code>kaspersky-free-vpn-botnet-2024</code>); <strong>число 28 приложений и связь с Asocks — один источник</strong> (отчёт Human Security в изложении SecurityWeek; сам отчёт автоматической проверке недоступен).</p>
+<p>Kaspersky 17 июля 2024 года перечислила затронутые приложения: Lite VPN, Byte Blade VPN, BlazeStride, FastFly VPN, FastFox VPN, FastLine VPN, Oko VPN, Quick Flow VPN, Sample VPN, Secure Thunder, ShineSecure VPN, SpeedSurf, SwiftShield VPN, TurboTrack VPN, TurboTunnel VPN, YellowFlash VPN, VPN Ultra Run VPN и Run VPN. Приложения были удалены из Google Play, но продолжили появляться в сторонних магазинах вроде APKPure под другими именами разработчиков (<strong>один источник</strong> — <a href="https://www.kaspersky.com/blog/what-is-wrong-with-free-vpn-services/51721/">Kaspersky</a>).</p>
+<p><strong>Чему учит:</strong> сторонний SDK получает те же сетевые права, что и VPN-приложение; магазин приложений — канал распространения, а не гарантия безопасности.</p>
+<h3 id="подделки-под-бесплатные-vpn-2024">Подделки под бесплатные VPN (2024)</h3>
+<p>20 ноября 2024 года Kaspersky сообщила, что в III квартале 2024 года число пользователей, встретивших приложения, выдающие себя за бесплатные VPN, выросло в 2,5 раза к II кварталу, и рост продолжился в IV квартале; среди таких приложений — вредоносное ПО. <strong>Один источник</strong> — <a href="https://www.kaspersky.com/about/press-releases/kaspersky-warns-of-a-surge-in-potentially-malicious-apps-posing-as-vpns">пресс-релиз Kaspersky</a> (<code>kaspersky-vpn-surge-2024</code>).</p>
+<p><strong>Чему учит:</strong> спрос на «бесплатный VPN» используют злоумышленники; имя в магазине и слово «VPN» ничего не гарантируют.</p>
+<h2 id="смежное-ftc-против-avast-и-jumpshot-2024">Смежное: FTC против Avast и Jumpshot (2024)</h2>
+<p>Это не VPN-сервис, а антивирус и браузерные расширения, но случай показывает, как обещание «защитим вас от слежки» может сочетаться с продажей данных. FTC в феврале 2024 года предъявила претензии Avast: через чешскую «дочку» компания собирала данные о просмотре через расширения и антивирус, хранила их бессрочно и продавала без надлежащего уведомления и согласия, при этом рекламируя защиту от сторонней слежки; данные уходили более чем 100 третьим сторонам через её подразделение Jumpshot. Окончательное решение FTC от 27 июня 2024 года запрещает Avast продавать, раскрывать или лицензировать данные о веб-просмотре для рекламы, требует заплатить 16,5 млн долларов, удалить переданные Jumpshot данные и получить явное согласие пользователей перед продажей данных о просмотре сторонних продуктов для рекламы. <strong>Подтверждено</strong> — <a href="https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it">FTC</a> (<code>ftc-avast-2024</code>).</p>
+<p><strong>Чему учит:</strong> слова «приватность» и «защита от слежки» в описании продукта — предмет проверки, а не факт; приговор регулятора важен и для класса продуктов, которые продают безопасность и попутно собирают данные.</p>
+<h2 id="что-общего-у-всех-этих-инцидентов">Что общего у всех этих инцидентов</h2>
+<ol type="1">
+<li><strong>Слово «no logs» не является доказательством.</strong> В одном случае журналы запросил суд (PureVPN, IPVanish), в других — базы нашлись в открытом доступе (UFO VPN, SuperVPN и другие) или были выставлены на продажу (SplitVPN).</li>
+<li><strong>Бесплатный VPN почти всегда имеет невидимую цену.</strong> Реклама, сбор данных, продажа трафика пользователей через сети жилых прокси и ботнеты (Hola/Luminati, 911 S5, ProxyLib/LumiApps).</li>
+<li><strong>Разные названия могут скрывать одну платформу.</strong> Семь сервисов из утечки 2020 года и три из утечки 2021 года делили или предположительно делили общий бэкенд — один сбой или один сервер задевает всех.</li>
+<li><strong>Провайдер VPN — такая же цель, как и оператор связи.</strong> Взлом NordVPN показал цену украденных ключей; утечки происходят на серверах провайдера, а не «где-то в сети».</li>
+<li><strong>Приложение — это доверие ко всему его коду.</strong> VPN-разрешение контроля трафика не отменяет рисков приложения: сторонние SDK, просьбы лишних разрешений, установка APK со стороны.</li>
+<li><strong>Инциденты всплывают старыми данными.</strong> Судебные документы 2016 года стали известны в 2018-м, взлом NordVPN раскрыт через 19 месяцев. Поэтому «сервис обновился» не отменяет прошлые обещания.</li>
+</ol>
+<h2 id="что-делать-читателю">Что делать читателю</h2>
+<p>Полные чек-листы выбора и настройки — на страницах <a href="vpn.html#чек-листы">VPN: риски и безопасное использование</a> и <a href="vpn-apps.html#чек-листы">Что может VPN-приложение</a>. Здесь — действия по мотивам описанных инцидентов.</p>
+<h3 id="p0">P0</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" id="check-vpn-incidents-task-2b27175895cd30e3" data-check-id="vpn-incidents-task-2b27175895cd30e3" />Если вы пользовались VPN-сервисами из этого разбора (UFO VPN, SuperVPN, GeckoVPN, ChatVPN, MaskVPN, DewVPN, PaladinVPN, ProxyGate, ShieldVPN, ShineVPN, SplitVPN/NotVPN) — удалите приложение и смените пароли, которые в нём использовались.</label></li>
+<li><label><input type="checkbox" id="check-vpn-incidents-task-2f4b52ad7c11fa58" data-check-id="vpn-incidents-task-2f4b52ad7c11fa58" />Не считайте «no logs» гарантией: не заводите через бесплатный VPN аккаунты, которые не готовы потерять.</label></li>
+<li><label><input type="checkbox" id="check-vpn-incidents-task-7c03d38cb62768f9" data-check-id="vpn-incidents-task-7c03d38cb62768f9" />Проверьте в настройках телефона активные VPN-профили и удалите незнакомые (<a href="fam-phone.html">«Телефон за 15 минут»</a>).</label></li>
+<li><label><input type="checkbox" id="check-vpn-incidents-task-df7a39b9421b4cf1" data-check-id="vpn-incidents-task-df7a39b9421b4cf1" />Не вводите карту на сомнительном VPN: смежные платежные данные уже утекали.</label></li>
+</ul>
+<h3 id="p1">P1</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" id="check-vpn-incidents-task-03eb4ced7430e2ef" data-check-id="vpn-incidents-task-03eb4ced7430e2ef" />Проверьте почту в <a href="breaches.html">Проверке утечек</a> и включите второй фактор на почте.</label></li>
+<li><label><input type="checkbox" id="check-vpn-incidents-task-130a5e378e4fb18a" data-check-id="vpn-incidents-task-130a5e378e4fb18a" />Проверьте историю платежей на предмет незнакомых списаний; после утечек вроде SplitVPN упоминания VPN в письмах — повод не доверять им.</label></li>
+<li><label><input type="checkbox" id="check-vpn-incidents-task-e4b999c1836d0559" data-check-id="vpn-incidents-task-e4b999c1836d0559" />Сверьте издателя приложения в магазине с официальным сайтом сервиса.</label></li>
+</ul>
+<h3 id="p2">P2</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" id="check-vpn-incidents-task-2b9844a27745a19a" data-check-id="vpn-incidents-task-2b9844a27745a19a" />Перед выбором VPN смотрите на независимый аудит, политику, юрисдикцию и историю раскрытых инцидентов, а не на отзывы.</label></li>
+<li><label><input type="checkbox" id="check-vpn-incidents-task-d415f3cb271ef817" data-check-id="vpn-incidents-task-d415f3cb271ef817" />Для критичных аккаунтов держите отдельный браузерный профиль и не смешивайте его с бесплатными VPN.</label></li>
+</ul>
+<h2 id="что-остаётся-спорным-и-неподтверждённым">Что остаётся спорным и неподтверждённым</h2>
+<table tabindex="0" aria-label="Что остаётся спорным и неподтверждённым">
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Утверждение</th>
+<th scope="col">Что известно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NordVPN: на сервере не было журналов, ключи не могли расшифровать трафик пользователей</td>
+<td>Заявления компании из её же сообщения и статьи ZDNET; независимо не проверено</td>
+</tr>
+<tr>
+<td>Hola: платная версия не участвует в peer-сети, отчёт Trend Micro «безответственный»</td>
+<td>Позиция Hola/Luminati в изложении ZDNET; оригинальный отчёт Trend Micro больше не доступен на сайте вендора</td>
+</tr>
+<tr>
+<td>UFO VPN: данные «анонимны», утечки нет</td>
+<td>Заявление компании Comparitech; по исследованию данные повторно идентифицируемы</td>
+</tr>
+<tr>
+<td>SplitVPN: утечка 58 млн записей о подключениях</td>
+<td>Один источник (Bitdefender); на момент публикации сервис утечку не подтверждал</td>
+</tr>
+<tr>
+<td>911 S5: подозреваемый виновен</td>
+<td>Обвиняемый считается невиновным до решения суда</td>
+</tr>
+<tr>
+<td>ProxyLib: 28 приложений и связь с Asocks</td>
+<td>Отчёт Human Security в изложении SecurityWeek; сам отчёт автоматически не открывается</td>
+</tr>
+</tbody>
+</table>
+<h2 id="см.-также">См. также</h2>
+<ul>
+<li><a href="vpn.html">VPN: риски и безопасное использование</a> — что VPN даёт и как выбирать.</li>
+<li><a href="vpn-apps.html">Что может VPN-приложение на телефоне и компьютере</a> — трафик, разрешения, SDK и proxyware.</li>
+<li><a href="breaches.html">Проверка утечек</a> — HIBP и что делать после утечки.</li>
+<li><a href="fam-phone.html">Телефон за 15 минут</a> — разрешения, профили и VPN на телефоне.</li>
+<li><a href="network.html">Сеть и периметр</a> — провайдер, DNS и публичный Wi-Fi.</li>
+</ul>
+<h2 id="первичные-источники">Первичные источники</h2>
+<ul>
+<li>Минюст США: <a href="https://www.justice.gov/archives/opa/press-release/file/1001841/dl">аффидавит по делу Райана Лина, 17-MJ-4251-DHH</a> (<code>doj-lin-affidavit-2017</code>), <a href="https://www.bleepingcomputer.com/news/security/cyberstalking-suspect-arrested-after-vpn-providers-shared-logs-with-the-fbi/">BleepingComputer о PureVPN и WANSecurity</a> (<code>bleeping-purevpn-logs-2017</code>).</li>
+<li><a href="https://torrentfreak.com/ipvanish-no-logging-vpn-led-homeland-security-to-comcast-user-180505/">TorrentFreak об IPVanish</a> (<code>torrentfreak-ipvanish-2018</code>).</li>
+<li><a href="https://www.zdnet.com/article/nordvpn-confirms-data-center-breach/">ZDNET о NordVPN</a> (<code>zdnet-nordvpn-breach-2019</code>), <a href="https://arstechnica.com/information-technology/2019/10/hackers-steal-secret-crypto-keys-for-nordvpn-heres-what-we-know-so-far/">Ars Technica о ключах NordVPN</a> (<code>ars-nordvpn-keys-2019</code>).</li>
+<li><a href="https://www.comparitech.com/blog/vpn-privacy/ufo-vpn-data-exposure/">Comparitech об UFO VPN</a> (<code>comparitech-ufo-vpn-2020</code>), <a href="https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/seven-vpn-services-leaked-data-20million-users-report/">ESET / WeLiveSecurity о семи сервисах</a> (<code>eset-seven-vpn-leak-2020</code>).</li>
+<li><a href="https://haveibeenpwned.com/Breach/SuperVPNGeckoVPN">HIBP о SuperVPN и GeckoVPN</a> (<code>hibp-supervpn-geckovpn</code>), <a href="https://www.kaspersky.com/blog/supervpn-geckovpn-chatvopn-leak/39029/">Kaspersky о SuperVPN, GeckoVPN и ChatVPN</a> (<code>kaspersky-supervpn-leak-2021</code>).</li>
+<li><a href="https://www.kaspersky.com/blog/misadventures-with-hola-service-or-a-lot-of-strings-attached/4048/">Kaspersky о Hola</a> (<code>kaspersky-hola-2015</code>), <a href="https://www.zdnet.com/article/researchers-slam-hola-vpn-over-absent-encryption-user-ip-leaks/">ZDNET о Hola</a> (<code>zdnet-hola-2018</code>).</li>
+<li><a href="https://www.securityweek.com/vpn-apps-on-google-play-turn-android-devices-into-proxies/">SecurityWeek о ProxyLib</a> (<code>securityweek-proxylib-2024</code>), <a href="https://www.kaspersky.com/blog/what-is-wrong-with-free-vpn-services/51721/">Kaspersky о бесплатных VPN, 911 S5 и ProxyLib</a> (<code>kaspersky-free-vpn-botnet-2024</code>), <a href="https://www.heise.de/en/news/Largest-botnet-ever-911-S5-Suspect-arrested-9740951.html">heise о 911 S5</a> (<code>heise-911s5-2024</code>).</li>
+<li><a href="https://www.kaspersky.com/about/press-releases/kaspersky-warns-of-a-surge-in-potentially-malicious-apps-posing-as-vpns">Kaspersky о росте вредоносных «VPN»</a> (<code>kaspersky-vpn-surge-2024</code>).</li>
+<li><a href="https://haveibeenpwned.com/Breach/SplitVPN">HIBP о SplitVPN</a> (<code>hibp-splitvpn</code>), <a href="https://www.bitdefender.com/en-us/blog/hotforsecurity/splitvpn-breach-58-million-connection-logs">Bitdefender о SplitVPN</a> (<code>bitdefender-splitvpn-2026</code>).</li>
+<li><a href="https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it">FTC: окончательное решение по Avast</a> (<code>ftc-avast-2024</code>).</li>
+</ul>
+<p><em>Проверено 25.12.2026.</em></p>
+
+    </article>
+    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="vpn-apps.html"><span class="dir">Назад</span>Что может VPN-приложение</a></nav>
+    <footer class="foot">
+      Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
+      <a href="about.html">Как устроен проект и откуда факты</a>.
+      Проверяйте версии ОС — названия пунктов меняются между релизами.
+      Ленты: <a href="feed-updates.xml">обновления</a>, <a href="feed-digest.xml">сводка</a>.
+    </footer>
+  </main>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <div class="toc-title">На странице</div>
+    <a class="d2" href="#коротко">Коротко</a>
+<a class="d2" href="#хронология">Хронология</a>
+<a class="d2" href="#утечки-баз-и-журналов">Утечки баз и журналов</a>
+<a class="d3" href="#ufo-vpn-2020">UFO VPN (2020)</a>
+<a class="d3" href="#supervpn-geckovpn-chatvpn-2021">SuperVPN, GeckoVPN, ChatVPN (2021)</a>
+<a class="d3" href="#splitvpn-2026">SplitVPN (2026)</a>
+<a class="d2" href="#no-logs-против-суда">«No logs» против суда</a>
+<a class="d3" href="#purevpn-и-wansecurity-2017">PureVPN и WANSecurity (2017)</a>
+<a class="d3" href="#ipvanish-2016-опубликовано-в-2018">IPVanish (2016, опубликовано в 2018)</a>
+<a class="d2" href="#взлом-инфраструктуры">Взлом инфраструктуры</a>
+<a class="d3" href="#nordvpn-2018-раскрыто-в-2019">NordVPN (2018, раскрыто в 2019)</a>
+<a class="d2" href="#бесплатные-vpn-как-чужая-прокси-точка">Бесплатные VPN как чужая прокси-точка</a>
+<a class="d3" href="#hola-vpn-luminati-2015-2018">Hola VPN / Luminati (2015, 2018)</a>
+<a class="d3" href="#s5-20142022-арест-в-мае-2024">911 S5 (2014–2022, арест в мае 2024)</a>
+<a class="d3" href="#proxylib-asocks-и-lumiapps-2024">ProxyLib, Asocks и LumiApps (2024)</a>
+<a class="d3" href="#подделки-под-бесплатные-vpn-2024">Подделки под бесплатные VPN (2024)</a>
+<a class="d2" href="#смежное-ftc-против-avast-и-jumpshot-2024">Смежное: FTC против Avast и Jumpshot (2024)</a>
+<a class="d2" href="#что-общего-у-всех-этих-инцидентов">Что общего у всех этих инцидентов</a>
+<a class="d2" href="#что-делать-читателю">Что делать читателю</a>
+<a class="d3" href="#p0">P0</a>
+<a class="d3" href="#p1">P1</a>
+<a class="d3" href="#p2">P2</a>
+<a class="d2" href="#что-остаётся-спорным-и-неподтверждённым">Что остаётся спорным и неподтверждённым</a>
+<a class="d2" href="#см.-также">См. также</a>
+<a class="d2" href="#первичные-источники">Первичные источники</a>
+  </nav>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
+  </div>
+</div>
+
+<script src="assets/search-index.js?v=be6ac2f6d1b5"></script>
+<script src="assets/app.js?v=be6ac2f6d1b5"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@
     "methodology": "2026-11-21",
     "charts": "2026-11-21",
     "digest": "2026-12-24",
-    "updates": "2026-12-24",
+    "updates": "2026-12-25",
     "comparison": "2026-12-24",
     "whatsapp": "2026-12-24",
     "telegram": "2026-12-24",
@@ -20,7 +20,7 @@
     "linux": "2026-12-24",
     "ios": "2026-12-24",
     "android": "2026-12-24",
-    "network": "2026-11-21",
+    "network": "2026-12-25",
     "monitoring": "2026-11-21",
     "app-analysis": "2026-11-21",
     "lab-bench": "2026-11-21",
@@ -44,6 +44,9 @@
     "styleguide": "2026-11-27",
     "leaks-legal": "2026-12-24",
     "leaks-policy": "2026-12-24",
-    "leaks-review": "2026-12-24"
+    "leaks-review": "2026-12-24",
+    "vpn": "2026-12-25",
+    "vpn-apps": "2026-12-25",
+    "vpn-incidents": "2026-12-25"
   }
 }

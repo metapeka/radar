@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN: риски и безопасное использование — Личная безопасность и мессенджеры</title>
+<meta name="description" content="VPN — это инструмент смены доверенного посредника, а не «режим невидимости». Он шифрует канал до VPN-сервера и скрывает ваш адрес от сайтов, но провайдер VPN видит ваш трафик не хуже оператора связи, а бесплатный сервис почти всегда оплачен вашими данными или чужим доступом к устройству.">
+<meta name="color-scheme" content="light dark">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('theme');if(!/^0[1-6]$/.test(t||''))t='01';document.documentElement.dataset.theme=t;if(t!=='01'){var l=document.querySelector('link[data-theme-link]');l.href=l.href.replace('tokens-01.css','tokens-'+t+'.css');}}catch(e){document.documentElement.dataset.theme='01';}</script>
+<script>try{var p=localStorage.getItem('profile');if(p!=='elevated'&&p!=='targeted')p='basic';document.documentElement.dataset.profile=p;}catch(e){document.documentElement.dataset.profile='basic';}</script>
+<link rel="stylesheet" href="assets/style.css?v=be6ac2f6d1b5">
+<link rel="stylesheet" href="assets/tokens-01.css?v=be6ac2f6d1b5" data-theme-link="1">
+<link rel="alternate" type="application/atom+xml" title="Обновления сайта" href="feed-updates.xml">
+<link rel="alternate" type="application/atom+xml" title="Сводка за неделю" href="feed-digest.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245fda'/%3E%3Cpath d='M16 6l8 3v7c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9l8-3z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span></button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> Личная безопасность</a>
+  <div class="topbar-right">
+    <button class="search-btn" id="searchBtn" aria-haspopup="dialog">Поиск <kbd aria-hidden="true">/</kbd></button>
+    <a class="gh" href="https://github.com/metapeka/radar" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Навигация и настройки">
+    <div class="profile-switch">
+      <div class="nav-title">Профиль риска</div>
+      <div class="seg" role="group" aria-label="Профиль риска">
+        <button type="button" data-profile="basic" aria-pressed="true" aria-label="Обычный профиль риска">Обычный</button>
+        <button type="button" data-profile="elevated" aria-pressed="false" aria-label="Повышенный профиль риска">Повыш.</button>
+        <button type="button" data-profile="targeted" aria-pressed="false" aria-label="Целевой профиль риска">Целевой</button>
+      </div>
+      <div class="profile-hint" aria-live="polite"></div>
+    </div>
+    <div class="profile-switch theme-switch">
+      <div class="nav-title">Тема</div>
+      <div class="seg" role="group" aria-label="Тема оформления">
+        <button type="button" data-theme-btn="01" aria-pressed="true" aria-label="Тема 01 — Кабинет" title="Тема 01, Ctrl+Alt+1">01</button>
+        <button type="button" data-theme-btn="02" aria-pressed="false" aria-label="Тема 02 — Журнал" title="Тема 02, Ctrl+Alt+2">02</button>
+        <button type="button" data-theme-btn="03" aria-pressed="false" aria-label="Тема 03 — Ночь" title="Тема 03, Ctrl+Alt+3">03</button>
+        <button type="button" data-theme-btn="04" aria-pressed="false" aria-label="Тема 04 — Эксперимент" title="Тема 04, Ctrl+Alt+4">04</button>
+        <button type="button" data-theme-btn="05" aria-pressed="false" aria-label="Тема 05 — Хай-тек" title="Тема 05, Ctrl+Alt+5">05</button>
+        <button type="button" data-theme-btn="06" aria-pressed="false" aria-label="Тема 06 — Андеграунд" title="Тема 06, Ctrl+Alt+6">06</button>
+      </div>
+      <div class="profile-hint">Ссылка вида <code>?theme=02</code> открывает тему 02 у всех, кому её дадите.</div>
+    </div>
+    <nav aria-label="Разделы"><div class="nav-group"><div class="nav-title">Начало</div><a href="index.html">Радар</a><a href="services.html">Каталог сервисов</a><a href="about.html">О проекте</a><a href="threat-model.html">Модель угроз</a><a href="methodology.html">Методика</a><a href="sources.html">Здоровье источников</a><a href="charts.html">Данные</a><a href="digest.html">Сводка</a><a href="updates.html">Обновления</a></div>
+<div class="nav-group"><div class="nav-title">Мессенджеры</div><a href="comparison.html">Сравнение</a><a href="whatsapp.html">WhatsApp</a><a href="telegram.html">Telegram</a><a href="signal.html">Signal</a><a href="max.html">MAX</a><a href="max-research.html">MAX: разбор</a></div>
+<div class="nav-group"><div class="nav-title">Платформы</div><a href="macos.html">macOS</a><a href="windows.html">Windows</a><a href="linux.html">Linux</a><a href="ios.html">iOS</a><a href="android.html">Android</a></div>
+<div class="nav-group"><div class="nav-title">Семья</div><a href="fam-phone.html">Телефон за 15 минут</a><a href="fam-detect.html">Какой у меня телефон</a><a href="push.html">Пуши и обман</a><a href="fam-parent.html">Чек-лист для родителя</a></div>
+<div class="nav-group"><div class="nav-title">How-to</div><a href="howto.html">Обзор задач</a><a href="howto-sessions.html">Связанные устройства</a><a href="howto-artifacts.html">Сохранение артефактов</a><a href="howto-baseline.html">Базовая линия ПК</a><a href="resources.html">Проверенные ресурсы</a></div>
+<div class="nav-group"><div class="nav-title">Практика</div><a href="network.html">Сеть и периметр</a><a href="monitoring.html">Мониторинг</a><a href="passwords.html">Менеджеры паролей</a><a href="breaches.html">Проверка утечек</a><a href="mail.html">Почта</a><a href="browsers.html">Браузеры</a><a href="routers.html">Роутер</a><a href="app-analysis.html">Анализ приложений</a><a href="lab-bench.html">Стенд для анализа</a><a href="incident-response.html">Реагирование</a><a href="diagnostics-ai.html">Диагностика с AI</a><a href="iphone-lab.html">iPhone как стенд</a></div>
+<div class="nav-group"><div class="nav-title">VPN</div><a href="vpn.html" class="active" aria-current="page">VPN: риски и безопасность</a><a href="vpn-apps.html">Что может VPN-приложение</a><a href="vpn-incidents.html">Инциденты с VPN</a></div></nav>
+    <div class="sidebar-foot">Локальная вики · настройки только на этом устройстве</div>
+  </aside>
+
+  <main id="main" class="content">
+    <article>
+      <div class="crumbs"><a href="index.html">Главная</a><span class="sep">/</span><span>VPN</span><span class="sep">/</span><span class="here">VPN: риски и безопасное использование</span></div>
+      <h1>VPN: риски и безопасное использование</h1><p class="verified"><time datetime="2026-12-25">проверено 25.12.2026</time></p>
+      <blockquote>
+<p>VPN — это инструмент смены доверенного посредника, а не «режим невидимости». Он шифрует канал до VPN-сервера и скрывает ваш адрес от сайтов, но провайдер VPN видит ваш трафик не хуже оператора связи, а бесплатный сервис почти всегда оплачен вашими данными или чужим доступом к устройству.</p>
+</blockquote>
+<div class="callout note"><span class="callout-title">Контекст</span>
+<p><strong>Как читать.</strong> Статусы: <strong>Подтверждено</strong> — два независимых источника или документация вендора; <strong>Один источник</strong> — одна публикация; <strong>Оценка</strong> — наш вывод из фактов. Факты и ссылки сверены 25.12.2026. Это не юридическая консультация и не рейтинг: мы не рекомендуем конкретные VPN и не учим обходить блокировки.</p>
+</div>
+<h2 id="коротко">Коротко</h2>
+<ul>
+<li>VPN защищает канал между устройством и VPN-сервером от перехвата в чужой сети и скрывает ваш IP от сайтов — если туннель действительно работает и не течёт.</li>
+<li>Тот, кто управляет VPN-сервером, видит домены, IP-адреса назначения, время и объём передачи. Содержимое HTTPS закрыто, метаданные — нет.</li>
+<li>У «бесплатного» VPN есть стоимость: реклама, сбор и продажа данных, использование вашего устройства как чужой прокси-точки.</li>
+<li>«No logs» — заявление в политике, а не проверенный факт: в реальных делах провайдеры находили журналы по запросу властей, а у других журналы утекали с незащищённого сервера.</li>
+<li>Приложение с VPN-разрешением контролирует весь IP-трафик устройства. Подробности — на странице <a href="vpn-apps.html">что может VPN-приложение</a>.</li>
+<li>Разобранные случаи со ссылками и уровнями уверенности — на странице <a href="vpn-incidents.html">инциденты с VPN-сервисами</a>.</li>
+</ul>
+<h2 id="что-vpn-реально-даёт-и-чего-не-даёт">Что VPN реально даёт и чего не даёт</h2>
+<table tabindex="0" aria-label="Что VPN реально даёт и чего не даёт">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Ситуация</th>
+<th scope="col">Что даёт VPN</th>
+<th scope="col">Чего не даёт</th>
+<th scope="col">Уверенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Перехват в публичной сети или у недоверенного Wi-Fi</td>
+<td>Шифрует канал от устройства до VPN-сервера</td>
+<td>Не защищает от фишинга и поддельного сайта: адрес и сертификат всё равно проверяет человек</td>
+<td>Документация Android; оценка</td>
+</tr>
+<tr>
+<td>Оператор связи видит, куда вы ходите</td>
+<td>Вместо доменов внутри туннеля оператор видит адрес VPN-сервера; при encrypted DNS — ещё меньше</td>
+<td>Факт подключения к VPN и объём трафика не скрыть</td>
+<td>Оценка</td>
+</tr>
+<tr>
+<td>Сайт видит ваш домашний IP</td>
+<td>Сайт видит IP VPN-сервера, а не ваш</td>
+<td>Cookie, вход в аккаунт и отпечаток браузера связывают визиты с вами</td>
+<td>Оценка</td>
+</tr>
+<tr>
+<td>Авария туннеля, утечки DNS и IPv6</td>
+<td>Не всегда: в исследовании 80 настольных VPN (2022) у 26 были утечки при сбое туннеля, у 8 — DNS-утечки, у 5 — утечка IPv6 к оператору; у 10 утечки были даже в «самой безопасной» настройке, у 6 — при включённом kill switch</td>
+<td>Требуется проверка конкретной связки клиента и устройства</td>
+<td>Подтверждено (NDSS 2022, прямое измерение)</td>
+</tr>
+<tr>
+<td>Вредоносное приложение на устройстве</td>
+<td>Ничего</td>
+<td>VPN не мешает приложению, которому вы дали разрешения, читать экран, уведомления и файлы</td>
+<td>Оценка</td>
+</tr>
+<tr>
+<td>«Бесплатный VPN» от неизвестного издателя</td>
+<td>Может добавить риск: реклама, сбор метаданных, утечка журналов, чужая прокси-точка</td>
+<td>Не является благотворительностью: серверы и трафик кто-то оплачивает</td>
+<td>Подтверждено (разобрано ниже и в <a href="vpn-incidents.html">инцидентах</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Технически VPN на Android — это служба <code>VpnService</code>, которая читает исходящие IP-пакеты из локального интерфейса, шифрует их и отправляет на шлюз, а входящие возвращает в систему. Маршруты и DNS-серверы задаёт само приложение; разрешение на VPN пользователь подтверждает в системном диалоге. Один профиль может держать только одно активное VPN-подключение. Подробнее — в <a href="https://developer.android.com/develop/connectivity/vpn">документации Android</a> (<code>android-vpn-guide</code>).</p>
+<p>На iPhone и iPad VPN встроен в систему: стандартные протоколы IKEv2, L2TP over IPsec и Cisco IPsec подключаются без сторонних приложений, а собственные решения работают через Network Extension. Для управляемых устройств Apple отдельно описывает VPN On Demand, per-app VPN и Always On VPN. Стороннее приложение с VPN-разрешением умеет больше, чем просто «включить туннель», и ему вы доверяете весь трафик (<a href="https://support.apple.com/guide/deployment/vpn-overview-depae3d361d0/web">VPN overview</a>, <code>apple-vpn-overview</code>).</p>
+<h2 id="чем-опасны-бесплатные-и-копеечные-vpn">Чем опасны бесплатные и «копеечные» VPN</h2>
+<p>Серверы в разных странах, каналы и поддержка стоят денег. Если пользователь не платит, значит, платит кто-то другой или что-то другое. Опасность — не в слове «бесплатный», а в том, что модель дохода почти всегда невидима из приложения.</p>
+<ul>
+<li><strong>Сбор метаданных и журналов.</strong> UFO VPN обещал не вести логи, но в июле 2020 года 894 ГБ его данных почти три недели лежали в открытом Elasticsearch: пароли в открытом виде, IP-адреса, время подключений, геометки, модель и ОС устройства. Позже утёк и второй набор, более свежий. <strong>Подтверждено</strong> — <a href="https://www.comparitech.com/blog/vpn-privacy/ufo-vpn-data-exposure/">Comparitech</a> (<code>comparitech-ufo-vpn-2020</code>) и <a href="https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/seven-vpn-services-leaked-data-20million-users-report/">ESET / WeLiveSecurity</a> (<code>eset-seven-vpn-leak-2020</code>). Аналогично в феврале 2021 года утекли данные SuperVPN, GeckoVPN и ChatVPN: <strong>Подтверждено</strong> — <a href="https://haveibeenpwned.com/Breach/SuperVPNGeckoVPN">Have I Been Pwned</a> (<code>hibp-supervpn-geckovpn</code>) и <a href="https://www.kaspersky.com/blog/supervpn-geckovpn-chatvopn-leak/39029/">Kaspersky</a> (<code>kaspersky-supervpn-leak-2021</code>).</li>
+<li><strong>Реклама и вставка в трафик.</strong> В данных UFO VPN нашлись домены, с которых бесплатным пользователям вставлялась реклама в браузер. Это <strong>один источник</strong> — <a href="https://www.comparitech.com/blog/vpn-privacy/ufo-vpn-data-exposure/">Comparitech</a>.</li>
+<li><strong>Ваше устройство как чужая прокси-точка.</strong> Участники ботнета 911 S5 ставили бесплатные VPN-приложения (MaskVPN, DewVPN, PaladinVPN, ProxyGate, ShieldVPN, ShineVPN) и не знали, что их компьютеры превращают в прокси для чужих клиентов. Сеть охватывала около 19 млн IP-адресов; подозреваемый арестован в мае 2024 года. <strong>Подтверждено</strong> — <a href="https://www.heise.de/en/news/Largest-botnet-ever-911-S5-Suspect-arrested-9740951.html">heise</a> (<code>heise-911s5-2024</code>) и <a href="https://www.kaspersky.com/blog/what-is-wrong-with-free-vpn-services/51721/">Kaspersky</a> (<code>kaspersky-free-vpn-botnet-2024</code>). В 2024 году Human Security нашла в Google Play не менее 28 VPN-приложений с библиотекой, превращавшей Android-устройство в жилой прокси-узел; все они были удалены из магазина. <strong>Один источник</strong> — <a href="https://www.securityweek.com/vpn-apps-on-google-play-turn-android-devices-into-proxies/">SecurityWeek</a> (<code>securityweek-proxylib-2024</code>).</li>
+<li><strong>Вредоносные приложения под видом VPN.</strong> Kaspersky сообщила, что в третьем квартале 2024 года число пользователей, встретивших приложения, выдающие себя за бесплатные VPN, выросло в 2,5 раза по сравнению со вторым кварталом; рост продолжился и в четвёртом. <strong>Один источник</strong> — <a href="https://www.kaspersky.com/about/press-releases/kaspersky-warns-of-a-surge-in-potentially-malicious-apps-posing-as-vpns">пресс-релиз Kaspersky</a> (<code>kaspersky-vpn-surge-2024</code>).</li>
+<li><strong>Белые марки и общий бэкенд.</strong> Семь «разных» сервисов из утечки 2020 года (UFO VPN, FAST VPN, FREE VPN, SUPER VPN, Flash VPN, Secure VPN, Rabbit VPN) делили один сервер, разработку и получателя платежей. <strong>Один источник</strong> (отчёт vpnMentor в изложении ESET) — <a href="https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/seven-vpn-services-leaked-data-20million-users-report/">ESET / WeLiveSecurity</a>. HIBP отмечает, что данные SuperVPN и GeckoVPN появились в одном файле вместе с небольшим числом записей FlashVPN, — вероятно, общая платформа; <strong>один источник</strong>, <a href="https://haveibeenpwned.com/Breach/SuperVPNGeckoVPN">HIBP</a>.</li>
+<li><strong>«No logs» как маркетинг.</strong> По запросу ФБР в 2017 году журналы предоставила PureVPN — <strong>Подтверждено</strong> судебным <a href="https://www.justice.gov/archives/opa/press-release/file/1001841/dl">аффидавитом Минюста США</a> (<code>doj-lin-affidavit-2017</code>) и <a href="https://www.bleepingcomputer.com/news/security/cyberstalking-suspect-arrested-after-vpn-providers-shared-logs-with-the-fbi/">BleepingComputer</a> (<code>bleeping-purevpn-logs-2017</code>). В 2018 году TorrentFreak по судебным документам показал, что IPVanish, также обещавший «строгий no-logging», выдал имя, почту, реальный IP и время подключений — <strong>один источник</strong>, <a href="https://torrentfreak.com/ipvanish-no-logging-vpn-led-homeland-security-to-comcast-user-180505/">TorrentFreak</a> (<code>torrentfreak-ipvanish-2018</code>). В 2026 году утекли журналы SplitVPN — <strong>Подтверждено</strong>, <a href="https://haveibeenpwned.com/Breach/SplitVPN">HIBP</a> (<code>hibp-splitvpn</code>) и <a href="https://www.bitdefender.com/en-us/blog/hotforsecurity/splitvpn-breach-58-million-connection-logs">Bitdefender</a> (<code>bitdefender-splitvpn-2026</code>).</li>
+<li><strong>Взлом инфраструктуры провайдера.</strong> У NordVPN в 2018 году украли приватные ключи, включая ключ сертификата для nordvpn.com и ключ собственного удостоверяющего центра; компания раскрыла инцидент только в октябре 2019 года. Это не значит, что трафик всех пользователей был расшифрован, но ключи позволяли имитировать сайт или сервер. <strong>Подтверждено</strong> — <a href="https://www.zdnet.com/article/nordvpn-confirms-data-center-breach/">ZDNET</a> (<code>zdnet-nordvpn-breach-2019</code>) и <a href="https://arstechnica.com/information-technology/2019/10/hackers-steal-secret-crypto-keys-for-nordvpn-heres-what-we-know-so-far/">Ars Technica</a> (<code>ars-nordvpn-keys-2019</code>).</li>
+</ul>
+<div class="callout warning"><span class="callout-title">Важно</span>
+<p>«Бесплатный VPN» — это в первую очередь бизнес-модель на ваших данных и ресурсах устройства. Если вы не можете объяснить, кто платит за серверы и каналы, считайте, что платите вы — данными, рекламой и доступом к своей сети. То же касается «копеечной» подписки неизвестного издателя: цена сама по себе ничего не гарантирует.</p>
+</div>
+<h2 id="как-выбрать-vpn-не-доверяя-рекламе">Как выбрать VPN, не доверяя рекламе</h2>
+<p>Выбор — это проверка заявлений. Ни один критерий ниже не является гарантией, но вместе они отсекают очевидно сомнительные варианты.</p>
+<table tabindex="0" aria-label="Как выбрать VPN, не доверяя рекламе">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Что проверить</th>
+<th scope="col">Хороший признак</th>
+<th scope="col">Тревожный признак</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Издатель и владелец</td>
+<td>В карточке магазина указан тот же издатель, что на сайте, и понятное юрлицо</td>
+<td>Безымянный разработчик, сайт без владельца, приложение меняет издателя</td>
+</tr>
+<tr>
+<td>Политика конфиденциальности</td>
+<td>Конкретно перечислено, какие данные и как долго хранятся</td>
+<td>Только слово «no logs» и обещания без деталей</td>
+</tr>
+<tr>
+<td>Независимый аудит</td>
+<td>Отчёт с датой, охватом и именем аудитора, а не выдержка из маркетинга</td>
+<td>Ссылка на «аудит» без документа или отчёт старше нескольких лет без повторной проверки</td>
+</tr>
+<tr>
+<td>Клиент и протоколы</td>
+<td>Понятно, какие протоколы используются и что клиент делает с DNS</td>
+<td>«Секретный улучшенный протокол», закрытый код и отказ объяснять, как работает туннель</td>
+</tr>
+<tr>
+<td>Разрешения приложения</td>
+<td>VPN-разрешение и минимум остальных</td>
+<td>Доступ к уведомлениям, специальным возможностям, администратору устройства или просьба установить сертификат — без понятной причины</td>
+</tr>
+<tr>
+<td>Цена и модель</td>
+<td>Понятно, за что и сколько вы платите</td>
+<td>«Навсегда бесплатно», «безлимит за копейки», доход только от партнёрских ссылок</td>
+</tr>
+<tr>
+<td>История</td>
+<td>Известные инциденты раскрыты и объяснены, клиенты предупреждены</td>
+<td>Инциденты замалчивались или компания отрицала очевидное</td>
+</tr>
+<tr>
+<td>Заявление в Google Play</td>
+<td>Раздел «Безопасность данных» заполнен и совпадает с политикой</td>
+<td>Раздел пуст или противоречит тому, что приложение просит у системы</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Почему «просто нажать Бесплатный VPN» — плохая идея.</strong> Приложение с VPN-разрешением получает весь IP-трафик устройства, а на телефоне через него идут банк, почта и мессенджеры. Проверить код и серверы такого приложения вы не можете. Google Play требует, чтобы разработчик раскрывал сбор и передачу данных, включая сторонние SDK, и запрещает несанкционированный доступ к устройству, сети и загрузку исполняемого кода из других источников (<a href="https://support.google.com/googleplay/android-developer/answer/10787469?hl=en">Data safety</a>, <code>play-data-safety</code>; <a href="https://support.google.com/googleplay/android-developer/answer/16559646?hl=en">Device and Network Abuse</a>, <code>play-device-network-abuse</code>), но эти правила не проверяют за вас добросовестность конкретного сервиса.</p>
+<h2 id="как-безопасно-использовать-vpn">Как безопасно использовать VPN</h2>
+<h3 id="когда-vpn-уместен">Когда VPN уместен</h3>
+<ul>
+<li>В чужой сети: гостиница, кафе, аэропорт, съёмная квартира — как дополнительный слой поверх HTTPS, а не вместо него.</li>
+<li>Когда вы не доверяете оператору связи или сети, но не совершаете через VPN критичных входов без необходимости.</li>
+<li>Как корпоративный туннель для рабочих задач, выданный организацией.</li>
+</ul>
+<p>VPN не делает вас анонимным: сайт видит IP VPN-сервера, но та же учётная запись, cookie и платёж указывают на вас. Он не защищает от фишинга, вредоносного приложения и угона аккаунта.</p>
+<h3 id="чего-не-делать">Чего не делать</h3>
+<ul>
+<li><strong>Не устанавливайте сертификаты, профили и «конфигурации» по просьбе сайта, из чата или от «менеджера».</strong> Сертификат доверия позволяет расшифровывать HTTPS на устройстве, а профиль на iPhone/iPad — управлять VPN-подключениями. Настройка VPN на Apple — это настройки устройства или приложение провайдера, а не файл из переписки (<a href="https://support.apple.com/guide/deployment/vpn-overview-depae3d361d0/web">VPN overview</a>, <code>apple-vpn-overview</code>).</li>
+<li><strong>Не считайте VPN заменой проверки адреса.</strong> Поддельный сайт с валидным сертификатом работает и через VPN.</li>
+<li><strong>Не отключайте проверку TLS и не ставьте сомнительные прокси</strong> ради «ускорения».</li>
+<li><strong>Не используйте один и тот же бесплатный VPN на всех устройствах</strong>, если не можете проверить его издателя и разрешения.</li>
+</ul>
+<h3 id="kill-switch-и-утечки">Kill switch и утечки</h3>
+<p>Kill switch обещает перекрыть трафик, если туннель упал. Исследование VPNInspector (VPNalyzer) на 80 настольных VPN (NDSS 2022) показывает, что механизм не универсален: у 26 провайдеров были утечки при сбое туннеля, у 8 — утечки DNS, у 10 — утечки даже в «самой безопасной» настройке, у 6 — при включённом kill switch (<a href="https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf">VPNInspector (VPNalyzer)</a>, <code>vpn-inspector-ndss-2022</code>; <strong>Подтверждено</strong> — прямое измерение в рецензируемой работе).</p>
+<p>Что делать читателю: после настройки проверить, что при отключении сети или смене Wi-Fi трафик не идёт мимо туннеля; не считать наличие переключателя «Kill switch» в приложении доказательством защиты. DNS-запросы — отдельная уязвимая точка: если они уходят мимо туннеля, оператор или сеть всё равно видят домены.</p>
+<h3 id="всегда-включён-на-телефоне">«Всегда включён» на телефоне</h3>
+<ul>
+<li><strong>Android:</strong> система поддерживает Always-on VPN с Android 7.0 — VPN-служба может запускаться при загрузке и работать постоянно, пока устройство включено. Включайте этот режим только для того приложения, чьи разрешения и издателя вы проверили: оно будет получать трафик всё время (<a href="https://developer.android.com/develop/connectivity/vpn">документация Android</a>, <code>android-vpn-guide</code>).</li>
+<li><strong>iPhone и iPad:</strong> всегда включённые туннели и VPN On Demand описаны у Apple для управляемых конфигураций; per-app VPN ограничивает туннель только нужными приложениями. Незнакомый профиль в «Настройки → Основные → VPN и управление устройством» — повод удалить его и разобраться, откуда он взялся (<a href="https://support.apple.com/guide/deployment/vpn-overview-depae3d361d0/web">Apple</a>, <code>apple-vpn-overview</code>).</li>
+</ul>
+<h3 id="отдельный-браузер-или-профиль">Отдельный браузер или профиль</h3>
+<p>Если на телефоне или компьютере критичные аккаунты и повседневный серфинг живут вместе, VPN не мешает сайтам склеивать вас по cookie. Отдельный браузерный профиль или отдельное приложение-браузер для таких аккаунтов уменьшает связывание, но не делает вас анонимным и не заменяет менеджер паролей. Подробнее — <a href="browsers.html">Браузеры</a>.</p>
+<section id="что-добавить-при-повышенном-профиле" class="profile elevated">
+<h3>Что добавить при повышенном профиле</h3>
+<ul>
+<li><strong>Отдельное устройство или профиль</strong> для критичных действий; не смешивать рабочие и личные туннели.</li>
+<li><strong>Проверять провайдера по аудиту, юрисдикции и истории инцидентов</strong>, а не по отзывам и партнёрским рейтингам.</li>
+<li><strong>Проверять утечки на своём устройстве</strong>: DNS, IPv6, WebRTC и поведение при разрыве туннеля — для конкретной версии клиента и ОС.</li>
+<li><strong>Не полагаться на VPN как на единственный барьер</strong>: обновления, шифрованный DNS, менеджер паролей и второй фактор важнее.</li>
+<li><strong>Для рабочих задач — только VPN организации</strong>; случайный клиент из магазина не согласуйте с владельцем инфраструктуры.</li>
+</ul>
+</section>
+<h2 id="чек-листы">Чек-листы</h2>
+<h3 id="p0">P0</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" id="check-vpn-task-ccd9fabca7f37e6f" data-check-id="vpn-task-ccd9fabca7f37e6f" />Не устанавливать VPN по ссылке из чата, пуша или рекламы — только из магазина приложений.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-f6061534658fbdab" data-check-id="vpn-task-f6061534658fbdab" />Проверить, кто издатель приложения и совпадает ли он с сайтом сервиса.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-4ff08a0c61437d0a" data-check-id="vpn-task-4ff08a0c61437d0a" />Не устанавливать сертификаты, профили и «конфигурации» по просьбе сайта или незнакомого человека.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-e5d4497cc4d6f076" data-check-id="vpn-task-e5d4497cc4d6f076" />Не входить в банк и госуслуги на публичном Wi-Fi без крайней необходимости: VPN не защищает от фишинга.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-ab86cca0aa022baf" data-check-id="vpn-task-ab86cca0aa022baf" />Если не можете объяснить, кто платит за серверы «бесплатного» VPN, — удалить его.</label></li>
+</ul>
+<h3 id="p1">P1</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" id="check-vpn-task-b3b550169dbac1c9" data-check-id="vpn-task-b3b550169dbac1c9" />Сверить политику конфиденциальности и раздел «Безопасность данных» в Google Play: какие данные собираются и передаются третьим сторонам.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-4f767e9c8a5ff9be" data-check-id="vpn-task-4f767e9c8a5ff9be" />Оставить приложению VPN-разрешение и минимум остальных; доступ к уведомлениям, специальным возможностям и права администратора — повод удалить.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-b1a70f42f8a05a20" data-check-id="vpn-task-b1a70f42f8a05a20" />Проверить, что защита от утечек DNS и kill switch работают: отключить сеть и посмотреть, идёт ли трафик мимо туннеля.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-a86633ed315abf81" data-check-id="vpn-task-a86633ed315abf81" />Включить «Всегда включённый VPN» на телефоне только для проверенного приложения.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-185dfb3162d4afad" data-check-id="vpn-task-185dfb3162d4afad" />Держать критичные аккаунты в отдельном браузерном профиле.</label></li>
+</ul>
+<h3 id="p2">P2</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" id="check-vpn-task-bb4fd1c5d818cc5e" data-check-id="vpn-task-bb4fd1c5d818cc5e" />Проверить, есть ли независимый аудит и открыт ли код клиента.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-413156c748332ca0" data-check-id="vpn-task-413156c748332ca0" />Отслеживать инциденты сервиса и его реакцию на них.</label></li>
+<li><label><input type="checkbox" id="check-vpn-task-7ec82e54508414ce" data-check-id="vpn-task-7ec82e54508414ce" />Для работы использовать VPN, выданный организацией, а не случайный клиент.</label></li>
+</ul>
+<h2 id="см.-также">См. также</h2>
+<ul>
+<li><a href="vpn-apps.html">Что может VPN-приложение на телефоне и компьютере</a> — трафик, метаданные, разрешения, сторонние SDK и proxyware.</li>
+<li><a href="vpn-incidents.html">Инциденты с VPN-сервисами</a> — проверенные случаи и уроки.</li>
+<li><a href="network.html">Сеть и периметр</a> — провайдер, DNS и публичный Wi-Fi.</li>
+<li><a href="fam-phone.html">Телефон за 15 минут</a> — базовые разрешения и профили на телефоне.</li>
+</ul>
+<h2 id="первичные-источники">Первичные источники</h2>
+<ul>
+<li>Android Developers: <a href="https://developer.android.com/develop/connectivity/vpn">VPN (VpnService и VpnService.Builder)</a> (<code>provenance/sources.json</code>: <code>android-vpn-guide</code>).</li>
+<li>Android Developers: <a href="https://developer.android.com/identity/user-data-ids">Best practices for unique identifiers</a> (<code>android-user-data-ids</code>).</li>
+<li>Apple: <a href="https://support.apple.com/guide/deployment/vpn-overview-depae3d361d0/web">VPN overview for Apple device deployment</a> (<code>apple-vpn-overview</code>).</li>
+<li>Google Play: <a href="https://support.google.com/googleplay/android-developer/answer/10787469?hl=en">Data safety section</a> (<code>play-data-safety</code>), <a href="https://support.google.com/googleplay/android-developer/answer/16559646?hl=en">Device and Network Abuse</a> (<code>play-device-network-abuse</code>).</li>
+<li>NDSS 2022: <a href="https://www.ndss-symposium.org/wp-content/uploads/2022-285-paper.pdf">VPNInspector (VPNalyzer): Systematic Investigation of the VPN Ecosystem</a> (<code>vpn-inspector-ndss-2022</code>).</li>
+<li>Инциденты и отчёты: <a href="https://www.comparitech.com/blog/vpn-privacy/ufo-vpn-data-exposure/">Comparitech об UFO VPN</a> (<code>comparitech-ufo-vpn-2020</code>), <a href="https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/seven-vpn-services-leaked-data-20million-users-report/">ESET / WeLiveSecurity о семи сервисах</a> (<code>eset-seven-vpn-leak-2020</code>), <a href="https://haveibeenpwned.com/Breach/SuperVPNGeckoVPN">HIBP о SuperVPN/GeckoVPN</a> (<code>hibp-supervpn-geckovpn</code>), <a href="https://www.kaspersky.com/blog/supervpn-geckovpn-chatvopn-leak/39029/">Kaspersky о SuperVPN/GeckoVPN/ChatVPN</a> (<code>kaspersky-supervpn-leak-2021</code>), <a href="https://www.heise.de/en/news/Largest-botnet-ever-911-S5-Suspect-arrested-9740951.html">heise о 911 S5</a> (<code>heise-911s5-2024</code>), <a href="https://www.kaspersky.com/blog/what-is-wrong-with-free-vpn-services/51721/">Kaspersky о бесплатных VPN и ботнете</a> (<code>kaspersky-free-vpn-botnet-2024</code>), <a href="https://www.securityweek.com/vpn-apps-on-google-play-turn-android-devices-into-proxies/">SecurityWeek о Proxylib</a> (<code>securityweek-proxylib-2024</code>), <a href="https://www.kaspersky.com/about/press-releases/kaspersky-warns-of-a-surge-in-potentially-malicious-apps-posing-as-vpns">Kaspersky о росте вредоносных «VPN»</a> (<code>kaspersky-vpn-surge-2024</code>), <a href="https://www.justice.gov/archives/opa/press-release/file/1001841/dl">DOJ: аффидавит по делу Лина</a> (<code>doj-lin-affidavit-2017</code>), <a href="https://www.bleepingcomputer.com/news/security/cyberstalking-suspect-arrested-after-vpn-providers-shared-logs-with-the-fbi/">BleepingComputer о PureVPN</a> (<code>bleeping-purevpn-logs-2017</code>), <a href="https://torrentfreak.com/ipvanish-no-logging-vpn-led-homeland-security-to-comcast-user-180505/">TorrentFreak об IPVanish</a> (<code>torrentfreak-ipvanish-2018</code>), <a href="https://www.zdnet.com/article/nordvpn-confirms-data-center-breach/">ZDNET о NordVPN</a> (<code>zdnet-nordvpn-breach-2019</code>), <a href="https://arstechnica.com/information-technology/2019/10/hackers-steal-secret-crypto-keys-for-nordvpn-heres-what-we-know-so-far/">Ars Technica о ключах NordVPN</a> (<code>ars-nordvpn-keys-2019</code>), <a href="https://haveibeenpwned.com/Breach/SplitVPN">HIBP о SplitVPN</a> (<code>hibp-splitvpn</code>), <a href="https://www.bitdefender.com/en-us/blog/hotforsecurity/splitvpn-breach-58-million-connection-logs">Bitdefender о SplitVPN</a> (<code>bitdefender-splitvpn-2026</code>).</li>
+</ul>
+<p><em>Проверено 25.12.2026; полный список инцидентов с датами и статусами — на странице <a href="vpn-incidents.html">инциденты</a>.</em></p>
+
+    </article>
+    <nav class="pager" aria-label="Соседние разделы"><a class="prev" href="iphone-lab.html"><span class="dir">Назад</span>iPhone как стенд</a><a class="next" href="vpn-apps.html"><span class="dir">Дальше</span>Что может VPN-приложение</a></nav>
+    <footer class="foot">
+      Материал носит защитный характер: описываются угрозы и меры противодействия, без инструкций по атакам.
+      <a href="about.html">Как устроен проект и откуда факты</a>.
+      Проверяйте версии ОС — названия пунктов меняются между релизами.
+      Ленты: <a href="feed-updates.xml">обновления</a>, <a href="feed-digest.xml">сводка</a>.
+    </footer>
+  </main>
+
+  <nav class="toc" aria-label="Содержание страницы">
+    <div class="toc-title">На странице</div>
+    <a class="d2" href="#коротко">Коротко</a>
+<a class="d2" href="#что-vpn-реально-даёт-и-чего-не-даёт">Что VPN реально даёт и чего не даёт</a>
+<a class="d2" href="#чем-опасны-бесплатные-и-копеечные-vpn">Чем опасны бесплатные и «копеечные» VPN</a>
+<a class="d2" href="#как-выбрать-vpn-не-доверяя-рекламе">Как выбрать VPN, не доверяя рекламе</a>
+<a class="d2" href="#как-безопасно-использовать-vpn">Как безопасно использовать VPN</a>
+<a class="d3" href="#когда-vpn-уместен">Когда VPN уместен</a>
+<a class="d3" href="#чего-не-делать">Чего не делать</a>
+<a class="d3" href="#kill-switch-и-утечки">Kill switch и утечки</a>
+<a class="d3" href="#всегда-включён-на-телефоне">«Всегда включён» на телефоне</a>
+<a class="d3" href="#отдельный-браузер-или-профиль">Отдельный браузер или профиль</a>
+<a class="d2" href="#чек-листы">Чек-листы</a>
+<a class="d3" href="#p0">P0</a>
+<a class="d3" href="#p1">P1</a>
+<a class="d3" href="#p2">P2</a>
+<a class="d2" href="#см.-также">См. также</a>
+<a class="d2" href="#первичные-источники">Первичные источники</a>
+  </nav>
+</div>
+
+<div class="search-modal" id="searchModal" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Поиск по сайту">
+    <input id="searchInput" type="search" placeholder="Найти раздел, настройку, команду…" autocomplete="off" spellcheck="false" aria-label="Поиск по сайту" aria-controls="searchResults" aria-describedby="searchHelp">
+    <div id="searchStatus" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="searchResults" class="search-results" aria-label="Результаты поиска"></div>
+    <div class="search-hint" id="searchHelp">Esc — закрыть · Enter — перейти · ↑↓ — выбор · Tab — переход по ссылкам</div>
+  </div>
+</div>
+
+<script src="assets/search-index.js?v=be6ac2f6d1b5"></script>
+<script src="assets/app.js?v=be6ac2f6d1b5"></script>
+</body>
+</html>

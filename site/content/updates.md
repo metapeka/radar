@@ -8,6 +8,7 @@
 
 | Дата | Что изменилось | Страницы |
 |---|---|---|
+| 25.12.2026 | Раздел «VPN»: риски и безопасное использование, что может VPN-приложение (трафик, разрешения, SDK, proxyware), разобранные инциденты с датой, уверенностью и первоисточником | [VPN: риски](vpn.html), [Что может VPN-приложение](vpn-apps.html), [Инциденты с VPN](vpn-incidents.html), [Сеть и периметр](network.html) |
 | 24.12.2026 | Черновики с предупреждением: политика работы с утечками, правовая рамка для читателя и материал для юридической проверки — не проверены юристом, не использовать для принятия решений | [Правовая рамка](leaks-legal.html), [Политика утечек](leaks-policy.html), [Материал для юрпроверки](leaks-review.html) |
 | 24.12.2026 | Сводка 30.11–24.12: Apple 27.3.1 и CVE-2026-145459 в KEV, декабрьские бюллетени Android и Windows (Exchange), glibc, Firefox, роутеры, Signal Android 8.14.3+, WhatsApp в KEV, 1Password и DoorDash | [Сводка](digest.html) |
 | 24.12.2026 | Платформы и практика: iOS 27.3.1 и ветки 26.7.5/18.7.13/17.7.12, macOS 27.3.1, Android патч 2026-12-05, KB5135566 и Exchange CVE-2026-145693, glibc CVE-2026-136270, Firefox 162.0.1, advisory ASUS/NETGEAR/TP-Link, инциденты 1Password и DoorDash | [iOS](ios.html), [macOS](macos.html), [Android](android.html), [Windows](windows.html), [Linux](linux.html), [Браузеры](browsers.html), [Роутер](routers.html), [Менеджеры паролей](passwords.html), [Проверка утечек](breaches.html) |
